@@ -1,15 +1,15 @@
-generated: '2026-11-29T19:18:29Z'
+generated: '2026-11-30T23:48:40Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 193
+  matched: 214
   docket-no-cluster: 25
   no-lower-court: 4
-  no-text: 2
+  no-text: 8
   unresolvable: 54
   retrying: 2
-  untried: 242
+  untried: 215
 matches:
   2017-001:
     cluster: 3132501
@@ -1169,6 +1169,132 @@ matches:
     lower_court: United States Court of Appeals for the Sixth Circuit
     chars: 63085
     lc_direction_label: 2
+  2021-005:
+    cluster: 6462502
+    how: docket:ca9/18-35218
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 1779
+    lc_direction_label: 2
+  2021-006:
+    cluster: 6905891
+    how: docket:ca6/19-5516
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 10187
+    lc_direction_label: 1
+  2021-007:
+    cluster: 4729473
+    how: docket:ca2/19-580
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 7360
+    lc_direction_label: 1
+  2021-008:
+    cluster: 9540805
+    how: docket:ca1/16-6001
+    lower_court: United States Court of Appeals for the First Circuit
+    chars: 658
+    lc_direction_label: 2
+  2021-009:
+    cluster: 4752934
+    how: docket:ca6/19-1687
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 27907
+    lc_direction_label: 1
+  2021-012:
+    cluster: 6467507
+    how: docket:ca5/19-30766
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 2296
+    lc_direction_label: 1
+  2021-013:
+    cluster: 4778406
+    how: docket:ca2/19-156
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 5351
+    lc_direction_label: 2
+  2021-015:
+    cluster: 9367666
+    how: docket:ca9/18-56253
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 123506
+    lc_direction_label: 2
+  2021-018:
+    cluster: 2645754
+    how: docket:ca3/19-1054
+    lower_court: United States Court of Appeals for the Third Circuit
+    chars: 1275
+    lc_direction_label: 2
+  2021-019:
+    cluster: 4687092
+    how: docket:ca5/18-60868
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 72562
+    lc_direction_label: 2
+  2021-020:
+    cluster: 4739074
+    how: docket:ca7/18-2569
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 44422
+    lc_direction_label: 1
+  2021-021:
+    cluster: 4721055
+    how: docket:ca5/19-10169
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 24932
+    lc_direction_label: 1
+  2021-022:
+    cluster: 4742860
+    how: docket:ca9/18-16465
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 129171
+    lc_direction_label: 2
+  2021-023:
+    cluster: 4777242
+    how: docket:ca11/17-10636
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 154404
+    lc_direction_label: 1
+  2021-024:
+    cluster: 711036
+    how: docket:ca1/19-1746
+    lower_court: United States Court of Appeals for the First Circuit
+    chars: 155099
+    lc_direction_label: 2
+  2021-025:
+    cluster: 7853458
+    how: docket:cadc/19-5048
+    lower_court: United States Court of Appeals for the District of Columbia Circuit
+    chars: 1859
+    lc_direction_label: 2
+  2021-027:
+    cluster: 4751438
+    how: docket:ca9/18-35845
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 41710
+    lc_direction_label: 1
+  2021-029:
+    cluster: 4803309
+    how: docket:ca4/19-7616
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 40087
+    lc_direction_label: 2
+  2021-030:
+    cluster: 5091130
+    how: docket:ca5/21-70004
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 32365
+    lc_direction_label: 1
+  2021-031:
+    cluster: 5928911
+    how: docket:ca9/19-15105
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 3660
+    lc_direction_label: 2
+  2021-032:
+    cluster: 4834699
+    how: docket:ca10/19-7056
+    lower_court: United States Court of Appeals for the Tenth Circuit
+    chars: 57200
+    lc_direction_label: 2
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1255,6 +1381,12 @@ settled:
   2020-062: unresolvable:United States Court of Appeals for the F|(2019-2054, 2019-2081)
   2021-002: no-lower-court
   2021-004: unresolvable:Court of Appeals of New York|(66 SSM 5)
+  2021-010: no-text
+  2021-011: no-text
+  2021-014: no-text
+  2021-016: no-text
+  2021-017: no-text
+  2021-026: no-text
 retrying:
   2017-031:
     tries: 1
