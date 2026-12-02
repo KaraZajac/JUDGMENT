@@ -1,15 +1,15 @@
-generated: '2026-11-30T23:48:40Z'
+generated: '2026-12-02T08:20:05Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 214
-  docket-no-cluster: 25
+  matched: 230
+  docket-no-cluster: 29
   no-lower-court: 4
-  no-text: 8
-  unresolvable: 54
+  no-text: 14
+  unresolvable: 58
   retrying: 2
-  untried: 215
+  untried: 185
 matches:
   2017-001:
     cluster: 3132501
@@ -1295,6 +1295,102 @@ matches:
     lower_court: United States Court of Appeals for the Tenth Circuit
     chars: 57200
     lc_direction_label: 2
+  2021-034:
+    cluster: 5290074
+    how: docket:ca5/21-50949
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 1303
+    lc_direction_label: 1
+  2021-038:
+    cluster: 9400930
+    how: docket:ca9/19-55616
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 128901
+    lc_direction_label: 1
+  2021-042:
+    cluster: 4801007
+    how: docket:ca10/19-1213
+    lower_court: United States Court of Appeals for the Tenth Circuit
+    chars: 36834
+    lc_direction_label: 1
+  2021-043:
+    cluster: 6905452
+    how: docket:ca5/19-50400
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 3750
+    lc_direction_label: 1
+  2021-044:
+    cluster: 4872699
+    how: docket:ca9/19-17213
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 49375
+    lc_direction_label: null
+  2021-045:
+    cluster: 8435836
+    how: docket:cadc/19-1140
+    lower_court: United States Court of Appeals for the District of Columbia Circuit
+    chars: 2134
+    lc_direction_label: 2
+  2021-046:
+    cluster: 9356700
+    how: docket:ca11/17-12653
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 32779
+    lc_direction_label: 1
+  2021-047:
+    cluster: 4796211
+    how: docket:ca6/19-4039
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 142797
+    lc_direction_label: 2
+  2021-048:
+    cluster: 4884859
+    how: docket:ca9/18-35789
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 80336
+    lc_direction_label: 2
+  2021-050:
+    cluster: 4761878
+    how: docket:ca7/19-2164
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 8772
+    lc_direction_label: 1
+  2021-051:
+    cluster: 4800897
+    how: docket:ca2/20-1544
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 18908
+    lc_direction_label: 1
+  2021-055:
+    cluster: 4864407
+    how: docket:cafc/19-1916
+    lower_court: United States Court of Appeals for the Federal Circuit
+    chars: 41206
+    lc_direction_label: 1
+  2021-057:
+    cluster: 4869373
+    how: docket:ca7/19-3226
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 33521
+    lc_direction_label: 2
+  2021-059:
+    cluster: 5289669
+    how: docket:ca6/21-2736
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 14774
+    lc_direction_label: 2
+  2021-061:
+    cluster: 7854971
+    how: docket:ca9/20-35222
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 1130
+    lc_direction_label: 2
+  2021-063:
+    cluster: 9371637
+    how: docket:ca11/20-11393
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 28778
+    lc_direction_label: 1
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1387,6 +1483,20 @@ settled:
   2021-016: no-text
   2021-017: no-text
   2021-026: no-text
+  2021-033: no-text
+  2021-035: docket-no-cluster:ca6/21-7000
+  2021-036: docket-no-cluster:ca8/21-3725
+  2021-037: no-text
+  2021-039: docket-no-cluster:ca1/20-1158
+  2021-040: unresolvable:United States District Court for the Dis|(19-cv-908 (NJR) (APM) (TJK))
+  2021-041: docket-no-cluster:ca1/19-2025
+  2021-049: unresolvable:Court of Appeals of Texas, Thirteenth Di|(13-17-00659-CV)
+  2021-053: unresolvable:Court of Appeal of California, Second Ap|(B297327)
+  2021-056: no-text
+  2021-058: no-text
+  2021-060: no-text
+  2021-062: unresolvable:Court of Criminal Appeals of Oklahoma|(F-2017-1203)
+  2021-064: no-text
 retrying:
   2017-031:
     tries: 1
