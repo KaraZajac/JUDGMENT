@@ -2,7 +2,7 @@ term: 2026
 coverage:
   argued: 16
   oyez_matched: 16
-  with_transcript: 13
+  with_transcript: 15
 cases:
   2026-d25-1003:
     docket: 25-1003
@@ -149,6 +149,56 @@ cases:
         tr: 3
         wr: 50
     sg_amicus: pet
+  2026-d25-183:
+    docket: 25-183
+    sessions: 1
+    justices:
+      JGRoberts:
+        tp: 12
+        wp: 121
+        tr: 13
+        wr: 121
+      CThomas:
+        tp: 2
+        wp: 78
+        tr: 2
+        wr: 18
+      SSotomayor:
+        tp: 10
+        wp: 343
+        tr: 16
+        wr: 424
+      SAAlito:
+        tp: 3
+        wp: 240
+        tr: 10
+        wr: 328
+      EKagan:
+        tp: 5
+        wp: 298
+        tr: 5
+        wr: 723
+      NMGorsuch:
+        tp: 15
+        wp: 574
+        tr: 14
+        wr: 364
+      KBJackson:
+        tp: 8
+        wp: 444
+        tr: 15
+        wr: 575
+      ACBarrett:
+        tp: 6
+        wp: 103
+        tr: 10
+        wr: 736
+      BMKavanaugh:
+        tp: 11
+        wp: 166
+        tr: 19
+        wr: 468
+    sg_amicus: resp
   2026-d25-352:
     docket: 25-352
     sessions: 1
@@ -596,6 +646,55 @@ cases:
         wp: 94
         tr: 4
         wr: 76
+  2026-d25-842:
+    docket: 25-842
+    sessions: 1
+    justices:
+      JGRoberts:
+        tp: 13
+        wp: 241
+        tr: 3
+        wr: 25
+      CThomas:
+        tp: 1
+        wp: 33
+        tr: 1
+        wr: 25
+      KBJackson:
+        tp: 16
+        wp: 584
+        tr: 2
+        wr: 73
+      ACBarrett:
+        tp: 5
+        wp: 169
+        tr: 3
+        wr: 167
+      SSotomayor:
+        tp: 25
+        wp: 440
+        tr: 29
+        wr: 562
+      SAAlito:
+        tp: 10
+        wp: 359
+        tr: 2
+        wr: 112
+      EKagan:
+        tp: 4
+        wp: 89
+        tr: 0
+        wr: 0
+      NMGorsuch:
+        tp: 0
+        wp: 0
+        tr: 3
+        wr: 48
+      BMKavanaugh:
+        tp: 0
+        wp: 0
+        tr: 4
+        wr: 150
   2026-d25-966:
     docket: 25-966
     sessions: 1

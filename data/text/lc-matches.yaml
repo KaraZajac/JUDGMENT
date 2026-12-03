@@ -1,15 +1,15 @@
-generated: '2026-12-02T08:20:05Z'
+generated: '2026-12-03T10:55:06Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 230
-  docket-no-cluster: 29
-  no-lower-court: 4
+  matched: 236
+  docket-no-cluster: 30
+  no-lower-court: 5
   no-text: 14
-  unresolvable: 58
+  unresolvable: 60
   retrying: 2
-  untried: 185
+  untried: 175
 matches:
   2017-001:
     cluster: 3132501
@@ -1391,6 +1391,42 @@ matches:
     lower_court: United States Court of Appeals for the Eleventh Circuit
     chars: 28778
     lc_direction_label: 1
+  2021-066:
+    cluster: 9398554
+    how: docket:ca9/18-56414
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 12124
+    lc_direction_label: 2
+  2021-067:
+    cluster: 5063879
+    how: docket:ca6/20-3346
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 34599
+    lc_direction_label: 2
+  2021-069:
+    cluster: 11073461
+    how: docket:ca5/21-10806
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 62533
+    lc_direction_label: 1
+  2022-001:
+    cluster: 239027
+    how: docket:ca9/19-35469
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 13276
+    lc_direction_label: 2
+  2022-005:
+    cluster: 10446317
+    how: docket:ca5/19-70022
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 41930
+    lc_direction_label: 1
+  2022-006:
+    cluster: 11073369
+    how: docket:ca9/20-55631
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 32151
+    lc_direction_label: 2
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1497,6 +1533,10 @@ settled:
   2021-060: no-text
   2021-062: unresolvable:Court of Criminal Appeals of Oklahoma|(F-2017-1203)
   2021-064: no-text
+  2021-068: docket-no-cluster:ca11/20-10958
+  2022-002: no-lower-court
+  2022-003: unresolvable:United States Court of Appeals for the F|(2020-1073)
+  2022-004: unresolvable:United States District Court for the Nor|(2:21-cv-1530)
 retrying:
   2017-031:
     tries: 1
