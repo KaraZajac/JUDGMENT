@@ -1,15 +1,15 @@
-generated: '2026-12-04T19:34:30Z'
+generated: '2026-12-05T17:42:45Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 259
-  docket-no-cluster: 32
+  matched: 261
+  docket-no-cluster: 34
   no-lower-court: 6
   no-text: 18
-  unresolvable: 65
+  unresolvable: 66
   retrying: 2
-  untried: 140
+  untried: 135
 matches:
   2017-001:
     cluster: 3132501
@@ -1565,6 +1565,18 @@ matches:
     lower_court: United States Court of Appeals for the Tenth Circuit
     chars: 83362
     lc_direction_label: 1
+  2022-048:
+    cluster: 5896036
+    how: docket:ca11/20-12667
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 33128
+    lc_direction_label: 1
+  2022-049:
+    cluster: 4851123
+    how: docket:ca2/18-3074
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 21361
+    lc_direction_label: 1
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1687,6 +1699,9 @@ settled:
   2022-040: no-lower-court
   2022-041: no-text
   2022-043: no-text
+  2022-045: docket-no-cluster:ca9/21-16969
+  2022-046: unresolvable:United States Court of Appeals for the F|(2020-1074)
+  2022-047: docket-no-cluster:ca2/20-33
 retrying:
   2017-031:
     tries: 1
