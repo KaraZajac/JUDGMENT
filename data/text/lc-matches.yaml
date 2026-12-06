@@ -1,15 +1,15 @@
-generated: '2026-12-05T17:42:45Z'
+generated: '2026-12-06T18:41:56Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 261
-  docket-no-cluster: 34
+  matched: 275
+  docket-no-cluster: 37
   no-lower-court: 6
-  no-text: 18
-  unresolvable: 66
+  no-text: 21
+  unresolvable: 69
   retrying: 2
-  untried: 135
+  untried: 112
 matches:
   2017-001:
     cluster: 3132501
@@ -1577,6 +1577,90 @@ matches:
     lower_court: United States Court of Appeals for the Second Circuit
     chars: 21361
     lc_direction_label: 1
+  2022-051:
+    cluster: 5296789
+    how: docket:ca9/20-16419
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 42695
+    lc_direction_label: 2
+  2022-052:
+    cluster: 7454523
+    how: docket:ca4/20-1363
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 144846
+    lc_direction_label: 1
+  2022-054:
+    cluster: 11073428
+    how: docket:ca7/20-2241
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 97408
+    lc_direction_label: 1
+  2022-057:
+    cluster: 7454497
+    how: docket:ca4/21-6423
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 16538
+    lc_direction_label: 2
+  2022-058:
+    cluster: 6476673
+    how: docket:ca9/21-55537
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 28526
+    lc_direction_label: 2
+  2022-059:
+    cluster: 6357521
+    how: docket:ca8/20-3730
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 27900
+    lc_direction_label: 2
+  2022-061:
+    cluster: 6476852
+    how: docket:ca6/20-4303
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 236390
+    lc_direction_label: 2
+  2022-062:
+    cluster: 6621970
+    how: docket:ca5/22-40367
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 72631
+    lc_direction_label: 1
+  2023-001:
+    cluster: 6622736
+    how: docket:ca8/21-1609
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 14550
+    lc_direction_label: 1
+  2023-005:
+    cluster: 7860960
+    how: docket:ca3/21-1562
+    lower_court: United States Court of Appeals for the Third Circuit
+    chars: 24892
+    lc_direction_label: 3
+  2023-007:
+    cluster: 6622820
+    how: docket:ca11/21-13484
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 14574
+    lc_direction_label: 1
+  2023-008:
+    cluster: 10049721
+    how: docket:ca6/21-2977
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 24750
+    lc_direction_label: 1
+  2023-009:
+    cluster: 7441135
+    how: docket:ca9/21-55118
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 91678
+    lc_direction_label: 2
+  2023-011:
+    cluster: 7859305
+    how: docket:ca3/21-2149
+    lower_court: United States Court of Appeals for the Third Circuit
+    chars: 61596
+    lc_direction_label: 2
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1702,6 +1786,15 @@ settled:
   2022-045: docket-no-cluster:ca9/21-16969
   2022-046: unresolvable:United States Court of Appeals for the F|(2020-1074)
   2022-047: docket-no-cluster:ca2/20-33
+  2022-050: no-text
+  2022-053: no-text
+  2022-055: unresolvable:Court of Appeals of Colorado|(17CA1465)
+  2022-056: docket-no-cluster:ca1/21-1153
+  2023-002: no-text
+  2023-003: docket-no-cluster:ca1/21-1410
+  2023-004: docket-no-cluster:ca2/20-4202
+  2023-006: unresolvable:United States District Court for the Dis|(3:21-cv-03302-MGL-TJH-RMG)
+  2023-010: unresolvable:United States Court of Appeals for the F|(2020-2205)
 retrying:
   2017-031:
     tries: 1
