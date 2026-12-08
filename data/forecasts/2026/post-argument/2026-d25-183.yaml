@@ -1,0 +1,72 @@
+id: 2026-d25-183
+name: Crowther v. Board of Regents of the University System of Georgia
+term: 2026
+generated: '2026-12-08T02:54:09Z'
+stage: post-argument
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: see docs/postargument-gate.md
+features:
+  issue_area: 2
+  issue_area_basis: Title IX employment sex-discrimination suits
+  lc_direction: conservative
+  lc_direction_basis: "employee plaintiffs petitioned \u2014 decision below rejected Title IX employment\
+    \ discrimination suits (anti-discrimination-claimant)."
+  question_text: false
+  argued: '2026-11-30'
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+  oral_argument:
+    sessions: 1
+    bench_turns_to_petitioner: 72
+    bench_turns_to_respondent: 104
+    bench_words_to_petitioner: 2367
+    bench_words_to_respondent: 3757
+    justices_with_turns: 9
+    sg_amicus_supports: resp
+prediction:
+  p_reverse: 0.807
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 6.76
+  reverse_vote_distribution:
+    9-0: 0.367
+    8-1: 0.16
+    7-2: 0.114
+    6-3: 0.091
+    5-4: 0.076
+    4-5: 0.054
+    3-6: 0.045
+    2-7: 0.038
+    1-8: 0.028
+    0-9: 0.027
+votes:
+- justice: JGRoberts
+  p_reverse: 0.702
+  p_liberal: 0.545
+- justice: CThomas
+  p_reverse: 0.552
+  p_liberal: 0.291
+- justice: SAAlito
+  p_reverse: 0.735
+  p_liberal: 0.461
+- justice: SSotomayor
+  p_reverse: 0.81
+  p_liberal: 0.833
+- justice: EKagan
+  p_reverse: 0.895
+  p_liberal: 0.865
+- justice: NMGorsuch
+  p_reverse: 0.474
+  p_liberal: 0.291
+- justice: BMKavanaugh
+  p_reverse: 0.818
+  p_liberal: 0.714
+- justice: ACBarrett
+  p_reverse: 0.868
+  p_liberal: 0.714
+- justice: KBJackson
+  p_reverse: 0.903
+  p_liberal: 0.866

@@ -1,0 +1,70 @@
+id: 2026-d25-246
+name: Jouppi v. Alaska
+term: 2026
+generated: '2026-12-08T02:54:09Z'
+stage: post-argument
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: see docs/postargument-gate.md
+features:
+  issue_area: null
+  issue_area_basis: not coded (missing)
+  lc_direction: null
+  lc_direction_basis: not coded (missing)
+  question_text: false
+  argued: '2026-12-01'
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+  oral_argument:
+    sessions: 1
+    bench_turns_to_petitioner: 142
+    bench_turns_to_respondent: 134
+    bench_words_to_petitioner: 6004
+    bench_words_to_respondent: 4005
+    justices_with_turns: 9
+prediction:
+  p_reverse: 0.486
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 4.4
+  reverse_vote_distribution:
+    9-0: 0.121
+    8-1: 0.093
+    7-2: 0.099
+    6-3: 0.084
+    5-4: 0.09
+    4-5: 0.095
+    3-6: 0.085
+    2-7: 0.094
+    1-8: 0.104
+    0-9: 0.137
+votes:
+- justice: JGRoberts
+  p_reverse: 0.422
+  p_liberal: 0.866
+- justice: CThomas
+  p_reverse: 0.754
+  p_liberal: 0.696
+- justice: SAAlito
+  p_reverse: 0.338
+  p_liberal: 0.79
+- justice: SSotomayor
+  p_reverse: 0.573
+  p_liberal: 0.833
+- justice: EKagan
+  p_reverse: 0.263
+  p_liberal: 0.936
+- justice: NMGorsuch
+  p_reverse: 0.702
+  p_liberal: 0.866
+- justice: BMKavanaugh
+  p_reverse: 0.587
+  p_liberal: 0.828
+- justice: ACBarrett
+  p_reverse: 0.474
+  p_liberal: 0.837
+- justice: KBJackson
+  p_reverse: 0.288
+  p_liberal: 0.866

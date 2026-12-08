@@ -1,0 +1,71 @@
+id: 2026-d25-842
+name: Wassily v. Blanche
+term: 2026
+generated: '2026-12-08T02:54:09Z'
+stage: post-argument
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: see docs/postargument-gate.md
+features:
+  issue_area: 2
+  issue_area_basis: immigration - LPR adjustment after asylum termination (Barton convention)
+  lc_direction: conservative
+  lc_direction_basis: "noncitizen petitioned \u2014 Second Circuit (22-6247) denied LPR adjustment after\
+    \ asylum termination (anti-immigrant-claimant below)."
+  question_text: false
+  argued: '2026-11-30'
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+  oral_argument:
+    sessions: 1
+    bench_turns_to_petitioner: 74
+    bench_turns_to_respondent: 47
+    bench_words_to_petitioner: 1915
+    bench_words_to_respondent: 1162
+    justices_with_turns: 9
+prediction:
+  p_reverse: 0.506
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 4.59
+  reverse_vote_distribution:
+    9-0: 0.17
+    8-1: 0.101
+    7-2: 0.08
+    6-3: 0.072
+    5-4: 0.082
+    4-5: 0.081
+    3-6: 0.075
+    2-7: 0.089
+    1-8: 0.117
+    0-9: 0.131
+votes:
+- justice: JGRoberts
+  p_reverse: 0.422
+  p_liberal: 0.369
+- justice: CThomas
+  p_reverse: 0.343
+  p_liberal: 0.247
+- justice: SAAlito
+  p_reverse: 0.381
+  p_liberal: 0.247
+- justice: SSotomayor
+  p_reverse: 0.801
+  p_liberal: 0.899
+- justice: EKagan
+  p_reverse: 0.549
+  p_liberal: 0.696
+- justice: NMGorsuch
+  p_reverse: 0.549
+  p_liberal: 0.545
+- justice: BMKavanaugh
+  p_reverse: 0.552
+  p_liberal: 0.531
+- justice: ACBarrett
+  p_reverse: 0.522
+  p_liberal: 0.461
+- justice: KBJackson
+  p_reverse: 0.474
+  p_liberal: 0.714
