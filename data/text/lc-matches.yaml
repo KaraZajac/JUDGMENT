@@ -1,15 +1,15 @@
-generated: '2026-12-06T18:41:56Z'
+generated: '2026-12-08T00:20:20Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 275
-  docket-no-cluster: 37
-  no-lower-court: 6
-  no-text: 21
-  unresolvable: 69
+  matched: 291
+  docket-no-cluster: 41
+  no-lower-court: 7
+  no-text: 27
+  unresolvable: 74
   retrying: 2
-  untried: 112
+  untried: 80
 matches:
   2017-001:
     cluster: 3132501
@@ -1661,6 +1661,102 @@ matches:
     lower_court: United States Court of Appeals for the Third Circuit
     chars: 61596
     lc_direction_label: 2
+  2023-014:
+    cluster: 6457386
+    how: docket:ca8/20-2975
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 34656
+    lc_direction_label: 1
+  2023-016:
+    cluster: 8242062
+    how: docket:ca3/21-3166
+    lower_court: United States Court of Appeals for the Third Circuit
+    chars: 5899
+    lc_direction_label: 1
+  2023-017:
+    cluster: 9302896
+    how: docket:ca5/20-60262
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 3448
+    lc_direction_label: 1
+  2023-019:
+    cluster: 9367649
+    how: docket:ca9/20-36122
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 32488
+    lc_direction_label: 2
+  2023-020:
+    cluster: 8405084
+    how: docket:ca5/20-61007
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 12071
+    lc_direction_label: 1
+  2023-021:
+    cluster: 7860628
+    how: docket:ca3/21-1510
+    lower_court: United States Court of Appeals for the Third Circuit
+    chars: 28423
+    lc_direction_label: 1
+  2023-024:
+    cluster: 6472882
+    how: docket:ca9/20-35904
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 58394
+    lc_direction_label: 2
+  2023-026:
+    cluster: 11073560
+    how: docket:ca10/20-3203
+    lower_court: United States Court of Appeals for the Tenth Circuit
+    chars: 40001
+    lc_direction_label: 2
+  2023-028:
+    cluster: 9353437
+    how: docket:ca2/21-2524
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 22763
+    lc_direction_label: 2
+  2023-029:
+    cluster: 9357550
+    how: docket:ca5/21-40750
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 3812
+    lc_direction_label: 2
+  2023-032:
+    cluster: 9330355
+    how: docket:ca8/22-1639
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 23393
+    lc_direction_label: 2
+  2023-035:
+    cluster: 9379910
+    how: docket:ca11/21-13232
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 36286
+    lc_direction_label: 2
+  2023-037:
+    cluster: 9370410
+    how: docket:ca2/14-1908
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 21162
+    lc_direction_label: 1
+  2023-040:
+    cluster: 9367625
+    how: docket:ca9/22-15209
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 15700
+    lc_direction_label: 2
+  2023-041:
+    cluster: 9425336
+    how: docket:ca5/23-30445
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 172181
+    lc_direction_label: 2
+  2023-043:
+    cluster: 9369106
+    how: docket:ca9/21-50238
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 10081
+    lc_direction_label: 1
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1795,6 +1891,22 @@ settled:
   2023-004: docket-no-cluster:ca2/20-4202
   2023-006: unresolvable:United States District Court for the Dis|(3:21-cv-03302-MGL-TJH-RMG)
   2023-010: unresolvable:United States Court of Appeals for the F|(2020-2205)
+  2023-012: no-text
+  2023-013: unresolvable:United States Court of Appeals for the F|(2020-1637)
+  2023-015: no-text
+  2023-018: unresolvable:Supreme Court of Georgia|(S22A0605)
+  2023-022: docket-no-cluster:ca2/22-110
+  2023-023: unresolvable:Supreme Court of Colorado|(23SA300)
+  2023-025: unresolvable:Court of Appeal of California, Third App|(C093682)
+  2023-027: unresolvable:Court of Appeals of Arizona, Division On|(1 CA-CR 21-0451)
+  2023-033: no-text
+  2023-034: docket-no-cluster:cadc/23-1183
+  2023-038: docket-no-cluster:ca2/21-400
+  2023-039: no-text
+  2023-042: docket-no-cluster:ca2/21-636
+  2023-044: no-text
+  2023-045: no-text
+  2023-046: no-lower-court
 retrying:
   2017-031:
     tries: 1
