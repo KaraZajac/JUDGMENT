@@ -2,7 +2,7 @@ term: 2026
 coverage:
   argued: 21
   oyez_matched: 21
-  with_transcript: 16
+  with_transcript: 17
 cases:
   2026-d25-1003:
     docket: 25-1003
@@ -199,6 +199,56 @@ cases:
         tr: 19
         wr: 468
     sg_amicus: resp
+  2026-d25-238:
+    docket: 25-238
+    sessions: 1
+    justices:
+      JGRoberts:
+        tp: 35
+        wp: 342
+        tr: 9
+        wr: 131
+      CThomas:
+        tp: 14
+        wp: 350
+        tr: 8
+        wr: 155
+      SSotomayor:
+        tp: 45
+        wp: 1094
+        tr: 9
+        wr: 141
+      EKagan:
+        tp: 38
+        wp: 1434
+        tr: 9
+        wr: 245
+      KBJackson:
+        tp: 33
+        wp: 1684
+        tr: 7
+        wr: 262
+      SAAlito:
+        tp: 10
+        wp: 324
+        tr: 32
+        wr: 824
+      NMGorsuch:
+        tp: 19
+        wp: 633
+        tr: 17
+        wr: 385
+      BMKavanaugh:
+        tp: 20
+        wp: 647
+        tr: 17
+        wr: 511
+      ACBarrett:
+        tp: 27
+        wp: 1098
+        tr: 4
+        wr: 272
+    sg_amicus: pet
   2026-d25-246:
     docket: 25-246
     sessions: 1
