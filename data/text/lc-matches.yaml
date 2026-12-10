@@ -1,15 +1,15 @@
-generated: '2026-12-08T21:00:25Z'
+generated: '2026-12-10T01:48:05Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 291
+  matched: 308
   docket-no-cluster: 41
   no-lower-court: 7
-  no-text: 27
-  unresolvable: 74
+  no-text: 36
+  unresolvable: 78
   retrying: 2
-  untried: 80
+  untried: 50
 matches:
   2017-001:
     cluster: 3132501
@@ -1757,6 +1757,108 @@ matches:
     lower_court: United States Court of Appeals for the Ninth Circuit
     chars: 10081
     lc_direction_label: 1
+  2023-047:
+    cluster: 9367651
+    how: docket:ca9/21-15641
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 30071
+    lc_direction_label: 2
+  2023-049:
+    cluster: 9391125
+    how: docket:ca5/23-10362
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 82320
+    lc_direction_label: 1
+  2023-050:
+    cluster: 9419323
+    how: docket:ca7/22-1926
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 14691
+    lc_direction_label: 1
+  2023-051:
+    cluster: 9403763
+    how: docket:ca8/21-3683
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 27930
+    lc_direction_label: 2
+  2023-052:
+    cluster: 9407011
+    how: docket:ca7/21-2986
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 76805
+    lc_direction_label: 2
+  2023-053:
+    cluster: 9357824
+    how: docket:ca6/21-3996
+    lower_court: United States Court of Appeals for the Sixth Circuit
+    chars: 29187
+    lc_direction_label: 1
+  2023-055:
+    cluster: 9367671
+    how: docket:ca9/18-99005
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 187473
+    lc_direction_label: 2
+  2023-056:
+    cluster: 9411685
+    how: docket:ca9/20-35752
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 295484
+    lc_direction_label: 2
+  2023-060:
+    cluster: 9429108
+    how: docket:ca9/23-35440
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 27647
+    lc_direction_label: 2
+  2023-061:
+    cluster: 9460676
+    how: docket:cadc/23-3228
+    lower_court: United States Court of Appeals for the District of Columbia Circuit
+    chars: 3125
+    lc_direction_label: 1
+  2023-062:
+    cluster: 6470924
+    how: docket:ca11/21-12355
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 118522
+    lc_direction_label: 2
+  2024-001:
+    cluster: 9416460
+    how: docket:ca11/22-12429
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 21751
+    lc_direction_label: 1
+  2024-002:
+    cluster: 9421439
+    how: docket:ca2/22-349
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 43478
+    lc_direction_label: 2
+  2024-003:
+    cluster: 9369267
+    how: docket:ca5/21-60766
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 2274
+    lc_direction_label: 1
+  2024-010:
+    cluster: 9417683
+    how: docket:ca7/22-1515
+    lower_court: United States Court of Appeals for the Seventh Circuit
+    chars: 33146
+    lc_direction_label: 2
+  2024-011:
+    cluster: 9424116
+    how: docket:cadc/22-5214
+    lower_court: United States Court of Appeals for the District of Columbia Circuit
+    chars: 25142
+    lc_direction_label: 1
+  2024-012:
+    cluster: 9416784
+    how: docket:ca4/21-1897
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 33616
+    lc_direction_label: 2
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -1907,6 +2009,19 @@ settled:
   2023-044: no-text
   2023-045: no-text
   2023-046: no-lower-court
+  2023-048: unresolvable:United States Court of Appeals for the F|(2022-2254)
+  2023-054: no-text
+  2023-057: no-text
+  2023-058: no-text
+  2023-059: no-text
+  2024-004: unresolvable:Supreme Court of Alabama|(SC-2022-0897)
+  2024-005: no-text
+  2024-006: no-text
+  2024-007: unresolvable:Court of Criminal Appeals of Oklahoma|(PCD-2023-267)
+  2024-008: no-text
+  2024-009: unresolvable:United States Court of Appeals for the F|(2022-1089)
+  2024-013: no-text
+  2024-014: no-text
 retrying:
   2017-031:
     tries: 1
