@@ -1,15 +1,15 @@
-generated: '2026-12-11T04:11:09Z'
+generated: '2026-12-13T01:49:10Z'
 terms:
 - 2017
 - 2024
 status_counts:
-  matched: 324
-  docket-no-cluster: 43
+  matched: 342
+  docket-no-cluster: 44
   no-lower-court: 7
-  no-text: 44
-  unresolvable: 79
+  no-text: 45
+  unresolvable: 82
   retrying: 2
-  untried: 23
+  untried: 0
 matches:
   2017-001:
     cluster: 3132501
@@ -1955,6 +1955,114 @@ matches:
     lower_court: United States Court of Appeals for the Fifth Circuit
     chars: 59149
     lc_direction_label: 2
+  2024-046:
+    cluster: 9497531
+    how: docket:ca4/22-1609
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 9914
+    lc_direction_label: 2
+  2024-048:
+    cluster: 9386570
+    how: docket:ca5/22-60008
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 31863
+    lc_direction_label: 1
+  2024-049:
+    cluster: 10289420
+    how: docket:cadc/24-1113
+    lower_court: United States Court of Appeals for the District of Columbia Circuit
+    chars: 159628
+    lc_direction_label: 1
+  2024-050:
+    cluster: 9417000
+    how: docket:ca8/22-1796
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 33244
+    lc_direction_label: 2
+  2024-052:
+    cluster: 9493605
+    how: docket:ca5/21-11031
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 39555
+    lc_direction_label: 1
+  2024-053:
+    cluster: 9425200
+    how: docket:ca2/22-76
+    lower_court: United States Court of Appeals for the Second Circuit
+    chars: 207820
+    lc_direction_label: 2
+  2024-054:
+    cluster: 7454513
+    how: docket:ca4/21-1043
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 53439
+    lc_direction_label: 2
+  2024-055:
+    cluster: 9685932
+    how: docket:ca5/23-10326
+    lower_court: United States Court of Appeals for the Fifth Circuit
+    chars: 180052
+    lc_direction_label: 1
+  2024-056:
+    cluster: 11040735
+    how: docket:ca4/20-1766
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 34080
+    lc_direction_label: 1
+  2024-057:
+    cluster: 9487070
+    how: docket:ca3/22-2244
+    lower_court: United States Court of Appeals for the Third Circuit
+    chars: 137804
+    lc_direction_label: 1
+  2024-058:
+    cluster: 9502952
+    how: docket:ca4/23-1890
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 118016
+    lc_direction_label: 2
+  2024-059:
+    cluster: 9491853
+    how: docket:cadc/22-1081
+    lower_court: United States Court of Appeals for the District of Columbia Circuit
+    chars: 169436
+    lc_direction_label: 1
+  2024-061:
+    cluster: 9486450
+    how: docket:ca8/23-1399
+    lower_court: United States Court of Appeals for the Eighth Circuit
+    chars: 14622
+    lc_direction_label: 1
+  2024-062:
+    cluster: 9495374
+    how: docket:ca11/23-10062
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 33087
+    lc_direction_label: 1
+  2024-063:
+    cluster: 9473399
+    how: docket:ca9/22-55873
+    lower_court: United States Court of Appeals for the Ninth Circuit
+    chars: 12344
+    lc_direction_label: null
+  2024-066:
+    cluster: 10274319
+    how: docket:ca11/21-14519
+    lower_court: United States Court of Appeals for the Eleventh Circuit
+    chars: 18763
+    lc_direction_label: 2
+  2024-067:
+    cluster: 10948617
+    how: docket:ca10/15-6190
+    lower_court: United States Court of Appeals for the Tenth Circuit
+    chars: 27565
+    lc_direction_label: 1
+  2024-068:
+    cluster: 10015655
+    how: docket:ca4/23-6246
+    lower_court: United States Court of Appeals for the Fourth Circuit
+    chars: 61074
+    lc_direction_label: 2
 settled:
   2017-004: unresolvable:United States District Court for the Wes|(15-cv-421-bbc)
   2017-009: no-text
@@ -2129,10 +2237,15 @@ settled:
   2024-034: no-text
   2024-037: no-text
   2024-043: docket-no-cluster:ca10/23-9514
+  2024-045: no-text
+  2024-051: unresolvable:Supreme Court of Wisconsin|(2020AP2007)
+  2024-060: unresolvable:United States Court of Appeals for the F|(2022-2011)
+  2024-064: unresolvable:Supreme Court of Oklahoma|(121,694)
+  2024-065: docket-no-cluster:ca4/25-1153
 retrying:
   2017-031:
-    tries: 1
+    tries: 2
     last: no-scotus-docket
   2017-055:
-    tries: 1
+    tries: 2
     last: no-scotus-docket
