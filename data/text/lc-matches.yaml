@@ -1,14 +1,15 @@
-generated: '2026-12-13T01:49:10Z'
+generated: '2026-12-14T00:18:27Z'
 terms:
 - 2017
 - 2024
 status_counts:
   matched: 342
   docket-no-cluster: 44
+  gave-up: 2
   no-lower-court: 7
   no-text: 45
   unresolvable: 82
-  retrying: 2
+  retrying: 0
   untried: 0
 matches:
   2017-001:
@@ -2073,6 +2074,7 @@ settled:
   2017-020: unresolvable:Court of Appeals of Colorado|(14CA1351)
   2017-024: unresolvable:United States Court of Appeals for the F|(2015-1855)
   2017-025: unresolvable:United States Court of Appeals for the F|(2015-1346, 2015-1347)
+  2017-031: gave-up:no-scotus-docket
   2017-032: no-lower-court
   2017-035: docket-no-cluster:afcca/16-0635
   2017-036: docket-no-cluster:afcca/16-0651
@@ -2080,6 +2082,7 @@ settled:
   2017-039: unresolvable:Supreme Court of Louisiana|(2014-KA-1449)
   2017-042: unresolvable:Supreme Court of Virginia|(160102)
   2017-052: unresolvable:United States District Court for the Dis|(1:13-cv-03233-JKB)
+  2017-055: gave-up:no-scotus-docket
   2017-058: unresolvable:United States Court of Appeals for the F|(2013-1527, 2014-1121, 2014-1526, 2014-1
   2017-059: unresolvable:Supreme Court of South Dakota|(28160-a-GAS)
   2017-064: unresolvable:Supreme Court of Washington|(91622-5)
@@ -2242,10 +2245,4 @@ settled:
   2024-060: unresolvable:United States Court of Appeals for the F|(2022-2011)
   2024-064: unresolvable:Supreme Court of Oklahoma|(121,694)
   2024-065: docket-no-cluster:ca4/25-1153
-retrying:
-  2017-031:
-    tries: 2
-    last: no-scotus-docket
-  2017-055:
-    tries: 2
-    last: no-scotus-docket
+retrying: {}
