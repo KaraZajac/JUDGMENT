@@ -1,7 +1,7 @@
 id: 2026-d25-735
 name: Johnson v. United States Congress
 term: 2026
-generated: '2026-12-08T02:54:09Z'
+generated: '2026-12-15T10:42:22Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -44,28 +44,28 @@ prediction:
 votes:
 - justice: JGRoberts
   p_reverse: 0.479
-  p_liberal: 0.865
+  p_liberal: 0.837
 - justice: CThomas
   p_reverse: 0.474
-  p_liberal: 0.79
+  p_liberal: 0.787
 - justice: SAAlito
   p_reverse: 0.41
-  p_liberal: 0.747
+  p_liberal: 0.707
 - justice: SSotomayor
   p_reverse: 0.722
-  p_liberal: 0.865
+  p_liberal: 0.833
 - justice: EKagan
   p_reverse: 0.411
-  p_liberal: 0.747
+  p_liberal: 0.707
 - justice: NMGorsuch
   p_reverse: 0.754
   p_liberal: 0.866
 - justice: BMKavanaugh
   p_reverse: 0.522
-  p_liberal: 0.828
+  p_liberal: 0.79
 - justice: ACBarrett
   p_reverse: 0.479
-  p_liberal: 0.837
+  p_liberal: 0.829
 - justice: KBJackson
   p_reverse: 0.735
-  p_liberal: 0.805
+  p_liberal: 0.79

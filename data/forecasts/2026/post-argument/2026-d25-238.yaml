@@ -1,0 +1,72 @@
+id: 2026-d25-238
+name: Viramontes v. Cook County, Illinois
+term: 2026
+generated: '2026-12-15T10:42:22Z'
+stage: post-argument
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: see docs/postargument-gate.md
+features:
+  issue_area: 1
+  issue_area_basis: Second Amendment right to possess AR-15 platform rifles (Bruen convention 10600)
+  lc_direction: liberal
+  lc_direction_basis: "gun owners petitioned \u2014 Seventh Circuit (24-1437) upheld Cook County's AR-15\
+    \ ban (pro-gun-control below, SCDB convention)."
+  question_text: false
+  argued: '2026-12-02'
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+  oral_argument:
+    sessions: 1
+    bench_turns_to_petitioner: 241
+    bench_turns_to_respondent: 112
+    bench_words_to_petitioner: 7598
+    bench_words_to_respondent: 2926
+    justices_with_turns: 9
+    sg_amicus_supports: pet
+prediction:
+  p_reverse: 0.843
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 6.49
+  reverse_vote_distribution:
+    9-0: 0.236
+    8-1: 0.138
+    7-2: 0.145
+    6-3: 0.232
+    5-4: 0.091
+    4-5: 0.052
+    3-6: 0.037
+    2-7: 0.027
+    1-8: 0.021
+    0-9: 0.019
+votes:
+- justice: JGRoberts
+  p_reverse: 0.895
+  p_liberal: 0.291
+- justice: CThomas
+  p_reverse: 0.895
+  p_liberal: 0.247
+- justice: SAAlito
+  p_reverse: 0.949
+  p_liberal: 0.067
+- justice: SSotomayor
+  p_reverse: 0.41
+  p_liberal: 0.866
+- justice: EKagan
+  p_reverse: 0.422
+  p_liberal: 0.79
+- justice: NMGorsuch
+  p_reverse: 0.842
+  p_liberal: 0.46
+- justice: BMKavanaugh
+  p_reverse: 0.927
+  p_liberal: 0.247
+- justice: ACBarrett
+  p_reverse: 0.81
+  p_liberal: 0.436
+- justice: KBJackson
+  p_reverse: 0.343
+  p_liberal: 0.787
