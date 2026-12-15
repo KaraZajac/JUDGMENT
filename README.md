@@ -164,6 +164,10 @@ resolves to the latest archived version (v1.1.0: 10.5281/zenodo.21213039); right
 attribution for the layered dataset are documented in
 [DATA-RIGHTS.md](DATA-RIGHTS.md).
 
+## Community
+
+Questions and ideas are welcome in this project's thread in [The Abyss](https://discord.gg/TGh8Ww2acj), my Discord server for cybersecurity, geopolitics, elections and privacy.
+
 ## Licensing
 
 Code and original documentation: [MIT](LICENSE). The generated dataset derives from
