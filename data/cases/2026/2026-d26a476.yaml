@@ -4,8 +4,42 @@ term: 2026
 provisional: true
 sources:
 - courtlistener
+- supremecourt.gov
 docket: 26A476
 citation:
   us: 610 U.S. 1
 dates:
   decided: '2026-10-14'
+votes:
+- justice: JGRoberts
+  vote: majority
+  in_majority: true
+- justice: CThomas
+  vote: majority
+  in_majority: true
+- justice: SAAlito
+  vote: majority
+  in_majority: true
+- justice: SSotomayor
+  vote: majority
+  in_majority: true
+- justice: EKagan
+  vote: majority
+  in_majority: true
+- justice: NMGorsuch
+  vote: majority
+  in_majority: true
+- justice: BMKavanaugh
+  vote: majority
+  in_majority: true
+- justice: ACBarrett
+  vote: majority
+  in_majority: true
+- justice: KBJackson
+  vote: majority
+  in_majority: true
+vote_source: slip-opinion-syllabus (parsed; SCDB supersedes)
+decision:
+  majority_votes: 9
+  minority_votes: 0
+  type: per-curiam-no-argument

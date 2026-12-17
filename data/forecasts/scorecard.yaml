@@ -1,16 +1,126 @@
-generated: '2026-12-16T04:02:42Z'
-summary: null
-scored: []
-unscoreable:
+generated: '2026-12-17T15:29:27Z'
+summary:
+  cases_scored: 1
+  case_accuracy: 1.0
+  case_brier: 0.1056
+  mean_p_reverse: 0.675
+  share_reversed: 1.0
+  justice_votes_scored: 9
+  justice_vote_accuracy: 1.0
+scored:
 - id: 2026-d25-459
   name: Salazar v. Paramount Global
-  reason: no scoreable outcome
+  term: 2026
+  forecast_generated: '2026-11-09T22:57:28Z'
+  decided: '2026-12-09'
+  p_reverse: 0.675
+  outcome: reversed
+  basis: winning-party-proxy
+  hit: true
+  brier: 0.1056
+  justice_votes:
+    n: 9
+    hits: 9
+    brier: 0.1202
+    votes:
+    - justice: JGRoberts
+      p_reverse: 0.676
+      voted_reverse: true
+      hit: true
+    - justice: CThomas
+      p_reverse: 0.688
+      voted_reverse: true
+      hit: true
+    - justice: SAAlito
+      p_reverse: 0.676
+      voted_reverse: true
+      hit: true
+    - justice: SSotomayor
+      p_reverse: 0.598
+      voted_reverse: true
+      hit: true
+    - justice: EKagan
+      p_reverse: 0.598
+      voted_reverse: true
+      hit: true
+    - justice: NMGorsuch
+      p_reverse: 0.676
+      voted_reverse: true
+      hit: true
+    - justice: BMKavanaugh
+      p_reverse: 0.676
+      voted_reverse: true
+      hit: true
+    - justice: ACBarrett
+      p_reverse: 0.717
+      voted_reverse: true
+      hit: true
+    - justice: KBJackson
+      p_reverse: 0.598
+      voted_reverse: true
+      hit: true
+unscoreable: []
 awaiting_decision: 50
 post_argument:
-  summary: null
-  scored: []
-  unscoreable:
+  summary:
+    cases_scored: 1
+    case_accuracy: 1.0
+    case_brier: 0.1037
+    mean_p_reverse: 0.678
+    share_reversed: 1.0
+    justice_votes_scored: 9
+    justice_vote_accuracy: 1.0
+  scored:
   - id: 2026-d25-459
     name: Salazar v. Paramount Global
-    reason: no scoreable outcome
+    term: 2026
+    forecast_generated: '2026-12-08T02:54:09Z'
+    decided: '2026-12-09'
+    p_reverse: 0.678
+    outcome: reversed
+    basis: winning-party-proxy
+    hit: true
+    brier: 0.1037
+    justice_votes:
+      n: 9
+      hits: 9
+      brier: 0.1183
+      votes:
+      - justice: JGRoberts
+        p_reverse: 0.702
+        voted_reverse: true
+        hit: true
+      - justice: CThomas
+        p_reverse: 0.606
+        voted_reverse: true
+        hit: true
+      - justice: SAAlito
+        p_reverse: 0.526
+        voted_reverse: true
+        hit: true
+      - justice: SSotomayor
+        p_reverse: 0.702
+        voted_reverse: true
+        hit: true
+      - justice: EKagan
+        p_reverse: 0.801
+        voted_reverse: true
+        hit: true
+      - justice: NMGorsuch
+        p_reverse: 0.651
+        voted_reverse: true
+        hit: true
+      - justice: BMKavanaugh
+        p_reverse: 0.606
+        voted_reverse: true
+        hit: true
+      - justice: ACBarrett
+        p_reverse: 0.627
+        voted_reverse: true
+        hit: true
+      - justice: KBJackson
+        p_reverse: 0.773
+        voted_reverse: true
+        hit: true
+  unscoreable: []
   awaiting_decision: 16

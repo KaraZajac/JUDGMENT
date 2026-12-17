@@ -3,13 +3,18 @@ name: Salazar v. Paramount Global
 term: 2026
 provisional: true
 sources:
-- courtlistener
 - oyez
+- courtlistener
 docket: 25-459
 dates:
   granted: '2026-01-26'
   argued: '2026-10-14'
   decided: '2026-12-09'
+decision:
+  type: opinion-of-the-court
+  winning_party: petitioner
+  majority_votes: 9
+  minority_votes: 0
 lower_court:
   name: United States Court of Appeals for the Sixth Circuit
 parties:
@@ -19,3 +24,51 @@ question: Does the phrase “goods or services from a video tape service provide
   Act’s definition of “consumer,” refer to all of a video tape service provider’s goods or services or only to its
   audiovisual goods or services?
 oyez_url: https://www.oyez.org/cases/2026/25-459
+opinions:
+  majority_author: NMGorsuch
+votes:
+- justice: NMGorsuch
+  vote: majority
+  in_majority: true
+  opinion: wrote
+- justice: ACBarrett
+  vote: regular-concurrence
+  in_majority: true
+  opinion: wrote
+  joined:
+  - NMGorsuch
+- justice: JGRoberts
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
+- justice: CThomas
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
+- justice: SAAlito
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
+- justice: SSotomayor
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
+- justice: EKagan
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
+- justice: KBJackson
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
+- justice: BMKavanaugh
+  vote: majority
+  in_majority: true
+  joined:
+  - NMGorsuch
