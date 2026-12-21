@@ -1,0 +1,73 @@
+id: 2026-d25-840
+name: International Partners for Ethical Care, Inc. v. Ferguson
+term: 2026
+generated: '2026-12-21T21:36:09Z'
+stage: post-argument
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: see docs/postargument-gate.md
+features:
+  issue_area: 9
+  issue_area_basis: standing of parents to challenge state law (judicial power convention)
+  lc_direction: conservative
+  lc_direction_basis: "parents petitioned after standing denial \u2014 Ninth Circuit (24-3661) barred\
+    \ their challenge to Washington's law. SCDB judicial-power convention codes denial of access to courts\
+    \ as conservative (the underlying politics cut opposite; the codebook rules)."
+  question_text: false
+  argued: '2026-12-07'
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+  oral_argument:
+    sessions: 1
+    bench_turns_to_petitioner: 222
+    bench_turns_to_respondent: 182
+    bench_words_to_petitioner: 6122
+    bench_words_to_respondent: 4996
+    justices_with_turns: 9
+    sg_amicus_supports: pet
+prediction:
+  p_reverse: 0.784
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 6.59
+  reverse_vote_distribution:
+    9-0: 0.36
+    8-1: 0.143
+    7-2: 0.105
+    6-3: 0.092
+    5-4: 0.083
+    4-5: 0.061
+    3-6: 0.045
+    2-7: 0.041
+    1-8: 0.036
+    0-9: 0.033
+votes:
+- justice: JGRoberts
+  p_reverse: 0.868
+  p_liberal: 0.531
+- justice: CThomas
+  p_reverse: 0.735
+  p_liberal: 0.579
+- justice: SAAlito
+  p_reverse: 0.868
+  p_liberal: 0.381
+- justice: SSotomayor
+  p_reverse: 0.627
+  p_liberal: 0.579
+- justice: EKagan
+  p_reverse: 0.526
+  p_liberal: 0.354
+- justice: NMGorsuch
+  p_reverse: 0.927
+  p_liberal: 0.607
+- justice: BMKavanaugh
+  p_reverse: 0.784
+  p_liberal: 0.664
+- justice: ACBarrett
+  p_reverse: 0.627
+  p_liberal: 0.528
+- justice: KBJackson
+  p_reverse: 0.627
+  p_liberal: 0.533

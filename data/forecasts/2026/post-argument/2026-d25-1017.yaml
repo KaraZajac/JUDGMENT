@@ -1,0 +1,72 @@
+id: 2026-d25-1017
+name: Republican National Committee v. Mi Familia Vota
+term: 2026
+generated: '2026-12-21T21:36:09Z'
+stage: post-argument
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: see docs/postargument-gate.md
+features:
+  issue_area: 2
+  issue_area_basis: voting - Arizona proof-of-citizenship registration rules
+  lc_direction: liberal
+  lc_direction_basis: "RNC petitioned \u2014 Ninth Circuit (24-3188) ruled for Mi Familia Vota, blocking\
+    \ Arizona's proof-of-citizenship registration rules (pro-voting-rights-claimant below)."
+  question_text: false
+  argued: '2026-12-08'
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+  oral_argument:
+    sessions: 1
+    bench_turns_to_petitioner: 250
+    bench_turns_to_respondent: 80
+    bench_words_to_petitioner: 7066
+    bench_words_to_respondent: 2180
+    justices_with_turns: 9
+    sg_amicus_supports: pet
+prediction:
+  p_reverse: 0.85
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 6.27
+  reverse_vote_distribution:
+    9-0: 0.168
+    8-1: 0.118
+    7-2: 0.144
+    6-3: 0.326
+    5-4: 0.094
+    4-5: 0.052
+    3-6: 0.036
+    2-7: 0.026
+    1-8: 0.02
+    0-9: 0.018
+votes:
+- justice: JGRoberts
+  p_reverse: 0.927
+  p_liberal: 0.067
+- justice: CThomas
+  p_reverse: 0.925
+  p_liberal: 0.093
+- justice: SAAlito
+  p_reverse: 0.949
+  p_liberal: 0.005
+- justice: SSotomayor
+  p_reverse: 0.328
+  p_liberal: 0.833
+- justice: EKagan
+  p_reverse: 0.288
+  p_liberal: 0.833
+- justice: NMGorsuch
+  p_reverse: 0.857
+  p_liberal: 0.291
+- justice: BMKavanaugh
+  p_reverse: 0.868
+  p_liberal: 0.138
+- justice: ACBarrett
+  p_reverse: 0.842
+  p_liberal: 0.174
+- justice: KBJackson
+  p_reverse: 0.288
+  p_liberal: 0.805
