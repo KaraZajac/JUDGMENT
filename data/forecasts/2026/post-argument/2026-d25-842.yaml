@@ -1,7 +1,7 @@
 id: 2026-d25-842
 name: Wassily v. Blanche
 term: 2026
-generated: '2026-12-08T02:54:09Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -27,45 +27,45 @@ features:
     bench_words_to_respondent: 1162
     justices_with_turns: 9
 prediction:
-  p_reverse: 0.506
+  p_reverse: 0.521
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 4.59
+  expected_reverse_votes: 4.7
   reverse_vote_distribution:
-    9-0: 0.17
-    8-1: 0.101
-    7-2: 0.08
-    6-3: 0.072
-    5-4: 0.082
-    4-5: 0.081
-    3-6: 0.075
-    2-7: 0.089
-    1-8: 0.117
-    0-9: 0.131
+    9-0: 0.176
+    8-1: 0.106
+    7-2: 0.081
+    6-3: 0.075
+    5-4: 0.083
+    4-5: 0.078
+    3-6: 0.072
+    2-7: 0.091
+    1-8: 0.118
+    0-9: 0.119
 votes:
 - justice: JGRoberts
   p_reverse: 0.422
-  p_liberal: 0.369
+  p_liberal: 0.405
 - justice: CThomas
-  p_reverse: 0.343
+  p_reverse: 0.422
   p_liberal: 0.247
 - justice: SAAlito
   p_reverse: 0.381
-  p_liberal: 0.247
+  p_liberal: 0.199
 - justice: SSotomayor
-  p_reverse: 0.801
-  p_liberal: 0.899
+  p_reverse: 0.818
+  p_liberal: 0.828
 - justice: EKagan
-  p_reverse: 0.549
+  p_reverse: 0.526
   p_liberal: 0.696
 - justice: NMGorsuch
-  p_reverse: 0.549
-  p_liberal: 0.545
-- justice: BMKavanaugh
-  p_reverse: 0.552
+  p_reverse: 0.573
   p_liberal: 0.531
+- justice: BMKavanaugh
+  p_reverse: 0.606
+  p_liberal: 0.52
 - justice: ACBarrett
-  p_reverse: 0.522
-  p_liberal: 0.461
+  p_reverse: 0.526
+  p_liberal: 0.531
 - justice: KBJackson
-  p_reverse: 0.474
-  p_liberal: 0.714
+  p_reverse: 0.422
+  p_liberal: 0.707

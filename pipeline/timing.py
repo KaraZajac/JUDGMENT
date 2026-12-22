@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 import yaml
 
 from .build import DATA, SOURCES, dump_yaml
-from .interim import docket_slug
+from .dockets import Loader, docket_slug, same_case
 
 CACHE = SOURCES / "oral-args"
 ET = ZoneInfo("America/New_York")
@@ -40,6 +40,15 @@ def granted_date(detail):
                 return datetime.datetime.fromtimestamp(
                     int(ts), tz=ET).date().isoformat()
     return None
+
+
+def possible(granted, case):
+    """Oyez has typos: a grant after the argument, or nine years before it. Only original
+    cases, which the Court tries itself, really take more than a couple of years."""
+    dates = case.get("dates") or {}
+    first = min(d for d in (dates.get("argued"), dates.get("decided"), "9999-12-31") if d)
+    days = (datetime.date.fromisoformat(first) - datetime.date.fromisoformat(granted)).days
+    return 0 <= days < 1000 or (days > 0 and "orig" in str(case.get("docket")).lower())
 
 
 def main(terms=()):
@@ -61,21 +70,21 @@ def main(terms=()):
             continue
         ours = {}
         for cf in tdir.glob("*.yaml"):
-            case = yaml.safe_load(cf.read_text(encoding="utf-8"))
+            case = yaml.load(cf.read_text(encoding="utf-8"), Loader=Loader)
             if case.get("docket") and not (case.get("dates") or {}).get("granted"):
-                ours[docket_slug(str(case["docket"]))] = case["id"]
+                ours[docket_slug(str(case["docket"]))] = case
         grants = {}
         for dslug, f in files:
-            cid = ours.get(dslug)
-            if not cid:
+            case = ours.get(dslug)
+            if not case:
                 continue
             try:
                 detail = json.load(gzip.open(f, "rt", encoding="utf-8"))
             except Exception:
                 continue
             g = granted_date(detail)
-            if g:
-                grants[cid] = g
+            if g and possible(g, case) and same_case(detail, case.get("name"), (case.get("dates") or {}).get("decided")):
+                grants[case["id"]] = g
         if grants:
             dump_yaml(dict(sorted(grants.items())), out_root / f"{term}.yaml")
             terms_written += 1

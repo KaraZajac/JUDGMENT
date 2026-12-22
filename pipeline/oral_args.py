@@ -39,7 +39,8 @@ from urllib.error import HTTPError, URLError
 import yaml
 
 from .build import DATA, SOURCES, dump_yaml
-from .interim import OYEZ_MNEMONIC, docket_slug
+from .dockets import docket_slug, same_case
+from .interim import OYEZ_MNEMONIC
 
 CACHE = SOURCES / "oral-args"
 UA = "JUDGMENT-pipeline/0.1 (academic research)"
@@ -278,7 +279,7 @@ def case_features(detail, term, match, budget):
 # ---------------------------------------------------------------- harvest
 
 def argued_cases(term):
-    """Argued case records for a term, keyed by docket slug — decided cases
+    """Argued case records for a term, {docket slug: case} — decided cases
     (data/cases) plus argued-but-undecided ones (data/docket), so the current
     term's pending cases get questioning features the day their transcript
     posts (the post-argument forecast stage feeds on this)."""
@@ -290,7 +291,7 @@ def argued_cases(term):
             case = yaml.safe_load(f.read_text(encoding="utf-8"))
             docket = case.get("docket")
             if docket and (case.get("dates") or {}).get("argued"):
-                out.setdefault(docket_slug(str(docket)), case["id"])
+                out.setdefault(docket_slug(str(docket)), case)
     return out
 
 
@@ -309,20 +310,25 @@ def harvest_term(term, budget, verbose=False, workers=4, fresh=False):
     # a transcript stays once it's posted, so a case that fails this time keeps its entry
     before = (yaml.safe_load(out_path.read_text(encoding="utf-8")) or {}) if out_path.exists() else {}
     before = {docket_slug(c["docket"]): c for c in (before.get("cases") or {}).values()}
-    stubs = {docket_slug((s.get("docket_number") or "").strip()): s
-             for s in listing if s.get("docket_number") and s.get("href")}
+    stubs = {}
+    for s in listing:
+        case = ours.get(docket_slug(s.get("docket_number")))
+        if case and s.get("href") and same_case(s, case.get("name"), case["dates"].get("decided")):
+            stubs[docket_slug(s["docket_number"])] = s
     match = justice_matcher()
 
     def one(item):
-        dslug, cid = item
+        dslug, case = item
         stub = stubs.get(dslug)
-        detail = stub and fetch_json(stub["href"], f"case-{term}-{dslug}", budget, fresh=fresh)
+        if not stub:
+            return None
+        detail = fetch_json(stub["href"], f"case-{term}-{dslug}", budget, fresh=fresh)
         feats = detail and case_features(detail, term, match, budget)
         if feats:
-            return cid, stub["docket_number"].strip(), feats
+            return case["id"], stub["docket_number"].strip(), feats
         if dslug in before:
             kept = dict(before[dslug])
-            return cid, kept.pop("docket"), kept
+            return case["id"], kept.pop("docket"), kept
         return None
 
     cases, with_transcript = {}, 0

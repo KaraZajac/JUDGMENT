@@ -13,7 +13,7 @@ from unittest import mock
 import yaml
 
 from models import predict, score, yearly
-from pipeline import dockets, download, interim, oral_args, syllabus, validate
+from pipeline import dockets, download, interim, oral_args, questions, syllabus, timing, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -28,7 +28,7 @@ class Registry(unittest.TestCase):
     def setUp(self):
         self.data = Path(self.enterContext(tempfile.TemporaryDirectory())) / "data"
         for target, name, value in ((dockets, "DATA", self.data), (interim, "DATA", self.data), (validate, "DATA", self.data),
-                                    (oral_args, "DATA", self.data), (oral_args, "ORAL", self.data / "oral"), (yearly, "DATA", self.data),
+                                    (oral_args, "DATA", self.data), (oral_args, "ORAL", self.data / "oral"), (yearly, "DATA", self.data), (questions, "DATA", self.data),
                                     (score, "FORECASTS", self.data / "forecasts"), (predict, "FORECASTS", self.data / "forecasts")):
             self.enterContext(mock.patch.object(target, name, value))
         for f in (dockets.decided_cases, dockets.closed_cases):
@@ -71,6 +71,56 @@ class Registry(unittest.TestCase):
         for first in (2020, 2025):  # the first term asked for is included
             found = dockets.decided_cases(first)
             self.assertEqual({k: v["id"] for k, v in found.items()}, {"24-43": "2025-032", "24-38": "2025-032"})
+
+    def test_a_reused_docket_number_is_not_the_same_case(self):
+        def oyez(name, *decided):
+            return {"name": name, "timeline": [None, {"event": "Argued", "dates": [0]}, {"event": "Decided", "dates": [interim.datetime.datetime.fromisoformat(
+                d + "T12:00:00+00:00").timestamp() for d in decided]}]}
+        for theirs, ours, decided, same in (
+                (oyez("Gibson v. Florida Legislative Investigation Committee", "1963-03-25"), "BAKER et al. v. CARR et al.", "1962-03-26", False),
+                (oyez("Bartkus v. Illinois", "1958-01-06", "1959-03-30"), "COOPER et al., MEMBERS OF THE BOARD OF DIRECTORS v. AARON et al.", "1958-09-12", False),
+                (oyez("Baker v. Carr", "1962-03-26"), "BAKER et al. v. CARR et al.", "1962-03-26", True),
+                (oyez("Robinson v. United States", "1995-12-06"), "ROLAND J. BAILEY v. UNITED STATES", "1995-12-06", True),  # its companion
+                (oyez("U.S. Department of Transportation v. Association of American Railroads", "2015-03-09"), "DOT v. ASS'N OF AM. R.R.", "2015-03-09", True),
+                (oyez("Trump v. Slaughter", "2026-07-29"), "TRUMP v. SLAUGHTER", "2026-06-29", True),  # a date typo at Oyez
+                ({"name": "Apple v. Epic Games"}, "Apple Inc. v. Epic Games, Inc.", None, True)):
+            self.assertEqual(dockets.same_case(theirs, ours, decided), same, ours)
+
+    def test_question_text_loses_its_markup_and_nothing_else(self):
+        for raw, text in (("<p>May a judge review it <em>in camera</em>?</p>\n", "May a judge review it in camera?"),
+                          ("&lt;p&gt;Does the restraint violate the defendant&rsquo;s rights?&lt;/p&gt;", "Does the restraint violate the defendant’s rights?"),
+                          ("<ol><li>First?</li><li>Second?</li></ol>", "First? Second?"), ("Is a share < 5 and > 3 enough?", "Is a share < 5 and > 3 enough?"),
+                          ("<p> </p>", None), (None, None)):
+            self.assertEqual(interim.strip_html(raw), text)
+
+    def test_an_impossible_grant_date_is_a_typo(self):
+        for granted, argued, docket, fine in (("2026-10-18", "2026-01-21", "25A312", False), ("1978-10-13", "1988-02-24", "86-1824", False),
+                                              ("2003-06-16", "2010-01-11", "132, Orig.", True), ("2025-10-01", "2026-01-21", "25A312", True)):
+            self.assertEqual(timing.possible(granted, {"docket": docket, "dates": {"argued": argued, "decided": "2027-06-29"}}), fine, granted)
+
+    def test_questions_are_replaced_one_term_at_a_time(self):
+        text = "Did the lower court err in what it held about {}?"
+        self.write("text/questions.yaml", {"questions": {"2024-001": "older", "2025-001": "from before", "2025-009": "a wrong match"}})
+        scdb = {(2024, "23-1"): {"id": "2024-001", "name": "A v. B", "decided": "2025-01-01"},
+                **{(2025, f"24-{n}"): {"id": f"2025-00{n}", "name": f"{name} v. Ohio", "decided": "2026-01-01"} for n, name in ((1, "Adams"), (2, "Brown"), (3, "Clark"), (9, "Davis"))}}
+        stubs = [{"docket_number": f"24-{n}", "name": name, "href": name} for n, name in (
+            (1, "Adams v. Ohio"), (2, "Brown v. Ohio"), (3, "Clark v. Ohio"), (8, "Evans v. Ohio"), (9, "Gibson v. Florida"))]
+        saved = {"Adams v. Ohio": {"name": "Adams v. Ohio", "question": text.format("Adams")}, "Clark v. Ohio": {"name": "Clark v. Ohio", "question": "TBD"},
+                 "Brown v. Ohio": {"name": "Kennedy v. Mendoza-Martinez", "question": text.format("Kennedy")}}  # saved under the same docket number
+
+        def detail(term, stub, refresh):
+            if refresh:
+                return {"name": stub["name"], "question": text.format("Brown")}
+            return saved[stub["href"]]
+
+        def harvest(detail):
+            with mock.patch.object(questions, "scdb_cases", lambda: scdb), mock.patch.object(questions, "oyez_term_stubs", lambda term, refresh: stubs), \
+                    mock.patch.object(questions, "oyez_detail", detail):
+                self.quietly(questions.harvest, 2025, 2025)
+            return questions.on_file()
+        before = questions.on_file()
+        self.assertEqual(harvest(mock.Mock(side_effect=TimeoutError)), before)  # Oyez is down
+        self.assertEqual(harvest(detail), {"2024-001": "older", "2025-001": text.format("Adams"), "2025-002": text.format("Brown")})
 
     # -- the pending docket
 
@@ -143,12 +193,13 @@ class Registry(unittest.TestCase):
                     mock.patch.object(oral_args, "justice_matcher", lambda: None):
                 self.quietly(oral_args.harvest_term, 2025, 100, fresh=True)
             return {cid: (c["docket"], c["justices"]["EKagan"]["tp"]) for cid, c in yaml.safe_load(path.read_text())["cases"].items()}
-        for cid, docket in (("2025-020", "24-1"), ("2025-021", "24-2"), ("2025-022", "24-3")):
-            self.write(f"cases/2025/{cid}.yaml", {"id": cid, "docket": docket, "dates": {"argued": "2025-11-04"}})
+        for cid, docket in (("2025-020", "24-1"), ("2025-021", "24-2"), ("2025-022", "24-3"), ("2025-023", "24-4")):
+            self.write(f"cases/2025/{cid}.yaml", {"id": cid, "name": f"Party {docket[-1]} v. Ohio", "docket": docket, "dates": {"argued": "2025-11-04", "decided": "2026-01-20"}})
         path = self.write("oral/2025.yaml", {"term": 2025, "cases": {"2025-d24-1": {"docket": "24-1", **counts(1)}, "2025-d24-2": {"docket": "24-2", **counts(2)}}})
         self.assertEqual(harvest({}), {"2025-d24-1": ("24-1", 1), "2025-d24-2": ("24-2", 2)})
-        listing = [{"docket_number": d, "href": d} for d in ("24-1", "24-2", "24-3")]
-        self.assertEqual(harvest({"term-2025": listing, "case-2025-24-2": {"n": 5}, "case-2025-24-3": {"n": 0}}),  # one answers, one has no transcript yet
+        listing = [{"docket_number": d, "href": d, "name": f"Party {d[-1]} v. Ohio"} for d in ("24-1", "24-2", "24-3")] + [
+            {"docket_number": "24-4", "href": "x", "name": "Gibson v. Florida"}]  # another case with the same number
+        self.assertEqual(harvest({"term-2025": listing, "case-2025-24-2": {"n": 5}, "case-2025-24-3": {"n": 0}, "case-2025-24-4": {"n": 7}}),  # one answers, one has no transcript yet
                          {"2025-020": ("24-1", 1), "2025-021": ("24-2", 5)})
 
     def test_a_new_scdb_term_is_caught_up_once(self):
@@ -159,10 +210,10 @@ class Registry(unittest.TestCase):
             self.quietly(yearly.main)
             return list(did)
         for module, name, result in ((yearly.oral_args, "harvest_term", None), (yearly.timing, "main", None), (yearly.features, "build", "votes"),
-                                     (yearly.ideal_points, "fit", ("scores", 0, 0)), (yearly.ideal_points, "write_scores", None),
+                                     (yearly.questions, "harvest", None), (yearly.ideal_points, "fit", ("scores", 0, 0)), (yearly.ideal_points, "write_scores", None),
                                      (yearly.ideal_points, "face_checks", None), (yearly.ideal_points, "bootstrap", "errors"), (yearly.ideal_points, "write_se", None)):
             self.enterContext(mock.patch.object(module, name, lambda *a, _name=name, _result=result, **k: did.append((_name, a[0] if a else None)) or _result))
-        arguments, refit = [("harvest_term", 2025), ("main", [2025])], [
+        arguments, asked, refit = [("harvest_term", 2025), ("main", [2025])], [("harvest", 2025)], [
             ("build", None), ("fit", "votes"), ("write_scores", "scores"), ("face_checks", "scores"), ("bootstrap", "votes"), ("write_se", "errors")]
         self.write("meta.yaml", {"counts": {"last_term": 2025}})
         self.write("scores/ideal-points.yaml", {"justices": {"EKagan": {2023: -0.7, 2024: -0.8}, "SGBreyer": {2021: -0.5}}})
@@ -170,7 +221,9 @@ class Registry(unittest.TestCase):
         self.pending("2025-d24-2", "24-2", argued="2026-04-20")
         self.write("oral/2025.yaml", {"cases": {"2025-d24-1": {}, "2025-d24-2": {}}})  # ids from before the release
         self.write("timing/2025.yaml", {})
-        self.assertEqual(catch_up(), arguments + refit)
+        self.write("text/questions.yaml", {"questions": {"2024-001": "Whether..."}})
+        self.assertEqual(catch_up(), arguments + asked + refit)
+        self.write("text/questions.yaml", {"questions": {"2024-001": "Whether...", "2025-020": "Whether..."}})
         self.write("oral/2025.yaml", {"cases": {"2025-020": {}, "2025-d24-2": {}}})  # one still pending
         self.assertEqual(catch_up(), refit)
         self.write("scores/ideal-points.yaml", {"justices": {"EKagan": {2024: -0.8, 2025: -0.8}, "SGBreyer": {2021: -0.5}}})

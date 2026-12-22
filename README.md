@@ -103,7 +103,7 @@ python3 -m pipeline.interim    # provisional current-term cases (Oyez + CourtLis
 python3 -m pipeline.lc_opinions --pending --harvest  # lower-court opinions (CourtListener; resumable)
 python3 -m pipeline.aggregates # per-term rollups for the site
 python3 -m pipeline.agreement  # justice-pair agreement matrices per natural court
-python3 -m pipeline.questions  # question-presented text corpus (manual; ~1h first run)
+python3 -m pipeline.questions  # question-presented texts (~1h first run; new terms are automatic)
 python3 -m pipeline.oral_args --terms 1955 2024  # oral-argument questioning corpus
 python3 -m pipeline.validate   # structural + consistency checks
 ```

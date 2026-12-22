@@ -1,7 +1,7 @@
 id: 2026-d25-581
 name: St. Mary Catholic Parish v. Roy
 term: 2026
-generated: '2026-11-24T00:41:31Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -28,45 +28,45 @@ features:
     justices_with_turns: 9
     sg_amicus_supports: pet
 prediction:
-  p_reverse: 0.843
+  p_reverse: 0.833
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 6.96
+  expected_reverse_votes: 6.92
   reverse_vote_distribution:
-    9-0: 0.399
-    8-1: 0.153
-    7-2: 0.109
-    6-3: 0.101
-    5-4: 0.08
-    4-5: 0.046
-    3-6: 0.036
-    2-7: 0.029
-    1-8: 0.023
-    0-9: 0.023
+    9-0: 0.403
+    8-1: 0.149
+    7-2: 0.103
+    6-3: 0.096
+    5-4: 0.082
+    4-5: 0.048
+    3-6: 0.038
+    2-7: 0.032
+    1-8: 0.025
+    0-9: 0.025
 votes:
 - justice: JGRoberts
-  p_reverse: 0.903
-  p_liberal: 0.787
+  p_reverse: 0.895
+  p_liberal: 0.79
 - justice: CThomas
-  p_reverse: 0.857
-  p_liberal: 0.664
+  p_reverse: 0.818
+  p_liberal: 0.714
 - justice: SAAlito
   p_reverse: 0.931
-  p_liberal: 0.451
+  p_liberal: 0.533
 - justice: SSotomayor
-  p_reverse: 0.702
-  p_liberal: 0.787
+  p_reverse: 0.651
+  p_liberal: 0.79
 - justice: EKagan
-  p_reverse: 0.552
-  p_liberal: 0.707
-- justice: NMGorsuch
   p_reverse: 0.627
-  p_liberal: 0.545
+  p_liberal: 0.747
+- justice: NMGorsuch
+  p_reverse: 0.606
+  p_liberal: 0.611
 - justice: BMKavanaugh
-  p_reverse: 0.868
-  p_liberal: 0.623
-- justice: ACBarrett
   p_reverse: 0.895
+  p_liberal: 0.664
+- justice: ACBarrett
+  p_reverse: 0.868
   p_liberal: 0.787
 - justice: KBJackson
   p_reverse: 0.627
-  p_liberal: 0.787
+  p_liberal: 0.79

@@ -406,10 +406,12 @@ def docket_events(docket_json):
 
 
 def strip_html(s):
-    if not s:
-        return None
-    text = html.unescape(re.sub(r"<[^>]+>", " ", s))
-    return re.sub(r"\s+", " ", text).strip() or None
+    """Plain text. Inline tags just go, so "<em>in camera</em>?" keeps its question mark
+    where it was; the others leave a space. Twice, because a few texts are escaped twice."""
+    for _ in range(2):
+        s = re.sub(r"</?(?:a|b|em|i|span|strong|sub|sup|u)\b[^>]*>", "", s or "", flags=re.IGNORECASE)
+        s = html.unescape(re.sub(r"</?[a-zA-Z][^>]*>|<!--.*?-->", " ", s))
+    return re.sub(r"\s+", " ", s).strip() or None
 
 
 def build_pending(term, detail, events):

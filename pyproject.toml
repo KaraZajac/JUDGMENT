@@ -9,7 +9,7 @@ authors = [{ name = "Kara Zajac" }]
 dependencies = ["pyyaml>=6.0"]
 
 [project.optional-dependencies]
-# Heavier stack used by the (future) modeling phase, not by the ETL pipeline.
+# What models/ needs on top of the pipeline (requirements.txt has the exact versions).
 models = ["numpy>=1.26", "pandas>=2.0", "scikit-learn>=1.4"]
 
 [build-system]

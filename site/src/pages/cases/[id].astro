@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { termList, caseIdsForTerm, caseById, byMnemonic, oralForTerm, grantDatesForTerm } from "../../lib/data.js";
+import { termList, caseIdsForTerm, caseById, byMnemonic, oralForTerm, grantDatesForTerm, questionFor } from "../../lib/data.js";
 import { caseTitle, fmtDate, label, num, url } from "../../lib/format.js";
 
 export function getStaticPaths() {
@@ -77,6 +77,8 @@ const tsteps = stages.map(([name, dt], i) => ({
   date: dt,
   gap: i > 0 ? daysBetween(stages[i - 1][1], dt) : null,
 }));
+
+const question = c.question ?? questionFor(id);
 
 // ---- oral-argument questioning (data/oral/<term>.yaml, when covered)
 const oa = oralForTerm(c.term)?.cases?.[id] ?? null;
@@ -158,9 +160,9 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
     </div>
   )}
 
-  {c.question && (
+  {question && (
     <p class="lede" style="max-width:76ch; margin-bottom:14px">
-      <strong>Question presented:</strong> {c.question}
+      <strong>Question presented:</strong> {question} <span class="stat-sub">(from <a href="https://www.oyez.org" target="_blank" rel="noopener">Oyez</a>)</span>
     </p>
   )}
 

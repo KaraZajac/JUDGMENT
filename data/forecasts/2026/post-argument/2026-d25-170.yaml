@@ -1,7 +1,7 @@
 id: 2026-d25-170
 name: Suncor Energy (U.S.A.) Inc. v. County Commissioners of Boulder County
 term: 2026
-generated: '2026-11-02T22:16:54Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -28,45 +28,45 @@ features:
     justices_with_turns: 8
     sg_amicus_supports: pet
 prediction:
-  p_reverse: 0.825
+  p_reverse: 0.83
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 6.79
+  expected_reverse_votes: 6.82
   reverse_vote_distribution:
     9-0: 0.336
     8-1: 0.172
-    7-2: 0.121
-    6-3: 0.11
-    5-4: 0.087
-    4-5: 0.062
-    3-6: 0.041
-    2-7: 0.03
-    1-8: 0.022
-    0-9: 0.02
+    7-2: 0.122
+    6-3: 0.111
+    5-4: 0.088
+    4-5: 0.064
+    3-6: 0.04
+    2-7: 0.028
+    1-8: 0.02
+    0-9: 0.018
 votes:
 - justice: JGRoberts
-  p_reverse: 0.925
-  p_liberal: 0.237
+  p_reverse: 0.931
+  p_liberal: 0.247
 - justice: CThomas
-  p_reverse: 0.925
-  p_liberal: 0.174
+  p_reverse: 0.924
+  p_liberal: 0.136
 - justice: SAAlito
-  p_reverse: 0.895
-  p_liberal: 0.096
+  p_reverse: 0.924
+  p_liberal: 0.138
 - justice: SSotomayor
   p_reverse: 0.627
   p_liberal: 0.46
 - justice: EKagan
   p_reverse: 0.627
-  p_liberal: 0.46
+  p_liberal: 0.461
 - justice: NMGorsuch
   p_reverse: 0.702
-  p_liberal: 0.291
+  p_liberal: 0.369
 - justice: BMKavanaugh
   p_reverse: 0.927
   p_liberal: 0.096
 - justice: ACBarrett
   p_reverse: 0.735
-  p_liberal: 0.191
+  p_liberal: 0.174
 - justice: KBJackson
   p_reverse: 0.422
-  p_liberal: 0.475
+  p_liberal: 0.46

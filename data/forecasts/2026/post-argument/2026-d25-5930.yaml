@@ -1,7 +1,7 @@
 id: 2026-d25-5930
 name: Maxwell v. Dinis
 term: 2026
-generated: '2026-11-16T22:50:20Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -27,45 +27,45 @@ features:
     bench_words_to_respondent: 1122
     justices_with_turns: 9
 prediction:
-  p_reverse: 0.416
+  p_reverse: 0.4
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 3.99
+  expected_reverse_votes: 3.87
   reverse_vote_distribution:
-    9-0: 0.132
-    8-1: 0.081
-    7-2: 0.075
-    6-3: 0.064
-    5-4: 0.065
-    4-5: 0.084
-    3-6: 0.096
-    2-7: 0.09
-    1-8: 0.116
-    0-9: 0.197
+    9-0: 0.127
+    8-1: 0.076
+    7-2: 0.073
+    6-3: 0.063
+    5-4: 0.061
+    4-5: 0.08
+    3-6: 0.1
+    2-7: 0.095
+    1-8: 0.121
+    0-9: 0.204
 votes:
 - justice: JGRoberts
-  p_reverse: 0.474
-  p_liberal: 0.291
+  p_reverse: 0.422
+  p_liberal: 0.247
 - justice: CThomas
   p_reverse: 0.288
-  p_liberal: 0.138
-- justice: SAAlito
-  p_reverse: 0.338
   p_liberal: 0.096
+- justice: SAAlito
+  p_reverse: 0.336
+  p_liberal: 0.138
 - justice: SSotomayor
-  p_reverse: 0.479
-  p_liberal: 0.369
+  p_reverse: 0.454
+  p_liberal: 0.381
 - justice: EKagan
   p_reverse: 0.702
-  p_liberal: 0.461
+  p_liberal: 0.451
 - justice: NMGorsuch
-  p_reverse: 0.338
-  p_liberal: 0.138
+  p_reverse: 0.328
+  p_liberal: 0.174
 - justice: BMKavanaugh
-  p_reverse: 0.422
+  p_reverse: 0.411
   p_liberal: 0.291
 - justice: ACBarrett
-  p_reverse: 0.422
-  p_liberal: 0.191
+  p_reverse: 0.411
+  p_liberal: 0.247
 - justice: KBJackson
-  p_reverse: 0.526
+  p_reverse: 0.522
   p_liberal: 0.579

@@ -1,7 +1,7 @@
 id: 2026-d25-183
 name: Crowther v. Board of Regents of the University System of Georgia
 term: 2026
-generated: '2026-12-08T02:54:09Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -28,45 +28,45 @@ features:
     justices_with_turns: 9
     sg_amicus_supports: resp
 prediction:
-  p_reverse: 0.807
+  p_reverse: 0.8
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 6.76
+  expected_reverse_votes: 6.65
   reverse_vote_distribution:
-    9-0: 0.367
-    8-1: 0.16
-    7-2: 0.114
-    6-3: 0.091
-    5-4: 0.076
-    4-5: 0.054
-    3-6: 0.045
-    2-7: 0.038
-    1-8: 0.028
-    0-9: 0.027
+    9-0: 0.334
+    8-1: 0.163
+    7-2: 0.127
+    6-3: 0.097
+    5-4: 0.08
+    4-5: 0.057
+    3-6: 0.046
+    2-7: 0.039
+    1-8: 0.029
+    0-9: 0.029
 votes:
 - justice: JGRoberts
-  p_reverse: 0.702
-  p_liberal: 0.545
+  p_reverse: 0.735
+  p_liberal: 0.707
 - justice: CThomas
-  p_reverse: 0.552
+  p_reverse: 0.454
   p_liberal: 0.291
 - justice: SAAlito
-  p_reverse: 0.735
-  p_liberal: 0.461
+  p_reverse: 0.702
+  p_liberal: 0.491
 - justice: SSotomayor
-  p_reverse: 0.81
-  p_liberal: 0.833
+  p_reverse: 0.818
+  p_liberal: 0.828
 - justice: EKagan
   p_reverse: 0.895
-  p_liberal: 0.865
+  p_liberal: 0.866
 - justice: NMGorsuch
-  p_reverse: 0.474
-  p_liberal: 0.291
+  p_reverse: 0.479
+  p_liberal: 0.337
 - justice: BMKavanaugh
-  p_reverse: 0.818
-  p_liberal: 0.714
+  p_reverse: 0.801
+  p_liberal: 0.696
 - justice: ACBarrett
   p_reverse: 0.868
-  p_liberal: 0.714
+  p_liberal: 0.756
 - justice: KBJackson
-  p_reverse: 0.903
+  p_reverse: 0.895
   p_liberal: 0.866

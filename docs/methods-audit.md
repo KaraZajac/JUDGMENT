@@ -162,3 +162,24 @@ what was done:
 Forecasts now keep the date they were first made in their present form, argument dates and
 dismissals come from the Court's own docket the same day, and a case is recognized by its
 docket number everywhere (`pipeline/dockets.py`, tested in `tests/test_registry.py`).
+
+### Records matched to the wrong case
+
+Oral-argument counts and questions presented come from Oyez, matched to SCDB by term and
+docket number. Docket numbers used to start over each term, and the two sources don't
+always agree on the term, so nine of about 10,600 matches led to a different case:
+
+- *Baker v. Carr*, *Shapiro v. Thompson* and *Gibson v. Florida* had another case's
+  argument counts and question.
+- *Cooper v. Aaron* had another case's argument counts.
+- *Kolod v. United States* and *Metlakatla v. Egan* had another case's question.
+
+A match now also has to agree on the name or the decision day (`dockets.same_case`), and
+the wrong ones are gone. The questions were only used in experiments that weren't
+adopted, but the argument counts help train the post-argument model. Correcting those
+four cases, out of about 7,100, moved its 20 live forecasts by 1.7 points on average and
+5.4 at most, none of them across 50%. That is worth knowing in itself: a change of a few
+points in one of these forecasts can be noise.
+
+Two grant dates that Oyez has wrong (*Trump v. Cook* and *Michigan v. Chesternut*) are
+gone too, and impossible ones are now refused.

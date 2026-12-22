@@ -1,7 +1,7 @@
 id: 2026-d25-1017
 name: Republican National Committee v. Mi Familia Vota
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -28,45 +28,45 @@ features:
     justices_with_turns: 9
     sg_amicus_supports: pet
 prediction:
-  p_reverse: 0.85
+  p_reverse: 0.843
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 6.27
+  expected_reverse_votes: 6.24
   reverse_vote_distribution:
     9-0: 0.168
-    8-1: 0.118
-    7-2: 0.144
-    6-3: 0.326
-    5-4: 0.094
-    4-5: 0.052
-    3-6: 0.036
-    2-7: 0.026
+    8-1: 0.117
+    7-2: 0.143
+    6-3: 0.314
+    5-4: 0.101
+    4-5: 0.055
+    3-6: 0.037
+    2-7: 0.027
     1-8: 0.02
     0-9: 0.018
 votes:
 - justice: JGRoberts
-  p_reverse: 0.927
+  p_reverse: 0.925
   p_liberal: 0.067
 - justice: CThomas
   p_reverse: 0.925
-  p_liberal: 0.093
+  p_liberal: 0.067
 - justice: SAAlito
   p_reverse: 0.949
   p_liberal: 0.005
 - justice: SSotomayor
   p_reverse: 0.328
-  p_liberal: 0.833
+  p_liberal: 0.79
 - justice: EKagan
   p_reverse: 0.288
-  p_liberal: 0.833
+  p_liberal: 0.829
 - justice: NMGorsuch
-  p_reverse: 0.857
-  p_liberal: 0.291
+  p_reverse: 0.868
+  p_liberal: 0.191
 - justice: BMKavanaugh
   p_reverse: 0.868
-  p_liberal: 0.138
+  p_liberal: 0.136
 - justice: ACBarrett
-  p_reverse: 0.842
-  p_liberal: 0.174
+  p_reverse: 0.801
+  p_liberal: 0.136
 - justice: KBJackson
   p_reverse: 0.288
-  p_liberal: 0.805
+  p_liberal: 0.79

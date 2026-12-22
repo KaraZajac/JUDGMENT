@@ -1,7 +1,7 @@
 id: 2026-d25-238
 name: Viramontes v. Cook County, Illinois
 term: 2026
-generated: '2026-12-15T10:42:22Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -30,14 +30,14 @@ features:
 prediction:
   p_reverse: 0.843
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 6.49
+  expected_reverse_votes: 6.51
   reverse_vote_distribution:
-    9-0: 0.236
-    8-1: 0.138
-    7-2: 0.145
-    6-3: 0.232
-    5-4: 0.091
-    4-5: 0.052
+    9-0: 0.237
+    8-1: 0.143
+    7-2: 0.148
+    6-3: 0.224
+    5-4: 0.092
+    4-5: 0.053
     3-6: 0.037
     2-7: 0.027
     1-8: 0.021
@@ -48,25 +48,25 @@ votes:
   p_liberal: 0.291
 - justice: CThomas
   p_reverse: 0.895
-  p_liberal: 0.247
+  p_liberal: 0.136
 - justice: SAAlito
   p_reverse: 0.949
   p_liberal: 0.067
 - justice: SSotomayor
-  p_reverse: 0.41
-  p_liberal: 0.866
+  p_reverse: 0.462
+  p_liberal: 0.828
 - justice: EKagan
-  p_reverse: 0.422
-  p_liberal: 0.79
+  p_reverse: 0.395
+  p_liberal: 0.829
 - justice: NMGorsuch
-  p_reverse: 0.842
-  p_liberal: 0.46
+  p_reverse: 0.844
+  p_liberal: 0.354
 - justice: BMKavanaugh
   p_reverse: 0.927
-  p_liberal: 0.247
+  p_liberal: 0.237
 - justice: ACBarrett
-  p_reverse: 0.81
-  p_liberal: 0.436
+  p_reverse: 0.801
+  p_liberal: 0.369
 - justice: KBJackson
-  p_reverse: 0.343
-  p_liberal: 0.787
+  p_reverse: 0.336
+  p_liberal: 0.79

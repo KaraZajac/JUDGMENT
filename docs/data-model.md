@@ -204,12 +204,13 @@ A natural court is a period of stable membership. Computed from the data: SCDB
 ## Question text — `data/text/questions.yaml`
 
 Question-presented text for the historical corpus, keyed by SCDB caseId, harvested
-from Oyez by `pipeline/questions.py` (joined on term + docket; coverage strong from
-the mid-1950s). The question is fixed at cert grant, so it is a legitimately
+from Oyez by `pipeline/questions.py` (joined on term + docket, and checked against the
+name and decision day; coverage strong from the mid-1950s). The site shows it on the
+case's page. The question is fixed at cert grant, so it is a legitimately
 pre-decision feature — the models use it via leakage-safe per-step TF-IDF/LSA.
 Oyez's facts/conclusion narratives are deliberately excluded (editor-written,
-often post-decision). Re-harvest is manual (cache makes it cheap), typically after
-an SCDB release extends the corpus.
+often post-decision). `models.yearly` collects each new term's questions once SCDB
+covers it; `pipeline.questions` replaces only the terms it's asked for.
 
 ## Lower-court opinions — `data/text/lc/`, `lc-matches.yaml`, `lc-pending.yaml`
 

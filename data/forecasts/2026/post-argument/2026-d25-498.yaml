@@ -1,7 +1,7 @@
 id: 2026-d25-498
 name: Anderson v. Intel Corporation Investment Policy Committee
 term: 2026
-generated: '2026-12-22T04:22:48Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -28,45 +28,45 @@ features:
     justices_with_turns: 9
     sg_amicus_supports: resp
 prediction:
-  p_reverse: 0.293
+  p_reverse: 0.241
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 2.83
+  expected_reverse_votes: 2.46
   reverse_vote_distribution:
-    9-0: 0.075
-    8-1: 0.052
-    7-2: 0.046
-    6-3: 0.056
-    5-4: 0.064
-    4-5: 0.06
-    3-6: 0.066
-    2-7: 0.096
-    1-8: 0.133
-    0-9: 0.352
+    9-0: 0.058
+    8-1: 0.045
+    7-2: 0.04
+    6-3: 0.041
+    5-4: 0.056
+    4-5: 0.065
+    3-6: 0.065
+    2-7: 0.084
+    1-8: 0.138
+    0-9: 0.407
 votes:
 - justice: JGRoberts
-  p_reverse: 0.288
-  p_liberal: 0.531
+  p_reverse: 0.263
+  p_liberal: 0.545
 - justice: CThomas
   p_reverse: 0.263
-  p_liberal: 0.436
+  p_liberal: 0.496
 - justice: SAAlito
-  p_reverse: 0.288
-  p_liberal: 0.381
+  p_reverse: 0.223
+  p_liberal: 0.428
 - justice: SSotomayor
-  p_reverse: 0.288
-  p_liberal: 0.696
+  p_reverse: 0.258
+  p_liberal: 0.747
 - justice: EKagan
-  p_reverse: 0.454
-  p_liberal: 0.78
+  p_reverse: 0.411
+  p_liberal: 0.787
 - justice: NMGorsuch
-  p_reverse: 0.25
-  p_liberal: 0.291
-- justice: BMKavanaugh
-  p_reverse: 0.288
+  p_reverse: 0.223
   p_liberal: 0.381
+- justice: BMKavanaugh
+  p_reverse: 0.223
+  p_liberal: 0.491
 - justice: ACBarrett
-  p_reverse: 0.422
-  p_liberal: 0.528
+  p_reverse: 0.328
+  p_liberal: 0.579
 - justice: KBJackson
-  p_reverse: 0.288
-  p_liberal: 0.696
+  p_reverse: 0.263
+  p_liberal: 0.787

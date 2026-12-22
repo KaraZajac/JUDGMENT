@@ -1,7 +1,7 @@
 id: 2026-d25-840
 name: International Partners for Ethical Care, Inc. v. Ferguson
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:59:21Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -29,45 +29,45 @@ features:
     justices_with_turns: 9
     sg_amicus_supports: pet
 prediction:
-  p_reverse: 0.784
+  p_reverse: 0.79
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 6.59
+  expected_reverse_votes: 6.57
   reverse_vote_distribution:
-    9-0: 0.36
+    9-0: 0.346
     8-1: 0.143
-    7-2: 0.105
-    6-3: 0.092
-    5-4: 0.083
-    4-5: 0.061
+    7-2: 0.109
+    6-3: 0.098
+    5-4: 0.095
+    4-5: 0.063
     3-6: 0.045
-    2-7: 0.041
-    1-8: 0.036
-    0-9: 0.033
+    2-7: 0.039
+    1-8: 0.032
+    0-9: 0.03
 votes:
 - justice: JGRoberts
   p_reverse: 0.868
   p_liberal: 0.531
 - justice: CThomas
-  p_reverse: 0.735
+  p_reverse: 0.773
   p_liberal: 0.579
 - justice: SAAlito
-  p_reverse: 0.868
-  p_liberal: 0.381
+  p_reverse: 0.895
+  p_liberal: 0.451
 - justice: SSotomayor
-  p_reverse: 0.627
-  p_liberal: 0.579
+  p_reverse: 0.587
+  p_liberal: 0.594
 - justice: EKagan
-  p_reverse: 0.526
-  p_liberal: 0.354
+  p_reverse: 0.552
+  p_liberal: 0.369
 - justice: NMGorsuch
   p_reverse: 0.927
-  p_liberal: 0.607
+  p_liberal: 0.579
 - justice: BMKavanaugh
-  p_reverse: 0.784
-  p_liberal: 0.664
+  p_reverse: 0.812
+  p_liberal: 0.652
 - justice: ACBarrett
-  p_reverse: 0.627
-  p_liberal: 0.528
+  p_reverse: 0.573
+  p_liberal: 0.46
 - justice: KBJackson
-  p_reverse: 0.627
-  p_liberal: 0.533
+  p_reverse: 0.587
+  p_liberal: 0.611

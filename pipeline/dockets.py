@@ -8,14 +8,22 @@ results, and the excluded-forecast record emptied (found 2026-12). The docket nu
 never changes, so anything that has to know a case across those moves asks here.
 """
 
+import datetime
 import re
+import unicodedata
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+ET = ZoneInfo("America/New_York")
+# words that say nothing about which case it is
+COMMON = set("a al an and board city co commission commissioner company corp corporation county "
+             "department et ex for in inc llc ltd matter no of on parte re rel secretary state "
+             "states the united us v vs".split())
 
 
 def docket_slug(docket):
@@ -55,3 +63,24 @@ def closed_cases(data=DATA):
     without a ruling (data/docket/closed.yaml, written by pipeline.interim)."""
     path = data / "docket" / "closed.yaml"
     return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
+
+
+def _name_words(name):
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode()
+    words = re.findall(r"[a-z]+", re.sub(r"['.]", "", plain.lower()))
+    return {w for w in words if len(w) > 1 and w not in COMMON}
+
+
+def same_case(oyez, name, decided):
+    """Whether an Oyez record is the case that its term and docket number led to. Docket
+    numbers started over each term until the early 1970s, and Oyez and SCDB don't always
+    agree on the term, so a few led to another case: Baker v. Carr had Gibson v. Florida's
+    argument and question (found 2026-12). False only if the names have nothing in common
+    and the decision days differ too, since names alone can be written very differently."""
+    ours, theirs = _name_words(name), _name_words(oyez.get("name"))
+    if not ours or not theirs or ours & theirs:
+        return True
+    return str(decided) in {
+        datetime.datetime.fromtimestamp(int(ts), tz=ET).date().isoformat()
+        for event in oyez.get("timeline") or [] if event and event.get("event") == "Decided"
+        for ts in event.get("dates") or [] if ts}

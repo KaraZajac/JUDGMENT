@@ -1,11 +1,12 @@
 """What a new SCDB release needs, once a year. Run weekly; it usually finds nothing to do.
 
 SCDB adds a term each fall. pipeline.build replaces that term's provisional records under
-new case ids, and three things that used to be done by hand have to follow, or the site
+new case ids, and four things that used to be done by hand have to follow, or the site
 quietly stops a year short (as it did for OT2025, found 2026-12):
 
 - data/oral/<term>.yaml is keyed by case id, so it has to be collected again;
 - data/timing/<term>.yaml holds the grant dates SCDB lacks, from the same Oyez pages;
+- data/text/questions.yaml needs its questions, which only our provisional records had;
 - data/scores/ideal-points.yaml has to be refit with the new term's votes.
 
   python -m models.yearly
@@ -13,7 +14,7 @@ quietly stops a year short (as it did for OT2025, found 2026-12):
 
 import yaml
 
-from pipeline import oral_args, timing
+from pipeline import oral_args, questions, timing
 from pipeline.build import DATA
 
 from . import features, ideal_points
@@ -46,6 +47,10 @@ def main():
         print(f"OT{term}: collecting its argument data and grant dates under the SCDB case ids")
         oral_args.harvest_term(term, budget=600, fresh=True)
         timing.main([term])
+        did = True
+    if not any(cid.startswith(f"{term}-") for cid in questions.on_file()):
+        print(f"OT{term}: collecting its questions presented")
+        questions.harvest(term, term)
         did = True
     if last_scored_term() < term:
         print(f"OT{term}: refitting the ideal points")

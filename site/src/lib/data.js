@@ -132,6 +132,12 @@ export function grantDatesForTerm(term) {
   return fs.existsSync(p) ? loadCached(`timing/${term}.yaml`) : null;
 }
 
+/** The question a decided case presented (data/text/questions.yaml), which SCDB's records don't carry. */
+export function questionFor(caseId) {
+  const p = path.join(DATA, "text", "questions.yaml");
+  return fs.existsSync(p) ? loadCached("text/questions.yaml").questions?.[caseId] : undefined;
+}
+
 /** Granted/argued cases awaiting decision (data/docket/, written by pipeline.interim). */
 export function pendingCases() {
   const root = path.join(DATA, "docket");
