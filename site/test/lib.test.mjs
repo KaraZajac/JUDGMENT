@@ -12,6 +12,7 @@ test("case names read normally, whichever source wrote them", () => {
     ["SMITH v. O'CONNOR, NAT'L ASS'N OF MFRS., LLC", "Smith v. O'Connor, Nat'l Ass'n of Mfrs., LLC"],
     ["MILLER-EL v. DRETKE", "Miller-El v. Dretke"],
     ["McCULLOCH v. MARYLAND", "McCulloch v. Maryland"],
+    ["COOPER et al., MEMBERS OF THE BOARD OF DIRECTORS v. AARON et al.", "Cooper et al., Members of the Board of Directors v. Aaron et al."],
     ["Ex parte BAIN", "Ex parte Bain"],
     ["In re GAULT", "In re Gault"],
     ["FCC v. Brown", "FCC v. Brown"],

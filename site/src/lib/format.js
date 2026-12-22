@@ -40,7 +40,7 @@ export function caseTitle(name) {
     .map((w, i) => {
       if (w === "v." || w === "vs." || w === "versus") return "v.";
       if (/^([a-z]\.)+$/.test(w)) return w.toUpperCase(); // u.s., n.l.r.b.
-      if ((SMALL_WORDS.has(w) || /^(&c|'n)\b/.test(w)) && i !== 0) return w;
+      if ((SMALL_WORDS.has(w.replace(/[,;:)]+$/, "")) || /^(&c|'n)\b/.test(w)) && i !== 0) return w;
       // hyphenated names (Miller-El), but not co-partners, ex-officio, 200-ft. or Latter-day
       if (/^\W*(co|ex|re|\d+)-|^latter-/.test(w)) return capitalize(w);
       return w.split("-").map(capitalize).join("-");
