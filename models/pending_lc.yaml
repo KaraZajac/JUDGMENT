@@ -11,7 +11,8 @@
 # the annual release covers the case. Coded 2026-07-04; the QP-less grants
 # coded 2026-07-06 from party structure in supremecourt.gov docket JSONs
 # (counsel of record + lower court) and CourtListener lower-court records —
-# cert petitioners lost below, so direction follows from who petitioned.
+# cert petitioners lost below, so direction follows from who petitioned. Grants since
+# then coded 2026-12-21 from the petitions and the opinions below.
 
 2025-d24-38:
   lc_direction: liberal
@@ -164,6 +165,90 @@
   lc_direction: conservative
   basis: Department of Labor petitioned — decision below rejected agency
     adjudication authority (anti-agency-power in economic regulation).
+
+2026-d25-1103:
+  lc_direction: liberal
+  basis: DOGE petitioned — D.C. Circuit (25-5130) twice refused to block
+    discovery for the FOIA requester (pro-disclosure; SCDB coded the decision
+    below in Cheney the same way).
+
+2026-d25-1131:
+  lc_direction: conservative
+  basis: the missionaries petitioned — Kentucky Supreme Court (2024-SC-0006)
+    found no substantial burden in the zoning denial (anti-religious-claimant
+    below).
+
+2026-d25-1236:
+  lc_direction: conservative
+  basis: defendant petitioned — Third Circuit (24-1998) affirmed the
+    conviction and treated the evidence challenge as unpreserved
+    (anti-defendant below).
+
+2026-d25-1343:
+  lc_direction: liberal
+  basis: Attorney General petitioned — Fourth Circuit (24-2070) vacated the
+    removal order (pro-noncitizen below).
+
+2026-d25-1349:
+  lc_direction: liberal
+  basis: the former spouse petitioned — North Dakota Supreme Court (20250066)
+    held the settlement term preempted under Howell (pro-federal-preemption
+    below, the reverse of the ruling below in Howell, which SCDB coded
+    conservative).
+
+2026-d25-1408:
+  lc_direction: liberal
+  basis: Goldman Sachs petitioned — Fourth Circuit (25-1439) refused to compel
+    arbitration of a debtor's claim (anti-business below).
+
+2026-d25-246:
+  lc_direction: conservative
+  basis: the pilot petitioned — Alaska Supreme Court (S-18598) upheld
+    forfeiture of his plane (anti-defendant below).
+
+2026-d25-7026:
+  lc_direction: conservative
+  basis: prisoner petitioned — Eleventh Circuit (25-12042) denied a
+    certificate of appealability (anti-defendant below).
+
+2026-d25-944:
+  lc_direction: liberal
+  basis: Robinhood petitioned — Ninth Circuit (24-1036) revived part of the
+    investors' suit (pro-investor, anti-business below).
+
+2026-d26-104:
+  lc_direction: liberal
+  basis: ICE petitioned — Second Circuit (25-3141) held that mandatory
+    detention does not cover people already living here (pro-noncitizen
+    below).
+
+2026-d26-12:
+  lc_direction: liberal
+  basis: parents' group petitioned — Fourth Circuit (23-1068) upheld the
+    school board's admissions change (pro-diversity-policy below, as SCDB
+    coded the decisions below in Students for Fair Admissions and Parents
+    Involved).
+
+2026-d26-199:
+  lc_direction: conservative
+  basis: the Authority petitioned — Fifth Circuit (23-10520) held its private
+    enforcement unconstitutional (anti-regulation below, as in Consumers'
+    Research).
+
+2026-d26-204:
+  lc_direction: conservative
+  basis: Justice Department petitioned — Fifth Circuit (24-10760) struck the
+    home distilling ban (anti-federal-power below, as in NFIB v. Sebelius).
+
+2026-d26-239:
+  lc_direction: liberal
+  basis: Homeland Security petitioned — D.C. Circuit (25-5243) ruled for the
+    asylum seekers (pro-noncitizen below).
+
+2026-d26-426:
+  lc_direction: liberal
+  basis: Homeland Security petitioned — First Circuit (26-1212) upheld most of
+    the relief for the class (pro-noncitizen below).
 
 # Uncoded (genuinely ambiguous direction):
 #   2026-d24-1016 (RiseandShine v. PepsiCo — both-business trademark dispute)

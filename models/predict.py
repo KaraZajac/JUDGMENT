@@ -18,10 +18,13 @@ Output: data/forecasts/<term>/<caseId>.yaml + a console table.
 import datetime
 import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 import yaml
+
+from pipeline.dockets import docket_slug, slug_of_id
 
 from .coalition import quadrature, split_distribution as coalition_split
 from .features import (ORAL2_FEATURES, ORAL_FEATURES, SG_FEATURES,
@@ -39,6 +42,7 @@ CACHE = OUT / "cache"
 FORECASTS = ROOT / "data" / "forecasts"
 PENDING_ISSUES = Path(__file__).resolve().parent / "pending_issues.yaml"
 PENDING_LC = Path(__file__).resolve().parent / "pending_lc.yaml"
+ET = ZoneInfo("America/New_York")
 
 # name -> (feature subset additions, with_text); subset base is PENDING_CONFIG
 CONFIGS = {
@@ -114,8 +118,69 @@ def case_source_code(lower_court_name):
     return None
 
 
+def codes_for(cases, coded):
+    """Hand-codes by case id, matched on docket number, so a case carried into a new
+    term under a new id keeps its coding."""
+    by_docket = {slug_of_id(cid): entry for cid, entry in (coded or {}).items()}
+    return {c["id"]: by_docket[docket_slug(c.get("docket"))] for c in cases
+            if docket_slug(c.get("docket")) in by_docket}
+
+
+def is_united_states(party):
+    """The United States itself (SCDB party code 27), not an agency, an official or a
+    United States District Court."""
+    return bool(re.fullmatch(r"(?:the )?united states(?: of america)?(?:,? et al\.?)?",
+                             (party or "").strip(), re.IGNORECASE))
+
+
+def forecast_path(term, stage, case_id):
+    root = FORECASTS / str(term)
+    return (root if stage == "cert" else root / stage) / f"{case_id}.yaml"
+
+
+def carry_over(cases):
+    """A case carried into a new term gets a new id. Move its forecasts along, so what
+    was registered under the old id stays on record. Without this, a case argued soon
+    after the term began was registered again, late and without its hand-codes."""
+    for case in cases:
+        for stage in ("cert", "post-argument"):
+            path = forecast_path(case["term"], stage, case["id"])
+            slug = docket_slug(case.get("docket"))
+            old = [p for term in sorted(FORECASTS.glob("[0-9]*")) if int(term.name) < case["term"]
+                   for p in [forecast_path(term.name, stage, f"{term.name}-d{slug}")] if p.exists()]
+            if path.exists() or not old:
+                continue
+            fc = yaml.safe_load(old[-1].read_text(encoding="utf-8"))
+            fc = {"id": case["id"], "name": fc["name"], "term": case["term"],
+                  "registered_as": fc.get("registered_as", fc["id"]), **{
+                      k: v for k, v in fc.items() if k not in ("id", "name", "term", "registered_as")}}
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(yaml.safe_dump(fc, sort_keys=False, width=100), encoding="utf-8")
+            old[-1].unlink()
+            print(f"carried {fc['registered_as']} ({stage}) over to {case['id']}")
+
+
+def write_forecast(path, payload):
+    """Write a forecast unless the one on file already says the same, so `generated` is
+    when it was first made in this form, not when the job last ran. Returns whether
+    anything changed."""
+    old = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if "registered_as" in old:
+        payload = {**payload, "registered_as": old["registered_as"]}
+    text = yaml.safe_dump(payload, sort_keys=False, width=100)
+    if {**old, "generated": None} == {**yaml.safe_load(text), "generated": None}:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
 def frozen_at_argument(case, path, today):
-    """Cert-stage forecasts freeze on argument day.
+    """Cert-stage forecasts freeze on argument day, in Washington.
+
+    The day comes from the argument itself or the date set for it: until 2026-12 this
+    waited for Oyez to mark a case argued, which can take weeks, and forecasts were
+    rewritten in between.
 
     Once a case is argued, its registered file is never regenerated — the
     cert-stage record must not absorb argument-informed recoding or newer
@@ -125,8 +190,9 @@ def frozen_at_argument(case, path, today):
     their last pre-argument vintage. An argued case with no file at all is
     NOT frozen (a late first registration beats none, and the scorer's
     ex-ante guard polices it against the decision date)."""
-    argued = str((case.get("dates") or {}).get("argued") or "")
-    return bool(argued) and argued <= today and path.exists()
+    dates = case.get("dates") or {}
+    day = str(dates.get("argued") or dates.get("scheduled_argument") or "")
+    return bool(day) and day <= today and path.exists()
 
 
 def justice_profiles(df, pending_term):
@@ -206,8 +272,8 @@ def pending_rows(profiles, pending_cases, issue_map, lc_map=None, source_codes=N
                 "case_source_cat": src_value, "case_origin_cat": -2.0,
                 "petitioner_cat": -2.0, "respondent_cat": -2.0,
                 "lc_disagreement": np.nan, "three_judge_dc": 0.0,
-                "us_petitioner": float("United States" in pet),
-                "us_respondent": float("United States" in res),
+                "us_petitioner": float(is_united_states(pet)),
+                "us_respondent": float(is_united_states(res)),
                 "has_admin_action": np.nan,
                 "prior_issue_liberal": p["_issue_liberal"].get(
                     float(issue_area) if issue_area else -1.0,
@@ -296,11 +362,16 @@ def attach_oral(X, oral_map, bases=None):
     return X
 
 
+def by_term(cases):
+    """(term, its cases) in order. A justice's history runs up to a case's own term, so
+    each term gets its own: with one cutoff for all, a single leftover case from last
+    term hid that term's votes from every forecast (2026-09 to 2026-12)."""
+    return [(term, [c for c in cases if c["term"] == term])
+            for term in sorted({c["term"] for c in cases})]
+
+
 def main():
     df = load()
-    issue_map = yaml.safe_load(PENDING_ISSUES.read_text()) or {}
-    lc_map = yaml.safe_load(PENDING_LC.read_text()) if PENDING_LC.exists() else {}
-
     all_pending = []
     docket_root = ROOT / "data" / "docket"
     if docket_root.exists():
@@ -312,11 +383,19 @@ def main():
         print("no pending docket cases (run pipeline.interim to refresh); nothing to forecast")
         return
 
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(ET).date().isoformat()
+    issue_map = codes_for(all_pending, yaml.safe_load(PENDING_ISSUES.read_text()))
+    lc_map = codes_for(all_pending, yaml.safe_load(PENDING_LC.read_text()))
+    uncoded = [c["id"] for c in all_pending if c["id"] not in issue_map]
+    if uncoded:
+        print(f"no issue coding for {len(uncoded)} case(s), so their forecasts are close to "
+              f"the base rate: {', '.join(uncoded)}  [add them to models/pending_issues.yaml "
+              f"and pending_lc.yaml]")
+    carry_over(all_pending)
 
     # ---- cert stage: everything not yet argued (frozen files stay frozen)
     frozen = [c for c in all_pending if frozen_at_argument(
-        c, FORECASTS / str(c["term"]) / f"{c['id']}.yaml", today)]
+        c, forecast_path(c["term"], "cert", c["id"]), today)]
     if frozen:
         print(f"cert-stage frozen at argument ({len(frozen)} not regenerated): "
               + ", ".join(c["id"] for c in frozen))
@@ -331,7 +410,7 @@ def main():
     stage2_cases = [c for c in argued if c["id"] in oral_map]
     awaiting_transcript = [c for c in argued if c["id"] not in oral_map]
     if awaiting_transcript:
-        print(f"argued, awaiting transcript features (stage 2 deferred): "
+        print("argued, awaiting transcript features (stage 2 deferred): "
               + ", ".join(c["id"] for c in awaiting_transcript)
               + "  [run pipeline.oral_args --current]")
 
@@ -360,7 +439,6 @@ def main():
         extra_features, with_text = CONFIGS[config_name]
         if with_text:
             df["question"] = df["caseId"].map(load_questions())
-        subdir = "" if stage == "cert" else stage
         print(f"\n[{stage}] training on terms <= {last_term} "
               f"({len(df):,} rows, config {config_name}); "
               f"forecasting {len(cases)} case(s)")
@@ -381,16 +459,18 @@ def main():
                 xs, ys = np.array(exported["x"]), np.array(exported["y"])
                 calibs[target] = lambda p, xs=xs, ys=ys: np.interp(p, xs, ys)
 
-            profiles = justice_profiles(train, min(c["term"] for c in cases))
-            if target == "reverse":
-                lean_of.update({jn: 2.0 * (0.5 - p["prior_liberal"])
-                                for jn, p in profiles.items()})
-            X_pending = pending_rows(profiles, cases, issue_map, lc_map,
-                                     source_codes=known_sources)
-            if stage != "cert":
-                X_pending = attach_oral(
-                    X_pending, oral_map,
-                    bases=share_baselines(df, min(c["term"] for c in cases)))
+            rows = []
+            for term, group in by_term(cases):
+                profiles = justice_profiles(train, term)
+                if target == "reverse":
+                    lean_of[term] = {jn: 2.0 * (0.5 - p["prior_liberal"])
+                                     for jn, p in profiles.items()}
+                X = pending_rows(profiles, group, issue_map, lc_map,
+                                 source_codes=known_sources)
+                if stage != "cert":
+                    X = attach_oral(X, oral_map, bases=share_baselines(df, term))
+                rows.append(X)
+            X_pending = pd.concat(rows, ignore_index=True)
             raw = fit_predict(train, X_pending, label,
                               feature_subset=PENDING_CONFIG + extra_features,
                               with_text=with_text)
@@ -399,12 +479,13 @@ def main():
 
         merged = preds["reverse"].merge(preds["liberal"], on=["caseId", "justiceName"])
 
+        changed = 0
         for case in cases:
             g = merged[merged["caseId"] == case["id"]]
             probs = g["p_reverse"].to_numpy()
             if coalition:
                 lam0, lam1, nodes = coalition
-                s = np.array([lean_of.get(jn, 0.0) for jn in g["justiceName"]])
+                s = np.array([lean_of[case["term"]].get(jn, 0.0) for jn in g["justiceName"]])
                 dist = coalition_split(probs, s, lam0, lam1, nodes)
             else:
                 dist = split_distribution(probs)
@@ -472,11 +553,7 @@ def main():
                     for r in g.itertuples()
                 ],
             }
-            tdir = FORECASTS / str(case["term"]) / subdir if subdir \
-                else FORECASTS / str(case["term"])
-            tdir.mkdir(parents=True, exist_ok=True)
-            with open(tdir / f"{case['id']}.yaml", "w", encoding="utf-8") as f:
-                yaml.safe_dump(payload, f, sort_keys=False, width=100)
+            changed += write_forecast(forecast_path(case["term"], stage, case["id"]), payload)
 
         print(f"{'case':<44} {'p(reverse)':>10} {'E[rev votes]':>12}")
         for case in cases:
@@ -485,8 +562,8 @@ def main():
             dist = split_distribution(probs)
             p_case = float(dist[len(probs) // 2 + 1:].sum())
             print(f"{case['name'][:43]:<44} {p_case:>10.2f} {probs.sum():>12.1f}")
-        print(f"wrote {len(cases)} {stage} forecast(s) -> "
-              f"data/forecasts/**/{subdir or '.'}")
+        print(f"{stage}: {changed} forecast(s) new or changed, "
+              f"{len(cases) - changed} the same as on file")
 
     if cert_cases:
         run_stage(cert_cases, DEPLOY_CONFIG, "cert")

@@ -10,7 +10,18 @@ citation:
   us: 610 U.S. 1
 dates:
   decided: '2026-10-14'
+vote_source: 'slip-opinion (unsigned: only the disagreements it notes; SCDB supersedes)'
+decision:
+  type: per-curiam-no-argument
+  majority_votes: 7
+  minority_votes: 2
 votes:
+- justice: SSotomayor
+  vote: dissent
+  in_majority: false
+- justice: KBJackson
+  vote: dissent
+  in_majority: false
 - justice: JGRoberts
   vote: majority
   in_majority: true
@@ -18,9 +29,6 @@ votes:
   vote: majority
   in_majority: true
 - justice: SAAlito
-  vote: majority
-  in_majority: true
-- justice: SSotomayor
   vote: majority
   in_majority: true
 - justice: EKagan
@@ -35,11 +43,3 @@ votes:
 - justice: ACBarrett
   vote: majority
   in_majority: true
-- justice: KBJackson
-  vote: majority
-  in_majority: true
-vote_source: slip-opinion-syllabus (parsed; SCDB supersedes)
-decision:
-  majority_votes: 9
-  minority_votes: 0
-  type: per-curiam-no-argument

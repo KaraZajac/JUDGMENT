@@ -79,10 +79,86 @@ the questioning features. Optional refinement (not taken; would require
 re-gating the corpus): refuse attribution when ≥3 distinct advocates argue,
 trading wrong labels for missing ones.
 
-## Standing pre-commitment
+## Pre-commitment kept: our coding against SCDB's
 
-When SCDB's annual release covers OT2025 (~October 2026), we will publish
-the agreement rate between our cert-stage hand-codes (issue area,
-lower-court direction) and SCDB's official coding for the same cases —
-whatever it turns out to be. That measures the train/deploy coding
-asymmetry (paper §7, limitation 1) on the exact cases we forecast.
+We promised that when SCDB's annual release covered OT2025, we would publish how often
+our cert-stage hand-codes (issue area, lower-court direction) agree with SCDB's official
+coding of the same cases, whatever the answer. The release came in September 2026 and
+this was published on 2026-12-22, three months late. It covers the six hand-coded cases
+decided in OT2025:
+
+| case | issue area: ours / SCDB | direction below: ours / SCDB |
+|---|---|---|
+| Little v. Hecox (as West Virginia v. B.P.J.) | civil rights / civil rights | liberal / liberal |
+| District of Columbia v. R.W. | criminal procedure / criminal procedure | liberal / liberal |
+| Zorn v. Linton | not coded / civil rights | liberal / liberal |
+| Whitton v. Dixon | criminal procedure / criminal procedure | conservative / conservative |
+| McCarthy v. Hernandez | criminal procedure / criminal procedure | liberal / liberal |
+| Margolin v. Nat'l Ass'n of Immigration Judges | First Amendment / judicial power | liberal / liberal |
+
+**Issue area: 4 of 5. Direction below: 6 of 6.** Six cases is too few to put a number on
+the train/deploy gap (paper §7, limitation 1), but the feature the model leans on most,
+direction, was never wrong. The one miss is typical of the risk: we coded the
+constitutional claim, and SCDB coded the jurisdictional ground the Court decided on. The
+OT2026 release will cover nearly 40 more cases, and we will add them here.
+
+## A term the design had never seen: OT2025
+
+The deployed configurations were fixed in July 2026 on terms through 2024, before SCDB's
+OT2025 data existed, so that term is a clean test. Trained on terms through 2024, with
+the calibrators as deployed (run 2026-12-22):
+
+| stage | votes | model | Brier | AUC | always the base rate |
+|---|---|---|---|---|---|
+| cert | 575 (64 cases) | **68.0%** | 0.212 | 0.696 | 61.7%, Brier 0.237 |
+| post-argument | 486 (55 cases) | **70.6%** | 0.190 | 0.803 | 57.6%, Brier 0.248 |
+
+Per vote, that matches the 1956–2024 validation (67.9% and 69.6%). Per case it does not
+beat the simplest rule: the cert stage called 46 of 64 (71.9%), exactly what always
+guessing "reverse" would have scored, though with slightly better probabilities (Brier
+0.198, against 0.202 for a constant at the term's own reversal rate). As in the historical evaluation, this uses SCDB's coding, not ours.
+
+## Registry audit, December 2026
+
+A review on 2026-12-22 found that case ids had come loose at the turn of the term. A
+pending case, its provisional record and its SCDB record all have different ids, and a
+case carried into a new term gets another; the code matched on ids. What that caused, and
+what was done:
+
+- **Thirteen of the 50 pending cases weren't pending.** Eleven were already decided, one
+  was listed twice, and *Genalo v. Black* had been dismissed in September. They are gone,
+  and the validator now fails if a decided case is pending.
+- **Pre-argument forecasts ignored OT2025.** The justices' voting histories were cut off
+  at the oldest pending case's term, so from 2026-09-14 to 2026-12-21 the leftover OT2025
+  cases hid that term's votes from every cert-stage forecast. Restoring the old cutoff
+  reproduces the published numbers exactly. The 17 cases not yet argued were forecast
+  again; *Apple v. Epic Games*, for example, went from 0.652 to 0.684. Forecasts already
+  frozen stay as they were registered. The post-argument stage wasn't affected.
+- **Five forecasts carried dates after their argument**, although they are meant to
+  freeze that day. For *Crowther* and *Wassily* the job had only rewritten the date, while
+  it waited for Oyez to mark them argued; the original dates are back. *Anderson v. Intel*
+  had been registered again under a new id, without its hand-codes; its forecast from
+  before the argument (0.658) is back in place of the late one (0.675). *Jouppi* really
+  was registered a week late, and the site says so. *Salazar* had the same problem as
+  *Anderson*, but had been decided by the time this was found, so its scored forecast
+  (0.675) stands, although the earlier one (0.693) would have scored slightly better.
+- **Unchanged forecasts got a new date every week**, because the job restamped each one
+  whenever it ran. The 27 affected have the date they were first made in their present
+  form again, taken from the git history.
+- **Four post-argument forecasts were made again**: *Jouppi*, *Anderson* and *DHS v.
+  D. V. D.* with hand-codes they had lacked, and *Johnson v. United States Congress*,
+  where the model had taken Congress for the United States itself.
+- **Little v. Hecox's exclusion had vanished** from the scorecard, and the other cases
+  that can't count were listed as awaiting a decision. Each is now listed with its reason.
+- **Thirteen of the 17 unargued cases had no hand-codes**, so their forecasts were close
+  to the base rate. All now have an issue area and, except for one, the direction below,
+  each with the past case whose SCDB coding it follows. *RiseandShine v. PepsiCo*, a
+  trademark dispute between two businesses, has no clear direction, so it stays open.
+- **Unsigned rulings lost their dissents.** *FCC v. Brown* and *Mullin v. Friends of the
+  Ruidosa Church* were shown as 9–0; they were 7–2 and 8–1. The parser now reads the
+  dissents an unsigned opinion notes, and matches SCDB on all ten of OT2025's that we
+  could test (it was four) and 55 of 56 signed ones.
+
+Forecasts now keep the date they were first made in their present form, argument dates and
+dismissals come from the Court's own docket the same day, and a case is recognized by its
+docket number everywhere (`pipeline/dockets.py`, tested in `tests/test_registry.py`).

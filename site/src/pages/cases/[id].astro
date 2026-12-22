@@ -110,7 +110,7 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
 <Base title={caseTitle(c.name)} description={`${caseTitle(c.name)}, ${c.term} term.`}>
   <p class="eyebrow">
     {prev && <a href={url(`/cases/${prev}`)}>← previous</a>}
-    <span style="margin: 0 8px"><a href={url(`/terms/${c.term}`)}>{c.term} Term</a> · {c.chief} Court · {c.id}</span>
+    <span style="margin: 0 8px"><a href={url(`/terms/${c.term}`)}>{c.term} Term</a>{c.chief && ` · ${c.chief} Court`} · {c.id}</span>
     {next && <a href={url(`/cases/${next}`)}>next →</a>}
   </p>
   <h1>{caseTitle(c.name)}</h1>
@@ -122,6 +122,7 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
     <p class="notice">
       Provisional record ({(c.sources ?? []).join(" + ")}) — vote typology is coarse and
       SCDB coding (issue area, direction, disposition) arrives with the annual release.
+      {String(c.vote_source ?? "").includes("unsigned") && " This ruling is unsigned, so the vote counts only the disagreements it notes."}
     </p>
   )}
 

@@ -1,7 +1,7 @@
 id: 2026-d26-426
 name: Department of Homeland Security v. D. V. D.
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -10,10 +10,11 @@ model:
   calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
   validated_vote_accuracy: see docs/postargument-gate.md
 features:
-  issue_area: null
-  issue_area_basis: not coded (missing)
-  lc_direction: null
-  lc_direction_basis: not coded (missing)
+  issue_area: 2
+  issue_area_basis: immigration - notice before removal to a third country (Thuraissigiam convention 20110)
+  lc_direction: liberal
+  lc_direction_basis: "Homeland Security petitioned \u2014 First Circuit (26-1212) upheld most of the\
+    \ relief for the class (pro-noncitizen below)."
   question_text: false
   argued: '2026-12-09'
   note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
@@ -26,45 +27,45 @@ features:
     bench_words_to_respondent: 3191
     justices_with_turns: 9
 prediction:
-  p_reverse: 0.434
+  p_reverse: 0.586
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 3.97
+  expected_reverse_votes: 4.85
   reverse_vote_distribution:
-    9-0: 0.123
-    8-1: 0.079
-    7-2: 0.082
-    6-3: 0.08
-    5-4: 0.069
-    4-5: 0.079
-    3-6: 0.081
-    2-7: 0.08
-    1-8: 0.103
-    0-9: 0.223
+    9-0: 0.128
+    8-1: 0.095
+    7-2: 0.102
+    6-3: 0.152
+    5-4: 0.108
+    4-5: 0.081
+    3-6: 0.072
+    2-7: 0.073
+    1-8: 0.077
+    0-9: 0.111
 votes:
 - justice: JGRoberts
-  p_reverse: 0.479
-  p_liberal: 0.924
+  p_reverse: 0.606
+  p_liberal: 0.291
 - justice: CThomas
-  p_reverse: 0.479
-  p_liberal: 0.833
+  p_reverse: 0.702
+  p_liberal: 0.152
 - justice: SAAlito
-  p_reverse: 0.627
-  p_liberal: 0.787
+  p_reverse: 0.801
+  p_liberal: 0.067
 - justice: SSotomayor
-  p_reverse: 0.328
-  p_liberal: 0.931
+  p_reverse: 0.288
+  p_liberal: 0.865
 - justice: EKagan
   p_reverse: 0.288
-  p_liberal: 0.866
+  p_liberal: 0.79
 - justice: NMGorsuch
-  p_reverse: 0.549
-  p_liberal: 0.865
+  p_reverse: 0.702
+  p_liberal: 0.242
 - justice: BMKavanaugh
-  p_reverse: 0.454
-  p_liberal: 0.924
+  p_reverse: 0.587
+  p_liberal: 0.354
 - justice: ACBarrett
-  p_reverse: 0.479
-  p_liberal: 0.866
+  p_reverse: 0.651
+  p_liberal: 0.324
 - justice: KBJackson
-  p_reverse: 0.288
-  p_liberal: 0.924
+  p_reverse: 0.223
+  p_liberal: 0.866

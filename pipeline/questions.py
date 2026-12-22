@@ -22,7 +22,7 @@ from urllib.error import HTTPError, URLError
 import yaml
 
 from .build import DATA, SOURCES, clean, read_rows, to_int
-from .interim import docket_slug, fetch_json, oyez_detail, oyez_term_stubs, strip_html
+from .interim import docket_slug, oyez_detail, oyez_term_stubs, strip_html
 
 
 def scdb_docket_map():

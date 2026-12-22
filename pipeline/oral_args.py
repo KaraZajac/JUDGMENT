@@ -302,7 +302,13 @@ def harvest_term(term, budget, verbose=False, workers=4, fresh=False):
         return
     listing = fetch_json(
         f"https://api.oyez.org/cases?filter=term:{term}&per_page=300",
-        f"term-{term}", budget, fresh=fresh) or []
+        f"term-{term}", budget, fresh=fresh)
+    if listing is None:
+        print(f"term {term}: Oyez didn't answer — keeping what's on file")
+        return
+    # a transcript stays once it's posted, so a case that fails this time keeps its entry
+    before = (yaml.safe_load(out_path.read_text(encoding="utf-8")) or {}) if out_path.exists() else {}
+    before = {docket_slug(c["docket"]): c for c in (before.get("cases") or {}).values()}
     stubs = {docket_slug((s.get("docket_number") or "").strip()): s
              for s in listing if s.get("docket_number") and s.get("href")}
     match = justice_matcher()
@@ -310,15 +316,14 @@ def harvest_term(term, budget, verbose=False, workers=4, fresh=False):
     def one(item):
         dslug, cid = item
         stub = stubs.get(dslug)
-        if not stub:
-            return None
-        detail = fetch_json(stub["href"], f"case-{term}-{dslug}", budget, fresh=fresh)
-        if not detail:
-            return None
-        feats = case_features(detail, term, match, budget)
-        if feats is None:
-            return None
-        return cid, stub["docket_number"].strip(), feats
+        detail = stub and fetch_json(stub["href"], f"case-{term}-{dslug}", budget, fresh=fresh)
+        feats = detail and case_features(detail, term, match, budget)
+        if feats:
+            return cid, stub["docket_number"].strip(), feats
+        if dslug in before:
+            kept = dict(before[dslug])
+            return cid, kept.pop("docket"), kept
+        return None
 
     cases, with_transcript = {}, 0
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:

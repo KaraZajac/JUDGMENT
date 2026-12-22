@@ -1,7 +1,7 @@
 id: 2026-d26-104
 name: Rhoney v. Barbosa da Cunha
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: cert
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
@@ -10,54 +10,56 @@ model:
   calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
   validated_vote_accuracy: "see models/output/report-reverse.md \xA7 deployment configuration"
 features:
-  issue_area: null
-  issue_area_basis: not coded (missing)
-  lc_direction: null
-  lc_direction_basis: not coded (missing)
+  issue_area: 2
+  issue_area_basis: immigration - mandatory detention without a bond hearing (Arteaga-Martinez convention
+    20110)
+  lc_direction: liberal
+  lc_direction_basis: "ICE petitioned \u2014 Second Circuit (25-3141) held that mandatory detention does\
+    \ not cover people already living here (pro-noncitizen below)."
   question_text: false
   argued: null
   note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
     handling
 prediction:
-  p_reverse: 0.675
+  p_reverse: 0.739
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 5.9
+  expected_reverse_votes: 5.84
   reverse_vote_distribution:
-    9-0: 0.332
-    8-1: 0.12
-    7-2: 0.097
-    6-3: 0.072
-    5-4: 0.053
-    4-5: 0.058
-    3-6: 0.061
-    2-7: 0.054
-    1-8: 0.055
-    0-9: 0.098
+    9-0: 0.182
+    8-1: 0.124
+    7-2: 0.144
+    6-3: 0.198
+    5-4: 0.092
+    4-5: 0.068
+    3-6: 0.052
+    2-7: 0.044
+    1-8: 0.042
+    0-9: 0.054
 votes:
 - justice: JGRoberts
-  p_reverse: 0.676
-  p_liberal: 0.959
+  p_reverse: 0.763
+  p_liberal: 0.132
 - justice: CThomas
-  p_reverse: 0.688
-  p_liberal: 0.812
+  p_reverse: 0.851
+  p_liberal: 0.126
 - justice: SAAlito
-  p_reverse: 0.676
-  p_liberal: 0.863
+  p_reverse: 0.851
+  p_liberal: 0.122
 - justice: SSotomayor
-  p_reverse: 0.598
-  p_liberal: 0.97
+  p_reverse: 0.315
+  p_liberal: 0.653
 - justice: EKagan
-  p_reverse: 0.598
-  p_liberal: 0.97
+  p_reverse: 0.422
+  p_liberal: 0.667
 - justice: NMGorsuch
-  p_reverse: 0.676
-  p_liberal: 0.931
+  p_reverse: 0.772
+  p_liberal: 0.132
 - justice: BMKavanaugh
-  p_reverse: 0.676
-  p_liberal: 0.931
+  p_reverse: 0.772
+  p_liberal: 0.185
 - justice: ACBarrett
-  p_reverse: 0.717
-  p_liberal: 0.959
+  p_reverse: 0.819
+  p_liberal: 0.141
 - justice: KBJackson
-  p_reverse: 0.598
-  p_liberal: 0.97
+  p_reverse: 0.277
+  p_liberal: 0.748

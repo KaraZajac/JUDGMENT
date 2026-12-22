@@ -142,7 +142,9 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
                     : "—"}
                 </td>
                 <td class="n" style="white-space:nowrap">
-                  {p.dates?.argued ? `argued ${p.dates.argued}` : p.dates?.granted ? `granted ${p.dates.granted}` : "granted"}
+                  {p.dates?.argued ? `argued ${p.dates.argued}`
+                    : p.dates?.scheduled_argument ? `argument ${p.dates.scheduled_argument}`
+                    : p.dates?.granted ? `granted ${p.dates.granted}` : "granted"}
                 </td>
               </tr>
             );

@@ -38,8 +38,23 @@ jobs:
 
       - name: Install deps
         run: |
-          pip install pyyaml
+          pip install "$(grep -i pyyaml requirements.txt)"
           sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+
+      # SCDB publishes once a year, so keep each release: it spares their server, and
+      # it carries the job through an outage there
+      - name: Which SCDB release the dataset uses
+        id: scdb
+        run: |
+          echo "release=$(grep -oP "modern_release: '\K[^']+" data/meta.yaml)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            sources/SCDB_*.csv
+            sources/manifest.yaml
+          key: scdb-${{ steps.scdb.outputs.release }}
+          restore-keys: scdb-
 
       - name: Download SCDB sources (case list for matching)
         run: python -m pipeline.download

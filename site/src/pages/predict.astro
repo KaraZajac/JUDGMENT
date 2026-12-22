@@ -17,7 +17,11 @@ const pa = card?.post_argument ?? null;
 const argued = pending.filter((p) => p.dates?.argued);
 const unargued = pending.filter((p) => !p.dates?.argued);
 // The site is rebuilt every day, so the build date stands in for today.
-const next = nextArguments(unargued, new Date().toISOString().slice(0, 10));
+const today = new Date().toISOString().slice(0, 10);
+const next = nextArguments(unargued, today);
+
+// Forecasts on record that can't count, in both tracks: made too late, or the case ended without a ruling.
+const excluded = card?.unscoreable ?? [];
 
 const ordered = [
   ...argued.sort((a, b) => String(a.dates.argued).localeCompare(String(b.dates.argued))),
@@ -28,7 +32,8 @@ const ordered = [
 
 const statusOf = (p) =>
   p.dates?.argued ? `argued ${fmtDate(p.dates.argued)}`
-  : p.dates?.scheduled_argument ? `argument set for ${fmtDate(p.dates.scheduled_argument)}`
+  : p.dates?.scheduled_argument
+    ? `argument ${p.dates.scheduled_argument < today ? "was " : ""}set for ${fmtDate(p.dates.scheduled_argument)}`
   : p.dates?.granted ? `granted ${fmtDate(p.dates.granted)} · awaiting argument date`
   : "granted";
 
@@ -94,7 +99,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
         <tbody>
           {scored.map((s) => (
             <tr>
-              <td><a href={url(`/cases/${s.id}`)}>{caseTitle(s.name)}</a></td>
+              <td><a href={url(`/cases/${s.decided_as ?? s.id}`)}>{caseTitle(s.name)}</a></td>
               <td class="n">{pct(s.p_reverse)} reverse</td>
               <td>{s.outcome}</td>
               <td>{s.hit ? "✓ hit" : "✗ miss"}</td>
@@ -109,11 +114,23 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
     <p class="lede">
       No forecasted case has been scored yet — {card?.awaiting_decision ?? pending.length} forecasts
       are on the record (timestamped in git) and will be scored automatically as decisions land.
-      {(card?.unscoreable?.length ?? 0) > 0 && (
-        <> One resolved case ({card.unscoreable[0].name}) was excluded as not ex-ante —
-        its forecast was regenerated after the decision — rather than counted.</>
-      )}
     </p>
+  )}
+  {excluded.length > 0 && (
+    <details class="tableview">
+      <summary>{excluded.length} {excluded.length === 1 ? "forecast doesn't" : "forecasts don't"} count toward the record</summary>
+      <table class="data">
+        <thead><tr><th>Case</th><th>Why</th></tr></thead>
+        <tbody>
+          {excluded.map((e) => (
+            <tr>
+              <td>{e.decided_as ? <a href={url(`/cases/${e.decided_as}`)}>{caseTitle(e.name)}</a> : caseTitle(e.name)}</td>
+              <td class="stat-sub">{e.reason}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   )}
   {pa && (
     <>
@@ -163,7 +180,9 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
               )}
               {fc && (
                 <div class="fc-hero">
-                  <div class="stat-label">{fc2 ? "at cert (frozen)" : "P(reverse)"}</div>
+                  <div class="stat-label">
+                    {fc2 ? (String(fc.generated).slice(0, 10) > String(p.dates.argued) ? "at cert (made after argument)" : "at cert (frozen)") : "P(reverse)"}
+                  </div>
                   <div class="stat-value" style={fc2 ? "opacity:.55" : ""}>{Math.round(fc.prediction.p_reverse * 100)}%</div>
                 </div>
               )}

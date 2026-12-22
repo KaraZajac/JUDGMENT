@@ -1,7 +1,7 @@
 id: 2026-d25-735
 name: Johnson v. United States Congress
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: post-argument
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t_sg_oa2, walk-forward
@@ -27,45 +27,45 @@ features:
     bench_words_to_respondent: 2288
     justices_with_turns: 9
 prediction:
-  p_reverse: 0.559
+  p_reverse: 0.704
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 4.99
+  expected_reverse_votes: 6.11
   reverse_vote_distribution:
-    9-0: 0.201
-    8-1: 0.109
-    7-2: 0.082
-    6-3: 0.082
-    5-4: 0.085
-    4-5: 0.076
-    3-6: 0.082
-    2-7: 0.092
-    1-8: 0.083
-    0-9: 0.108
+    9-0: 0.31
+    8-1: 0.148
+    7-2: 0.105
+    6-3: 0.075
+    5-4: 0.066
+    4-5: 0.07
+    3-6: 0.062
+    2-7: 0.053
+    1-8: 0.052
+    0-9: 0.059
 votes:
 - justice: JGRoberts
-  p_reverse: 0.479
-  p_liberal: 0.837
+  p_reverse: 0.627
+  p_liberal: 0.865
 - justice: CThomas
-  p_reverse: 0.474
-  p_liberal: 0.787
+  p_reverse: 0.651
+  p_liberal: 0.79
 - justice: SAAlito
-  p_reverse: 0.41
+  p_reverse: 0.526
   p_liberal: 0.707
 - justice: SSotomayor
-  p_reverse: 0.722
-  p_liberal: 0.833
+  p_reverse: 0.818
+  p_liberal: 0.837
 - justice: EKagan
-  p_reverse: 0.411
-  p_liberal: 0.707
+  p_reverse: 0.479
+  p_liberal: 0.736
 - justice: NMGorsuch
-  p_reverse: 0.754
+  p_reverse: 0.818
   p_liberal: 0.866
 - justice: BMKavanaugh
-  p_reverse: 0.522
-  p_liberal: 0.79
+  p_reverse: 0.702
+  p_liberal: 0.805
 - justice: ACBarrett
-  p_reverse: 0.479
-  p_liberal: 0.829
+  p_reverse: 0.691
+  p_liberal: 0.837
 - justice: KBJackson
-  p_reverse: 0.735
-  p_liberal: 0.79
+  p_reverse: 0.801
+  p_liberal: 0.837

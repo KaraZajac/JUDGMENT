@@ -1,7 +1,7 @@
 id: 2026-d26-199
 name: Horseracing Integrity and Safety Authority v. National Horsemen's Benevolent and Protective Ass'n
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: cert
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
@@ -10,54 +10,56 @@ model:
   calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
   validated_vote_accuracy: "see models/output/report-reverse.md \xA7 deployment configuration"
 features:
-  issue_area: null
-  issue_area_basis: not coded (missing)
-  lc_direction: null
-  lc_direction_basis: not coded (missing)
+  issue_area: 8
+  issue_area_basis: private nondelegation challenge to economic regulation (FCC v. Consumers' Research
+    convention)
+  lc_direction: conservative
+  lc_direction_basis: "the Authority petitioned \u2014 Fifth Circuit (23-10520) held its private enforcement\
+    \ unconstitutional (anti-regulation below, as in Consumers' Research)."
   question_text: false
   argued: null
   note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
     handling
 prediction:
-  p_reverse: 0.675
+  p_reverse: 0.655
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 5.9
+  expected_reverse_votes: 5.81
   reverse_vote_distribution:
-    9-0: 0.332
-    8-1: 0.12
-    7-2: 0.097
-    6-3: 0.072
-    5-4: 0.053
-    4-5: 0.058
-    3-6: 0.061
-    2-7: 0.054
-    1-8: 0.055
-    0-9: 0.098
+    9-0: 0.326
+    8-1: 0.114
+    7-2: 0.091
+    6-3: 0.07
+    5-4: 0.055
+    4-5: 0.061
+    3-6: 0.072
+    2-7: 0.061
+    1-8: 0.06
+    0-9: 0.092
 votes:
 - justice: JGRoberts
-  p_reverse: 0.676
-  p_liberal: 0.959
+  p_reverse: 0.627
+  p_liberal: 0.667
 - justice: CThomas
+  p_reverse: 0.598
+  p_liberal: 0.653
+- justice: SAAlito
+  p_reverse: 0.655
+  p_liberal: 0.549
+- justice: SSotomayor
+  p_reverse: 0.693
+  p_liberal: 0.786
+- justice: EKagan
   p_reverse: 0.688
   p_liberal: 0.812
-- justice: SAAlito
-  p_reverse: 0.676
-  p_liberal: 0.863
-- justice: SSotomayor
-  p_reverse: 0.598
-  p_liberal: 0.97
-- justice: EKagan
-  p_reverse: 0.598
-  p_liberal: 0.97
 - justice: NMGorsuch
-  p_reverse: 0.676
-  p_liberal: 0.931
+  p_reverse: 0.562
+  p_liberal: 0.667
 - justice: BMKavanaugh
-  p_reverse: 0.676
-  p_liberal: 0.931
-- justice: ACBarrett
-  p_reverse: 0.717
-  p_liberal: 0.959
-- justice: KBJackson
   p_reverse: 0.598
-  p_liberal: 0.97
+  p_liberal: 0.66
+- justice: ACBarrett
+  p_reverse: 0.627
+  p_liberal: 0.667
+- justice: KBJackson
+  p_reverse: 0.763
+  p_liberal: 0.812

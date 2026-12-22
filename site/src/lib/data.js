@@ -104,7 +104,6 @@ export function forecasts() {
   return out;
 }
 
-/** Granted/argued cases awaiting decision (data/docket/, written by pipeline.interim). */
 /** Post-argument stage forecasts (forecasts/<term>/post-argument/), by case id. */
 export function postArgumentForecasts() {
   const root = path.join(DATA, "forecasts");
@@ -133,6 +132,7 @@ export function grantDatesForTerm(term) {
   return fs.existsSync(p) ? loadCached(`timing/${term}.yaml`) : null;
 }
 
+/** Granted/argued cases awaiting decision (data/docket/, written by pipeline.interim). */
 export function pendingCases() {
   const root = path.join(DATA, "docket");
   if (!fs.existsSync(root)) return [];

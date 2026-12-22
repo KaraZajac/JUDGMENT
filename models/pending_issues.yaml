@@ -5,8 +5,10 @@
 # Cases with no/ambiguous question text are left uncoded (the model handles
 # missing values natively). Coded 2026-07-03; QP-less grants coded 2026-07-06
 # from supremecourt.gov docket JSONs (counsel of record + lower court) and
-# CourtListener lower-court records. 2026-d25-297 (Zorn v. Linton) stays
-# uncoded: claim type unknowable until the QP posts.
+# CourtListener lower-court records. Grants since then coded 2026-12-21 from the QP,
+# the petition and the opinion below, following SCDB's coding of the closest past
+# case (named in each basis). Entries are matched by docket number, so an id from an
+# earlier term still counts. models.predict lists the cases that aren't coded yet.
 
 2025-d24-38: {issue_area: 2, basis: Equal Protection challenge to sports-participation statute}
 2025-d25-459: {issue_area: 5, basis: Video Privacy Protection Act scope}
@@ -37,3 +39,18 @@
 2026-d25-886: {issue_area: 2, basis: immigration - due-process bond hearings under mandatory detention 1226(c)}
 2026-d25-965: {issue_area: 3, basis: First Amendment chilling-effect vs land-use finality (religious exercise)}
 2026-d25-966: {issue_area: 9, basis: agency adjudication vs Article III courts}
+2026-d25-1103: {issue_area: 5, basis: FOIA discovery against a White House advisory body (Cheney v. U.S. District Court convention 50040)}
+2026-d25-1131: {issue_area: 3, basis: RLUIPA substantial burden - zoning denial of a shrine (Holt v. Hobbs convention 30160)}
+2026-d25-1236: {issue_area: 1, basis: preserving a sufficiency-of-the-evidence challenge under Rule 29 (Musacchio convention)}
+2026-d25-1343: {issue_area: 2, basis: immigration - asylum bar for material support to terrorism (Negusie convention 20110)}
+2026-d25-1349: {issue_area: 10, basis: USFSPA preemption of a state divorce settlement (Howell v. Howell convention 100020)}
+2026-d25-1408: {issue_area: 8, basis: arbitration agreement vs bankruptcy stay claim (Coinbase v. Bielski convention 80160)}
+2026-d25-246: {issue_area: 1, basis: Excessive Fines Clause - aircraft forfeited in a criminal case (Bajakajian convention 10140)}
+2026-d25-7026: {issue_area: 1, basis: AEDPA certificate of appealability (Buck v. Davis convention 10120)}
+2026-d25-944: {issue_area: 8, basis: securities - omission in an offering document (Omnicare and Macquarie convention 80120)}
+2026-d26-104: {issue_area: 2, basis: immigration - mandatory detention without a bond hearing (Arteaga-Martinez convention 20110)}
+2026-d26-12: {issue_area: 2, basis: Equal Protection challenge to facially neutral school admissions (Students for Fair Admissions convention 20070)}
+2026-d26-199: {issue_area: 8, basis: private nondelegation challenge to economic regulation (FCC v. Consumers' Research convention)}
+2026-d26-204: {issue_area: 10, basis: taxing and Necessary and Proper powers - home distilling ban (NFIB v. Sebelius convention 100120)}
+2026-d26-239: {issue_area: 2, basis: immigration - proclamation suspending asylum at the southern border (Thuraissigiam convention 20110)}
+2026-d26-426: {issue_area: 2, basis: immigration - notice before removal to a third country (Thuraissigiam convention 20110)}

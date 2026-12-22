@@ -32,8 +32,23 @@ jobs:
 
       - name: Install deps
         run: |
-          pip install pyyaml numpy pandas scikit-learn
+          pip install -r requirements.txt
           sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+
+      # SCDB publishes once a year, so keep each release: it spares their server, and
+      # it carries the job through an outage there
+      - name: Which SCDB release the dataset uses
+        id: scdb
+        run: |
+          echo "release=$(grep -oP "modern_release: '\K[^']+" data/meta.yaml)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            sources/SCDB_*.csv
+            sources/manifest.yaml
+          key: scdb-${{ steps.scdb.outputs.release }}
+          restore-keys: scdb-
 
       - name: Download SCDB (probes for new releases)
         run: python -m pipeline.download
@@ -46,6 +61,9 @@ jobs:
 
       - name: Oral-argument transcripts for just-argued cases
         run: python -m pipeline.oral_args --current --budget 300
+
+      - name: Once a year, catch up with a new SCDB term
+        run: python -m models.yearly
 
       - name: Same-day votes from slip-opinion syllabi (validation-gated)
         run: python -m pipeline.syllabus

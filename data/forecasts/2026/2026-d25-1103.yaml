@@ -1,7 +1,7 @@
 id: 2026-d25-1103
 name: U.S. DOGE Service v. United States District Court for the District of Columbia
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: cert
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
@@ -10,54 +10,56 @@ model:
   calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
   validated_vote_accuracy: "see models/output/report-reverse.md \xA7 deployment configuration"
 features:
-  issue_area: null
-  issue_area_basis: not coded (missing)
-  lc_direction: null
-  lc_direction_basis: not coded (missing)
+  issue_area: 5
+  issue_area_basis: FOIA discovery against a White House advisory body (Cheney v. U.S. District Court
+    convention 50040)
+  lc_direction: liberal
+  lc_direction_basis: "DOGE petitioned \u2014 D.C. Circuit (25-5130) twice refused to block discovery\
+    \ for the FOIA requester (pro-disclosure; SCDB coded the decision below in Cheney the same way)."
   question_text: false
   argued: null
   note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
     handling
 prediction:
-  p_reverse: 0.612
+  p_reverse: 0.808
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 5.31
+  expected_reverse_votes: 6.49
   reverse_vote_distribution:
-    9-0: 0.271
-    8-1: 0.105
-    7-2: 0.085
-    6-3: 0.086
-    5-4: 0.065
-    4-5: 0.052
-    3-6: 0.059
-    2-7: 0.07
-    1-8: 0.074
-    0-9: 0.134
+    9-0: 0.297
+    8-1: 0.144
+    7-2: 0.129
+    6-3: 0.158
+    5-4: 0.079
+    4-5: 0.051
+    3-6: 0.037
+    2-7: 0.034
+    1-8: 0.032
+    0-9: 0.038
 votes:
 - justice: JGRoberts
-  p_reverse: 0.598
-  p_liberal: 0.959
+  p_reverse: 0.877
+  p_liberal: 0.356
 - justice: CThomas
-  p_reverse: 0.627
-  p_liberal: 0.812
+  p_reverse: 0.845
+  p_liberal: 0.19
 - justice: SAAlito
-  p_reverse: 0.594
-  p_liberal: 0.888
+  p_reverse: 0.845
+  p_liberal: 0.19
 - justice: SSotomayor
-  p_reverse: 0.55
-  p_liberal: 0.97
+  p_reverse: 0.488
+  p_liberal: 0.667
 - justice: EKagan
-  p_reverse: 0.528
-  p_liberal: 0.97
+  p_reverse: 0.488
+  p_liberal: 0.734
 - justice: NMGorsuch
-  p_reverse: 0.655
-  p_liberal: 0.931
+  p_reverse: 0.815
+  p_liberal: 0.301
 - justice: BMKavanaugh
-  p_reverse: 0.598
-  p_liberal: 0.959
+  p_reverse: 0.851
+  p_liberal: 0.297
 - justice: ACBarrett
-  p_reverse: 0.598
-  p_liberal: 0.959
+  p_reverse: 0.851
+  p_liberal: 0.378
 - justice: KBJackson
-  p_reverse: 0.562
-  p_liberal: 0.97
+  p_reverse: 0.432
+  p_liberal: 0.718

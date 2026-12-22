@@ -1,7 +1,7 @@
 id: 2026-d24-1016
 name: RiseandShine Corporation v. PepsiCo, Inc.
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: cert
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
@@ -19,45 +19,45 @@ features:
   note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
     handling
 prediction:
-  p_reverse: 0.65
+  p_reverse: 0.642
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 5.68
+  expected_reverse_votes: 5.61
   reverse_vote_distribution:
-    9-0: 0.309
-    8-1: 0.114
-    7-2: 0.095
-    6-3: 0.078
-    5-4: 0.055
-    4-5: 0.054
-    3-6: 0.063
-    2-7: 0.062
-    1-8: 0.061
-    0-9: 0.11
+    9-0: 0.298
+    8-1: 0.112
+    7-2: 0.094
+    6-3: 0.082
+    5-4: 0.056
+    4-5: 0.053
+    3-6: 0.064
+    2-7: 0.064
+    1-8: 0.063
+    0-9: 0.113
 votes:
 - justice: JGRoberts
-  p_reverse: 0.663
+  p_reverse: 0.655
   p_liberal: 0.653
 - justice: CThomas
   p_reverse: 0.598
-  p_liberal: 0.618
+  p_liberal: 0.632
 - justice: SAAlito
-  p_reverse: 0.663
+  p_reverse: 0.676
   p_liberal: 0.507
 - justice: SSotomayor
   p_reverse: 0.598
-  p_liberal: 0.781
+  p_liberal: 0.74
 - justice: EKagan
-  p_reverse: 0.598
-  p_liberal: 0.812
+  p_reverse: 0.562
+  p_liberal: 0.781
 - justice: NMGorsuch
   p_reverse: 0.598
-  p_liberal: 0.667
+  p_liberal: 0.653
 - justice: BMKavanaugh
-  p_reverse: 0.688
+  p_reverse: 0.655
   p_liberal: 0.653
 - justice: ACBarrett
-  p_reverse: 0.676
-  p_liberal: 0.667
+  p_reverse: 0.67
+  p_liberal: 0.66
 - justice: KBJackson
-  p_reverse: 0.598
-  p_liberal: 0.748
+  p_reverse: 0.594
+  p_liberal: 0.667

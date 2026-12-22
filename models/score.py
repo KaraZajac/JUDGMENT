@@ -1,8 +1,9 @@
 """Score issued forecasts against decided outcomes.
 
-Forecast files under data/forecasts/ are immutable once issued (the git history
-is the preregistration record); this module compares them with decided case
-records and writes data/forecasts/scorecard.yaml.
+Forecast files under data/forecasts/ are the preregistration record, with every
+version in the git history; this module compares them with decided case records and
+writes data/forecasts/scorecard.yaml. A forecast is matched to its result by docket
+number, because case ids change (see pipeline/dockets.py).
 
 Outcome resolution, strictest source first:
 - canonical SCDB record: disposition token in the reverse family vs "affirmed"
@@ -19,13 +20,15 @@ voted to reverse iff (in majority) == (case reversed).
 import argparse
 import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
+from pipeline.dockets import closed_cases, decided_cases, slug_of_id
+
 ROOT = Path(__file__).resolve().parent.parent
 FORECASTS = ROOT / "data" / "forecasts"
-CASES = ROOT / "data" / "cases"
-CONSOLIDATIONS = ROOT / "data" / "consolidations.yaml"
+ET = ZoneInfo("America/New_York")
 
 REVERSE_TOKENS = {
     "reversed", "reversed-and-remanded", "vacated-and-remanded", "vacated",
@@ -51,15 +54,17 @@ def outcome_of(case):
     return None, "no scoreable outcome"
 
 
-def decided_before_registration(forecast, case):
-    """Preregistration guard: a forecast file (re)written on or after the
-    decision date was not an ex-ante prediction — keep it out of the track
-    record. String compare works: both sides are ISO dates. Same-day passes
-    (the daily pipeline registers hours before the Court's 10am ET hand-down;
-    decision dates carry no time to compare against)."""
+def registered_too_late(forecast, case):
+    """Preregistration guard: a forecast written on or after decision day was not an
+    ex-ante prediction, so it stays out of the track record. Decision day is a day in
+    Washington. Same-day used to pass, on the assumption that forecasts are written
+    before the Court rules at 10 a.m., but GitHub often starts the job hours late."""
     decided = str((case.get("dates") or {}).get("decided") or "")
-    generated = str(forecast.get("generated") or "")
-    return bool(decided) and bool(generated) and decided < generated[:10]
+    try:
+        written = datetime.datetime.fromisoformat(str(forecast.get("generated")))
+    except ValueError:
+        return False
+    return bool(decided) and written.astimezone(ET).date().isoformat() >= decided
 
 
 def score_justices(forecast, case, case_reversed):
@@ -85,71 +90,76 @@ def score_justices(forecast, case, case_reversed):
             "brier": round(brier / len(rows), 4), "votes": rows}
 
 
+def forecast_files(stage_subdir=None):
+    """One registration track's forecasts by docket, newest term's id last: the flat
+    per-term files (cert stage) or a per-term subdirectory ('post-argument')."""
+    found = {}
+    for tdir in sorted(d for d in FORECASTS.iterdir() if d.is_dir() and d.name.isdigit()):
+        for path in sorted((tdir / stage_subdir if stage_subdir else tdir).glob("*.yaml")):
+            slug = slug_of_id(path.stem)
+            if slug in found:
+                print(f"  WARNING: two forecasts for docket {slug}; scoring {path.stem}")
+            found[slug] = path
+    return found
+
+
 def collect(stage_subdir=None):
-    """Score one registration track: the flat per-term files (cert stage) or
-    a per-term subdirectory (stage_subdir='post-argument')."""
+    """Score one registration track -> (scored, unscoreable, how many still wait)."""
     scored, unscoreable, pending = [], [], 0
-    consolidations = {}
-    if CONSOLIDATIONS.exists():
-        consolidations = yaml.safe_load(
-            CONSOLIDATIONS.read_text(encoding="utf-8")) or {}
-    for tdir in sorted(FORECASTS.iterdir()):
-        if not tdir.is_dir() or not tdir.name.isdigit():
-            continue
-        root = tdir / stage_subdir if stage_subdir else tdir
-        if not root.is_dir():
-            continue
-        for f in sorted(root.glob("*.yaml")):
-            fc = yaml.safe_load(f.read_text(encoding="utf-8"))
-            decided_path = CASES / str(fc["term"]) / f"{fc['id']}.yaml"
-            decided_as = None  # deciding record id when != forecast id
-            if not decided_path.exists():
-                # consolidated companion: the opinion issued under the lead docket
-                lead = (consolidations.get(fc["term"]) or {}).get(
-                    fc["id"].split("-d", 1)[-1])
-                if lead and (CASES / str(fc["term"]) / f"{lead}.yaml").exists():
-                    decided_path = CASES / str(fc["term"]) / f"{lead}.yaml"
-                    decided_as = lead
-            if not decided_path.exists():
+    files = forecast_files(stage_subdir)
+    if not files:
+        return scored, unscoreable, pending
+    decided = decided_cases(min(int(p.stem[:4]) for p in files.values()) - 1)
+    closed = closed_cases()
+    for slug, path in files.items():
+        fc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if slug not in decided:
+            if slug in closed:
+                unscoreable.append({
+                    "id": fc["id"], "name": fc["name"],
+                    "reason": f"ended {closed[slug]['ended']} without a ruling "
+                              f"({closed[slug]['how'].rstrip('.')})"})
+            else:
                 pending += 1
-                continue
-            case = yaml.safe_load(decided_path.read_text(encoding="utf-8"))
-            if decided_before_registration(fc, case):
-                entry = {"id": fc["id"], "name": fc["name"],
-                         "reason": f"decided {(case.get('dates') or {}).get('decided')} "
-                                   f"but forecast registered "
-                                   f"{str(fc.get('generated'))[:10]} — not ex-ante"}
-                if decided_as:
-                    entry["decided_as"] = decided_as
-                unscoreable.append(entry)
-                continue
-            reversed_, basis = outcome_of(case)
-            if reversed_ is None:
-                entry = {"id": fc["id"], "name": fc["name"], "reason": basis}
-                if decided_as:
-                    entry["decided_as"] = decided_as
-                unscoreable.append(entry)
-                continue
-            p = float(fc["prediction"]["p_reverse"])
-            y = 1.0 if reversed_ else 0.0
-            entry = {
-                "id": fc["id"],
-                "name": fc["name"],
-                "term": fc["term"],
-                "forecast_generated": fc.get("generated"),
-                "decided": (case.get("dates") or {}).get("decided"),
-                "p_reverse": p,
-                "outcome": "reversed" if reversed_ else "affirmed",
-                "basis": basis,
-                "hit": (p >= 0.5) == reversed_,
-                "brier": round((p - y) ** 2, 4),
-            }
+            continue
+        case = yaml.safe_load(decided[slug]["path"].read_text(encoding="utf-8"))
+        decided_as = case["id"] if case["id"] != fc["id"] else None
+        if registered_too_late(fc, case):
+            entry = {"id": fc["id"], "name": fc["name"],
+                     "reason": f"decided {(case.get('dates') or {}).get('decided')} "
+                               f"but forecast registered "
+                               f"{str(fc.get('generated'))[:10]} — not ex-ante"}
             if decided_as:
                 entry["decided_as"] = decided_as
-            js = score_justices(fc, case, reversed_)
-            if js:
-                entry["justice_votes"] = js
-            scored.append(entry)
+            unscoreable.append(entry)
+            continue
+        reversed_, basis = outcome_of(case)
+        if reversed_ is None:
+            entry = {"id": fc["id"], "name": fc["name"], "reason": basis}
+            if decided_as:
+                entry["decided_as"] = decided_as
+            unscoreable.append(entry)
+            continue
+        p = float(fc["prediction"]["p_reverse"])
+        y = 1.0 if reversed_ else 0.0
+        entry = {
+            "id": fc["id"],
+            "name": fc["name"],
+            "term": fc["term"],
+            "forecast_generated": fc.get("generated"),
+            "decided": (case.get("dates") or {}).get("decided"),
+            "p_reverse": p,
+            "outcome": "reversed" if reversed_ else "affirmed",
+            "basis": basis,
+            "hit": (p >= 0.5) == reversed_,
+            "brier": round((p - y) ** 2, 4),
+        }
+        if decided_as:
+            entry["decided_as"] = decided_as
+        js = score_justices(fc, case, reversed_)
+        if js:
+            entry["justice_votes"] = js
+        scored.append(entry)
     return scored, unscoreable, pending
 
 
@@ -217,13 +227,11 @@ def selftest():
     assert outcome_of(canonical2) == (True, "scdb-disposition")
     dig = {"decision": {"winning_party_name": "dismissal"}}
     assert outcome_of(dig)[0] is None
-    already_decided = {"dates": {"decided": "2026-06-30"}}
-    late = {"generated": "2026-07-04T05:50:24Z"}
-    assert decided_before_registration(late, already_decided)
-    same_day = {"generated": "2026-06-30T09:00:00Z"}
-    assert not decided_before_registration(same_day, already_decided)
-    assert not decided_before_registration({"generated": None}, already_decided)
-    assert not decided_before_registration(late, {"dates": {}})
+    ruled = {"dates": {"decided": "2026-06-30"}}
+    for generated, late in (("2026-07-04T05:50:24Z", True), ("2026-06-30T09:00:00Z", True),
+                            ("2026-06-30T03:00:00Z", False), ("2026-06-29T12:00:00Z", False), (None, False)):
+        assert registered_too_late({"generated": generated}, ruled) is late, generated
+    assert not registered_too_late({"generated": "2026-07-04T05:50:24Z"}, {"dates": {}})
     print("selftest: PASS (outcome resolution, proxy basis, per-justice scoring, "
           "preregistration guard)")
 

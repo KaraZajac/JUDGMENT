@@ -1,7 +1,7 @@
 id: 2026-d26-204
 name: Department of Justice v. McNutt
 term: 2026
-generated: '2026-12-21T21:36:09Z'
+generated: '2026-12-22T04:22:48Z'
 stage: cert
 model:
   engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
@@ -10,54 +10,56 @@ model:
   calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
   validated_vote_accuracy: "see models/output/report-reverse.md \xA7 deployment configuration"
 features:
-  issue_area: null
-  issue_area_basis: not coded (missing)
-  lc_direction: null
-  lc_direction_basis: not coded (missing)
+  issue_area: 10
+  issue_area_basis: taxing and Necessary and Proper powers - home distilling ban (NFIB v. Sebelius convention
+    100120)
+  lc_direction: conservative
+  lc_direction_basis: "Justice Department petitioned \u2014 Fifth Circuit (24-10760) struck the home distilling\
+    \ ban (anti-federal-power below, as in NFIB v. Sebelius)."
   question_text: false
   argued: null
   note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
     handling
 prediction:
-  p_reverse: 0.675
+  p_reverse: 0.8
   aggregation: two-factor coalition (valence 1.85, ideology 2.15)
-  expected_reverse_votes: 5.9
+  expected_reverse_votes: 6.87
   reverse_vote_distribution:
-    9-0: 0.332
-    8-1: 0.12
-    7-2: 0.097
-    6-3: 0.072
-    5-4: 0.053
-    4-5: 0.058
-    3-6: 0.061
-    2-7: 0.054
-    1-8: 0.055
-    0-9: 0.098
+    9-0: 0.467
+    8-1: 0.126
+    7-2: 0.077
+    6-3: 0.068
+    5-4: 0.061
+    4-5: 0.044
+    3-6: 0.037
+    2-7: 0.039
+    1-8: 0.037
+    0-9: 0.043
 votes:
 - justice: JGRoberts
-  p_reverse: 0.676
-  p_liberal: 0.959
+  p_reverse: 0.81
+  p_liberal: 0.718
 - justice: CThomas
-  p_reverse: 0.688
-  p_liberal: 0.812
+  p_reverse: 0.676
+  p_liberal: 0.549
 - justice: SAAlito
-  p_reverse: 0.676
-  p_liberal: 0.863
-- justice: SSotomayor
-  p_reverse: 0.598
-  p_liberal: 0.97
-- justice: EKagan
-  p_reverse: 0.598
-  p_liberal: 0.97
-- justice: NMGorsuch
-  p_reverse: 0.676
-  p_liberal: 0.931
-- justice: BMKavanaugh
-  p_reverse: 0.676
-  p_liberal: 0.931
-- justice: ACBarrett
   p_reverse: 0.717
-  p_liberal: 0.959
+  p_liberal: 0.58
+- justice: SSotomayor
+  p_reverse: 0.819
+  p_liberal: 0.74
+- justice: EKagan
+  p_reverse: 0.819
+  p_liberal: 0.784
+- justice: NMGorsuch
+  p_reverse: 0.693
+  p_liberal: 0.618
+- justice: BMKavanaugh
+  p_reverse: 0.752
+  p_liberal: 0.653
+- justice: ACBarrett
+  p_reverse: 0.772
+  p_liberal: 0.667
 - justice: KBJackson
-  p_reverse: 0.598
-  p_liberal: 0.97
+  p_reverse: 0.815
+  p_liberal: 0.74

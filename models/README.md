@@ -20,10 +20,14 @@ probabilities, ablations, and a written limitations section. Results live in
 .venv/bin/python -m models.export_calibrators             # portable calibrators (for CI)
 .venv/bin/python -m models.predict                        # forecast the pending docket
 .venv/bin/python -m models.score                          # score decided forecasts
+.venv/bin/python -m models.yearly                         # catch up with a new SCDB term
 ```
 
-Forecast files are immutable once issued (git history is the preregistration
-record); `models.score` writes `data/forecasts/scorecard.yaml`, surfaced as the
+A forecast is reissued while its case waits for argument, freezes on argument day, and
+keeps its date for as long as nothing in it changes; every version is in the git
+history, which is the preregistration record. `models.predict` lists pending cases with
+no hand-coding in `pending_issues.yaml` and `pending_lc.yaml`: code them soon after the
+grant, because an uncoded case gets little more than the base rate. `models.score` writes `data/forecasts/scorecard.yaml`, surfaced as the
 Track record on the site's /predict page. A weekly GitHub Action
 (`.github/workflows/refresh.yml`) re-runs ingestion, forecasting, and scoring.
 

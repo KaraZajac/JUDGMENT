@@ -30,7 +30,6 @@ count against the account's 125 requests a day (see pipeline/courtlistener.py).
 import datetime
 import html
 import json
-import os
 import re
 import shutil
 import sys
@@ -45,6 +44,7 @@ import yaml
 from . import _env  # noqa: F401  (loads .env: COURTLISTENER_TOKEN etc.)
 from . import courtlistener as cl
 from .build import DATA, SOURCES, dump_yaml, put
+from .dockets import closed_cases, decided_cases, docket_slug
 
 CACHE = SOURCES / "interim"
 UA = "JUDGMENT-pipeline/0.1 (academic research)"
@@ -52,6 +52,13 @@ BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"  # supremecour
 ET = ZoneInfo("America/New_York")
 SET_FOR_ARGUMENT_RE = re.compile(
     r"SET FOR ARGUMENT on\s+\w+,\s+(\w+ \d{1,2}, \d{4})", re.IGNORECASE)
+# Entries on the Court's own docket that end a case. Matched from the start of the
+# entry: a question presented can also say "dismissed" or "affirmed".
+DISMISSED_RE = re.compile(
+    r"(?:case|petition|appeal|(?:the )?writ of certiorari)(?: is)? dismissed\b", re.IGNORECASE)
+RULED_RE = re.compile(
+    r"judgment(?: and mandate)? issued\b|adjudged to be\b"
+    r"|(?:petition granted\. )?judgment (?:reversed|affirmed|vacated)\b", re.IGNORECASE)
 
 # Oyez member identifier -> SCDB justiceName mnemonic. Extend when the bench changes;
 # unknown identifiers pass through raw and are reported.
@@ -161,10 +168,6 @@ def cl_search(term, refresh):
 
 
 # ---------------------------------------------------------------- mapping
-
-def docket_slug(docket):
-    return re.sub(r"[^a-z0-9]+", "-", docket.lower()).strip("-")
-
 
 def case_id(term, docket):
     return f"{term}-d{docket_slug(docket)}"
@@ -374,20 +377,32 @@ def scotus_docket(docket, refresh):
         return None
 
 
-def scheduled_argument(docket_json):
-    """Latest 'SET FOR ARGUMENT on <weekday>, <Month D, YYYY>' entry, ISO date."""
-    if not docket_json:
+def iso_date(text, fmt):
+    try:
+        return datetime.datetime.strptime(" ".join((text or "").split()), fmt).date().isoformat()
+    except ValueError:
         return None
-    latest = None
-    for entry in docket_json.get("ProceedingsandOrder") or []:
-        m = SET_FOR_ARGUMENT_RE.search(entry.get("Text") or "")
+
+
+def docket_events(docket_json):
+    """What the Court's own docket says about a case, from its entries in order:
+    `scheduled` (latest argument date set), `argued`, and `dismissed` or `ruled` once
+    it's over, each an ISO date, plus `how`, the text of the entry that ended it.
+    The Court posts these the same day; Oyez can take weeks to mark an argument."""
+    events = {}
+    for entry in (docket_json or {}).get("ProceedingsandOrder") or []:
+        text = " ".join((entry.get("Text") or "").split())
+        day = iso_date(entry.get("Date"), "%b %d %Y")
+        m = SET_FOR_ARGUMENT_RE.search(text)
         if m:
-            try:
-                latest = datetime.datetime.strptime(
-                    m.group(1), "%B %d, %Y").date().isoformat()
-            except ValueError:
-                pass
-    return latest
+            put(events, "scheduled", iso_date(m.group(1), "%B %d, %Y"))
+        elif re.match(r"argued\.", text, re.IGNORECASE):
+            put(events, "argued", day)
+        for kind, pattern in (("dismissed", DISMISSED_RE), ("ruled", RULED_RE)):
+            # "Case dismissed under Rule 46.2 only as to petitioner X": the rest goes on
+            if day and pattern.match(text) and not re.search(r"\bas to\b", text[:90]):
+                events[kind], events["how"] = day, text[:120]
+    return events
 
 
 def strip_html(s):
@@ -397,7 +412,7 @@ def strip_html(s):
     return re.sub(r"\s+", " ", text).strip() or None
 
 
-def build_pending(term, detail, refresh=False):
+def build_pending(term, detail, events):
     """Granted/argued-but-undecided case -> data/docket/ record (a forecasting target)."""
     docket = (detail.get("docket_number") or "").strip()
     case = {
@@ -409,10 +424,11 @@ def build_pending(term, detail, refresh=False):
     }
     put(case, "docket", docket)
     dates = timeline_dates(detail)
-    if docket and not dates.get("argued"):
-        sched = scheduled_argument(scotus_docket(docket, refresh))
-        if sched:
-            dates["scheduled_argument"] = sched
+    if not dates.get("argued"):
+        known = (("argued", events.get("argued")) if events.get("argued")
+                 else ("scheduled_argument", events.get("scheduled")))
+        if known[1]:
+            dates[known[0]] = known[1]
             case["sources"].append("supremecourt.gov")
     put(case, "dates", dates)
     lower = detail.get("lower_court") or {}
@@ -507,44 +523,46 @@ def ingest_decided(term, refresh):
           f"({with_votes} with per-justice votes); skipped {skipped} canonical")
 
 
-def ingest_pending(term, refresh):
-    """Granted/argued cases awaiting decision -> data/docket/<term>/ (wiped each run,
-    so cases that get decided migrate to data/cases/ automatically)."""
-    stubs = [s for s in oyez_term_stubs(term, refresh) if not _is_decided(s)]
+def ingest_pending(term, refresh, leave_out, closed, known):
+    """Granted/argued cases awaiting decision -> data/docket/<term>/ (wiped each run).
+    `leave_out` holds the docket slugs of cases that are already decided or listed for
+    a later term. A case the Court's docket shows as over is left out too, and noted
+    in `closed` if it was dismissed. When the Court's site doesn't answer, `closed` and
+    `known` (docket slug -> dates) say how things stood last time. Returns the slugs
+    written."""
     tdir = DATA / "docket" / str(term)
     shutil.rmtree(tdir, ignore_errors=True)
-    if not stubs:
-        print(f"term {term}: no pending cases on the Oyez docket")
-        return
-    # companion dockets decided under a consolidated lead opinion: Oyez keeps
-    # them "pending" indefinitely, so pipeline.syllabus maintains the map
-    cpath = DATA / "consolidations.yaml"
-    cmap = (yaml.safe_load(cpath.read_text(encoding="utf-8")) or {}
-            if cpath.exists() else {})
-    consolidated = cmap.get(term) or {}
-    tdir.mkdir(parents=True, exist_ok=True)
-    written = argued = already_decided = 0
-    for stub in stubs:
-        if docket_slug(stub["docket_number"].strip()) in consolidated:
-            already_decided += 1
+    written, argued, over = set(), 0, 0
+    for stub in oyez_term_stubs(term, refresh):
+        docket = stub["docket_number"].strip()
+        slug = docket_slug(docket)
+        # Oyez keeps some decided cases open indefinitely: companions decided under
+        # another docket, and summary reversals, which it also lists a second time
+        if _is_decided(stub) or slug in leave_out or slug in written:
             continue
-        case = build_pending(term, oyez_detail(term, stub, refresh), refresh)
-        if not case.get("docket"):
+        court = scotus_docket(docket, refresh)
+        events = docket_events(court)
+        if court is None:
+            if slug in closed:
+                continue
+            put(events, "argued", known.get(slug, {}).get("argued"))
+            put(events, "scheduled", known.get(slug, {}).get("scheduled_argument"))
+        detail = oyez_detail(term, stub, refresh)
+        if "dismissed" in events or "ruled" in events:
+            over += 1
+            if "ruled" not in events:
+                closed[slug] = {"id": case_id(term, docket), "name": (detail.get("name") or "").strip(),
+                                "ended": events["dismissed"], "how": events["how"]}
+            print(f"  left out {docket}: {events['how'][:70]}")
             continue
-        # Oyez timelines lag decision days; if a decided record for this docket
-        # already exists (e.g. from CourtListener), the decision wins.
-        if (DATA / "cases" / str(term) / f"{case['id']}.yaml").exists():
-            already_decided += 1
-            continue
+        case = build_pending(term, detail, events)
+        tdir.mkdir(parents=True, exist_ok=True)
         dump_yaml(case, tdir / f"{case['id']}.yaml")
-        written += 1
-        if case.get("dates", {}).get("argued"):
-            argued += 1
-    if written == 0:
-        shutil.rmtree(tdir, ignore_errors=True)
-    print(f"term {term}: {written} pending docket cases "
-          f"({argued} argued, awaiting decision; {already_decided} already decided "
-          f"per CourtListener or consolidation) -> data/docket/{term}/")
+        written.add(slug)
+        argued += bool((case.get("dates") or {}).get("argued"))
+    print(f"term {term}: {len(written)} pending docket cases ({argued} argued, awaiting "
+          f"decision; {over} over per supremecourt.gov) -> data/docket/{term}/")
+    return written
 
 
 def main():
@@ -555,12 +573,28 @@ def main():
     for term in decided_terms:
         ingest_decided(term, refresh)
 
-    # pending docket: the current OT plus grants already stacked for the next one
-    today = datetime.date.today()
+    # Pending docket: the current OT, grants already stacked for the next one, and last
+    # term's, in case Oyez hasn't moved a held-over case yet. Newest first, so a case
+    # listed twice is kept once, under its latest id.
+    today = datetime.datetime.now(ET).date()
     current_ot = today.year if today.month >= 10 else today.year - 1
-    for term in (current_ot, current_ot + 1):
-        # skip a duplicate refetch when the decided pass just refreshed this term
-        ingest_pending(term, refresh and term not in decided_terms)
+    leave_out, closed = set(decided_cases(current_ot - 2)), closed_cases()
+    known = {}
+    for path in sorted((DATA / "docket").glob("[0-9]*/*.yaml")):
+        case = yaml.safe_load(path.read_text(encoding="utf-8"))
+        known[docket_slug(case.get("docket"))] = case.get("dates") or {}
+    terms = (current_ot + 1, current_ot, current_ot - 1)
+    for term in terms:
+        leave_out |= ingest_pending(term, refresh, leave_out, closed, known)
+    for tdir in (DATA / "docket").iterdir():
+        if tdir.name.isdigit() and int(tdir.name) not in terms:
+            shutil.rmtree(tdir)
+    if closed:
+        path = DATA / "docket" / "closed.yaml"
+        path.write_text("# Granted cases that ended without a ruling, by docket number.\n"
+                        "# Written by pipeline.interim from supremecourt.gov's dockets.\n"
+                        + yaml.safe_dump(closed, sort_keys=True, allow_unicode=True, width=110),
+                        encoding="utf-8")
 
     if not decided_terms:
         print("note: SCDB already covers all completed terms; only the docket was refreshed.")

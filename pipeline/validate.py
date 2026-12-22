@@ -1,7 +1,8 @@
 """Structural validation of the generated dataset.
 
 Hard errors (exit 1): unparseable YAML, id/filename mismatches, votes referencing
-unknown justices, malformed vote tokens, index/file drift.
+unknown justices, malformed vote tokens, index/file drift, a pending case that is
+already decided or listed twice, two forecasts for one case.
 
 Soft findings (reported, non-fatal): vote tallies that disagree with SCDB's
 majVotes/minVotes, decision dates far from the term year, majority authors not
@@ -16,14 +17,40 @@ from pathlib import Path
 import yaml
 
 from . import codes
+from .dockets import decided_cases, docket_slug, slug_of_id
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
+def check_docket():
+    """Pending cases and forecasts, matched by docket number (see dockets.py)."""
+    problems, seen = [], {}
+    pending = sorted((DATA / "docket").glob("[0-9]*/*.yaml"))
+    decided = decided_cases(min((int(p.parent.name) for p in pending), default=2024) - 2)
+    for path in pending:
+        case = yaml.load(path.read_text(encoding="utf-8"), Loader=Loader)
+        slug = docket_slug(case.get("docket"))
+        if case.get("id") != path.stem or slug_of_id(path.stem) != slug:
+            problems.append(f"{path}: id, docket and filename disagree")
+        if slug in decided:
+            problems.append(f"{path}: pending, but decided as {decided[slug]['id']}")
+        if slug in seen:
+            problems.append(f"{path}: also pending as {seen[slug]}")
+        seen[slug] = path.stem
+    for pattern in ("[0-9]*/*.yaml", "[0-9]*/post-argument/*.yaml"):
+        forecasts = {}
+        for path in sorted((DATA / "forecasts").glob(pattern)):
+            other = forecasts.setdefault(slug_of_id(path.stem), path.stem)
+            if other != path.stem:
+                problems.append(f"{path}: the same case also has a forecast as {other}")
+    print(f"checked {len(pending)} pending cases")
+    return problems
+
+
 def main():
-    hard = []
+    hard = check_docket()
     soft = Counter()
 
     index = yaml.load((DATA / "justices" / "index.yaml").read_text(encoding="utf-8"),

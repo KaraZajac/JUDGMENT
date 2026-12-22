@@ -9,7 +9,6 @@ Raw and calibrated metrics are reported side by side.
 import datetime
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import yaml
 from sklearn.isotonic import IsotonicRegression

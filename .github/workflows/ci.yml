@@ -15,8 +15,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pipeline deps
-        run: pip install pyyaml
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .
 
       - name: Validate dataset (29k case files, structural + consistency)
         run: python -m pipeline.validate
@@ -29,6 +32,9 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: site/package-lock.json
+
+      - name: Site unit tests
+        run: node --test site/test/*.test.mjs
 
       - name: Build every site page (render test)
         working-directory: site

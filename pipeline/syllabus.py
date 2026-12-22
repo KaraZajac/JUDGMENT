@@ -28,7 +28,7 @@ import urllib.request
 
 import yaml
 
-from .build import DATA, SOURCES, dump_yaml, put
+from .build import DATA, SOURCES, dump_yaml
 from .interim import BROWSER_UA, docket_slug
 
 CACHE = SOURCES / "interim"
@@ -43,9 +43,11 @@ SURNAME_MNEMONIC = {
 SURNAMES = "|".join(list(SURNAME_MNEMONIC) +
                     [s.title() for s in SURNAME_MNEMONIC])
 
+# the index's author column; the Court changed some of these (EK, NG and AB since OT2024)
 AUTHOR_INITIALS = {
     "R": "JGRoberts", "T": "CThomas", "A": "SAAlito", "SS": "SSotomayor",
-    "K": "EKagan", "G": "NMGorsuch", "BK": "BMKavanaugh", "ACB": "ACBarrett",
+    "K": "EKagan", "EK": "EKagan", "G": "NMGorsuch", "NG": "NMGorsuch",
+    "BK": "BMKavanaugh", "ACB": "ACBarrett", "AB": "ACBarrett",
     "KJ": "KBJackson", "JJ": "KBJackson",
 }
 
@@ -127,22 +129,57 @@ def slip_index(term_code):
     return rows
 
 
+LINEUP_RE = re.compile(
+    r"([A-Z][A-Za-z]+),\s*(?:C\.?\s*J\.?|J\.?)\s*,?\s*(delivered the opinion "
+    r"(?:of the Court|for a unanimous Court)"
+    r"|announced the judgment of the Court)")
+# the top of each syllabus page, which can land in the middle of the lineup:
+# "6 TRUMP v. COOK Syllabus", "Cite as: 609 U. S. ____ (2026) 7 Syllabus"
+PAGE_TOP_RE = re.compile(
+    r"\s*(?:\d{0,2}\s*Cite as: [^)]{5,40}\)(?:\s*\d{1,2})?|\b\d{1,2}\s+[A-Z][^a-z]{2,120}\bv\.\s[^a-z]{2,120})"
+    r"\s*Syllabus\b")
+# how an unsigned opinion or order notes who disagreed: "JUSTICE SOTOMAYOR, with whom
+# JUSTICE KAGAN joins, dissenting", "Justice Jackson would deny the application"
+A_JUSTICE = rf"(?:(?:the\s+)?chief\s+justice|justice\s+(?:{SURNAMES}))\b"
+NOTED_RE = re.compile(
+    rf"{A_JUSTICE}[^.]{{0,170}}?(?:\b(?P<against>dissenting|dissents|would\s+(?:deny|grant|"
+    rf"affirm|reverse|vacate|dismiss))|\b(?P<out>took\s+no\s+part))\b", re.IGNORECASE)
+
+
+def opinion_text(path):
+    """A signed opinion's first pages, which hold the whole lineup; all of an unsigned
+    one, whose dissents are noted at the end."""
+    def pages(*limit):
+        return subprocess.run(["pdftotext", *limit, str(path), "-"],
+                              capture_output=True, text=True, timeout=60).stdout
+    text = pages("-l", "8")
+    return text if LINEUP_RE.search(text) else pages()
+
+
 def syllabus_text(row):
-    pdf_bytes = fetch(row["pdf"], f"slip-{docket_slug(row['docket'])}.pdf", binary=True)
-    tmp = CACHE / f"slip-{docket_slug(row['docket'])}.pdf"
-    out = subprocess.run(["pdftotext", "-l", "8", str(tmp), "-"],
-                         capture_output=True, text=True, timeout=60)
-    return out.stdout
+    fetch(row["pdf"], f"slip-{docket_slug(row['docket'])}.pdf", binary=True)
+    return opinion_text(CACHE / f"slip-{docket_slug(row['docket'])}.pdf")
+
+
+def noted_votes(text):
+    """An unsigned opinion's noted dissents and absences -> {mnemonic: vote entry}."""
+    votes = {}
+    for m in NOTED_RE.finditer(text):
+        if re.search(r"\bconcurring\b", m[0], re.IGNORECASE):
+            continue  # part one way and part the other
+        for name in re.findall(rf"chief\s+justice|{SURNAMES}", m[0], re.IGNORECASE):
+            mn = SURNAME_MNEMONIC.get(name.upper(), "JGRoberts")
+            votes[mn] = ({"justice": mn, "participated": False} if m["out"]
+                         else {"justice": mn, "vote": "dissent", "in_majority": False})
+    return votes
 
 
 def parse_lineup(text):
     """Syllabus lineup paragraph -> {mnemonic: vote entry}, author mnemonic."""
     # isolate from the first 'delivered/announced' sentence to the end marker
-    start = re.search(
-        r"([A-Z][A-Za-z]+),\s*(?:C\.?\s*J\.?|J\.?)\s*,?\s*(delivered the opinion "
-        r"(?:of the Court|for a unanimous Court)"
-        r"|announced the judgment of the Court)", text)
-    per_curiam = re.search(r"per curiam", text, re.I) and not start
+    start = LINEUP_RE.search(text)
+    if not start and re.search(r"per curiam", text, re.I):
+        return noted_votes(text), None, True
     votes, author = {}, None
 
     def entry(mn):
@@ -175,7 +212,7 @@ def parse_lineup(text):
     # bound the region to the lineup paragraph itself (< ~800 chars) so party
     # names and counsel listings further down can't masquerade as justices
     region = text[start.start():start.start() + 1400] if start else text[:4000]
-    region = region.replace("\n", " ")
+    region = PAGE_TOP_RE.sub("", re.sub(r"\s+", " ", region))
     # preliminary prints use an fi ligature that pdftotext mangles: "filed" -> "fled"
     region = re.sub(r"\bfled (a|an)\b", r"filed \1", region)
     # strip ONLY justice-title periods (J. / JJ. / C. J.) — a blanket
@@ -242,7 +279,7 @@ def parse_lineup(text):
                 e["vote"] = "regular-concurrence"
                 e["opinion"] = "wrote"
                 e["in_majority"] = True
-    return votes, author, bool(per_curiam)
+    return votes, author, False
 
 
 def complete_votes(votes, author, pc):
@@ -390,7 +427,9 @@ def main():
         maj = sum(1 for v in vote_list if v.get("in_majority") is True)
         mnr = sum(1 for v in vote_list if v.get("in_majority") is False)
         case["votes"] = vote_list
-        case["vote_source"] = "slip-opinion-syllabus (parsed; SCDB supersedes)"
+        case["vote_source"] = ("slip-opinion (unsigned: only the disagreements it notes; "
+                               "SCDB supersedes)" if pc else
+                               "slip-opinion-syllabus (parsed; SCDB supersedes)")
         if author:
             case.setdefault("opinions", {})["majority_author"] = author
         dec = case.setdefault("decision", {})
