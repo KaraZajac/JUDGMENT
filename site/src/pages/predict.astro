@@ -161,8 +161,8 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
       <section class="card fc-card">
         <div class="fc-head">
           <div>
-            {p.oyez_url
-              ? <a class="fc-title" href={p.oyez_url} target="_blank" rel="noopener">{caseTitle(p.name)}</a>
+            {p.oyez_url ?? p.court_url
+              ? <a class="fc-title" href={p.oyez_url ?? p.court_url} target="_blank" rel="noopener">{caseTitle(p.name)}</a>
               : <span class="fc-title">{caseTitle(p.name)}</span>}
             <span class="stat-sub" style="margin-left:10px">{p.docket} · {p.term} term</span>
           </div>

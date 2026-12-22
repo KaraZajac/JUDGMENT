@@ -10,6 +10,9 @@ case records carrying only source-verifiable facts:
   does not list (e.g. signed emergency-docket opinions), as thin records, plus
   citations for matched cases
 
+It also keeps data/docket/, the cases waiting for a decision. Those come from Oyez and
+from the Court's own list of granted cases, because Oyez can be months late.
+
 Provisional records are marked `provisional: true`, use docket-derived ids
 (`2025-d24-539`) rather than SCDB caseIds, and carry NO SCDB coding (no issue,
 direction, disposition, or formal vote typology beyond majority/dissent).
@@ -32,10 +35,12 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 import time
 import urllib.parse
 import urllib.request
+import zlib
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
@@ -47,6 +52,7 @@ from .build import DATA, SOURCES, dump_yaml, put
 from .dockets import closed_cases, decided_cases, docket_slug
 
 CACHE = SOURCES / "interim"
+COURT = "https://www.supremecourt.gov"
 UA = "JUDGMENT-pipeline/0.1 (academic research)"
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"  # supremecourt.gov blocks bot UAs
 ET = ZoneInfo("America/New_York")
@@ -59,6 +65,11 @@ DISMISSED_RE = re.compile(
 RULED_RE = re.compile(
     r"judgment(?: and mandate)? issued\b|adjudged to be\b"
     r"|(?:petition granted\. )?judgment (?:reversed|affirmed|vacated)\b", re.IGNORECASE)
+GRANTED_RE = re.compile(
+    r"petition granted\b|probable jurisdiction noted\b"
+    r"|.{0,120}\bpetition for a writ of certiorari(?: before judgment)?,?(?: is)? granted\b", re.IGNORECASE)
+# Both halves of a consolidated pair say this, naming the first
+LEAD_RE = re.compile(r"reflected on the docket of No\. (\d\d-\d+)")
 
 # Oyez member identifier -> SCDB justiceName mnemonic. Extend when the bench changes;
 # unknown identifiers pass through raw and are reported.
@@ -367,9 +378,53 @@ def build_from_oyez(term, detail, cl_by_docket):
     return case
 
 
+def court_file(url, cache_name, refresh):
+    """A PDF from supremecourt.gov, as bytes. Raises OSError if it can't be had."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    cached = CACHE / cache_name
+    if cached.exists() and not refresh:
+        return cached.read_bytes()
+    for wait in (0, 5, 20):
+        time.sleep(wait)
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
+            with urllib.request.urlopen(request, timeout=60) as resp:
+                data = resp.read()
+            break
+        except OSError as e:
+            if wait == 20 or getattr(e, "code", None) == 404:
+                raise
+    cached.write_bytes(data)
+    time.sleep(0.2)
+    return data
+
+
+def court_list(term, refresh):
+    """Docket numbers on the Court's own list of the cases granted for a term, or None if it
+    can't be read. The Court updates it within days, while Oyez took 135 to list Jouppi v.
+    Alaska, the day after its argument. The numbers come from the list's links to each
+    question presented; a new companion case may not have one yet."""
+    try:
+        pdf = court_file(f"{COURT}/orders/{term % 100:02d}grantednotedlist.pdf", f"granted-{term}.pdf", refresh)
+    except OSError as e:
+        if getattr(e, "code", None) == 404:
+            return []  # next term's isn't out yet
+        print(f"  term {term}: no answer for the Court's list of granted cases ({type(e).__name__})")
+        return None
+    parts = [pdf]
+    for m in re.finditer(rb"stream\r?\n", pdf):
+        try:
+            parts.append(zlib.decompressobj().decompress(pdf[m.end():]))
+        except zlib.error:
+            pass  # an image or a font
+    numbers = {(int(year), int(number)) for part in parts
+               for year, number in re.findall(rb"/qp/(\d\d)-(\d{5})qp\.pdf", part)}
+    return [f"{year:02d}-{number}" for year, number in sorted(numbers)]
+
+
 def scotus_docket(docket, refresh):
     """Official per-docket JSON (proceedings and orders) from supremecourt.gov."""
-    url = f"https://www.supremecourt.gov/RSS/Cases/JSON/{urllib.parse.quote(docket)}.json"
+    url = f"{COURT}/RSS/Cases/JSON/{urllib.parse.quote(docket)}.json"
     try:
         return fetch_json(url, f"scotus-docket-{docket_slug(docket)}.json", refresh,
                           headers={"User-Agent": BROWSER_UA})
@@ -386,8 +441,9 @@ def iso_date(text, fmt):
 
 def docket_events(docket_json):
     """What the Court's own docket says about a case, from its entries in order:
-    `scheduled` (latest argument date set), `argued`, and `dismissed` or `ruled` once
-    it's over, each an ISO date, plus `how`, the text of the entry that ended it.
+    `granted`, `scheduled` (latest argument date set), `argued`, and `dismissed` or
+    `ruled` once it's over, each an ISO date, plus `how`, the text of the entry that
+    ended it, and `lead`, the docket number that stands for a consolidated pair.
     The Court posts these the same day; Oyez can take weeks to mark an argument."""
     events = {}
     for entry in (docket_json or {}).get("ProceedingsandOrder") or []:
@@ -398,6 +454,10 @@ def docket_events(docket_json):
             put(events, "scheduled", iso_date(m.group(1), "%B %d, %Y"))
         elif re.match(r"argued\.", text, re.IGNORECASE):
             put(events, "argued", day)
+        elif GRANTED_RE.match(text) and "granted" not in events:
+            put(events, "granted", day)
+        if m := LEAD_RE.search(text):
+            events["lead"] = m[1]
         for kind, pattern in (("dismissed", DISMISSED_RE), ("ruled", RULED_RE)):
             # "Case dismissed under Rule 46.2 only as to petitioner X": the rest goes on
             if day and pattern.match(text) and not re.search(r"\bas to\b", text[:90]):
@@ -432,6 +492,8 @@ def build_pending(term, detail, events):
         if known[1]:
             dates[known[0]] = known[1]
             case["sources"].append("supremecourt.gov")
+    if events.get("granted") and not dates.get("granted"):
+        dates = {"granted": events["granted"], **dates}
     put(case, "dates", dates)
     lower = detail.get("lower_court") or {}
     if isinstance(lower, dict) and lower.get("name"):
@@ -440,6 +502,46 @@ def build_pending(term, detail, events):
     put(case, "question", strip_html(detail.get("question")))
     href = detail.get("href") or ""
     put(case, "oyez_url", href.replace("api.oyez.org", "www.oyez.org") or None)
+    return case
+
+
+def party(title):
+    """The name from a docket's title: "Jennifer Davenport, Attorney General of New Jersey,
+    et al., Petitioners" -> "Jennifer Davenport". "Simplot Company, LLC" stays whole."""
+    title = re.sub(r",? (?:petitioner|respondent|appellant|appellee|applicant)s?$", "", " ".join((title or "").split()), flags=re.IGNORECASE)
+    name, *rest = re.sub(r",? et al\.?$", "", title).split(", ")
+    if rest and re.match(r"(?:Inc|Incorporated|LLC|L\.L\.C|LLP|L\.L\.P|LP|L\.P|Ltd|Corp|Co|N\.A|P\.C|S\.A|Jr|Sr|II|III|IV)\b", rest[0]):
+        name += f", {rest[0]}"
+    return name
+
+
+def question_presented(link):
+    """The question as the Court prints it, or None. `link` is the docket's QPLink."""
+    name = (link or "").rsplit("/", 1)[-1]
+    if not name:
+        return None
+    try:
+        court_file(f"{COURT}/qp/{name}", name, refresh=False)
+        text = subprocess.run(["pdftotext", str(CACHE / name), "-"],
+                              capture_output=True, text=True, timeout=60).stdout
+    except OSError:  # no such page yet, or no pdftotext here
+        return None
+    found = re.search(r"QUESTIONS? PRESENTED:?(.*?)(?:CERT\. GRANTED|CONSOLIDATED WITH|$)", text, re.DOTALL)
+    question = " ".join(found[1].split()) if found else ""
+    # some start with a page of background: "The question presented is as follows: Whether ..."
+    return re.split(r"\bThe questions? presented (?:is|are)(?: as follows)?: ?", question)[-1] or question or None
+
+
+def build_from_court(term, docket, court, events):
+    """The same record for a case Oyez doesn't list yet, from the Court's own docket."""
+    first, second = party(court.get("PetitionerTitle")), party(court.get("RespondentTitle"))
+    case = build_pending(term, {
+        "docket_number": docket, "name": " v. ".join(p for p in (first, second) if p),
+        "first_party": first, "first_party_label": "Petitioner", "second_party": second,
+        "lower_court": {"name": court.get("LowerCourt")},
+        "question": html.escape(question_presented(court.get("QPLink")) or "")}, events)
+    case["sources"] = ["supremecourt.gov"]
+    case["court_url"] = f"{COURT}/docket/docketfiles/html/public/{docket}.html"
     return case
 
 
@@ -526,44 +628,79 @@ def ingest_decided(term, refresh):
 
 
 def ingest_pending(term, refresh, leave_out, closed, known):
-    """Granted/argued cases awaiting decision -> data/docket/<term>/ (wiped each run).
-    `leave_out` holds the docket slugs of cases that are already decided or listed for
-    a later term. A case the Court's docket shows as over is left out too, and noted
-    in `closed` if it was dismissed. When the Court's site doesn't answer, `closed` and
-    `known` (docket slug -> dates) say how things stood last time. Returns the slugs
-    written."""
+    """Granted/argued cases awaiting decision -> data/docket/<term>/ (wiped each run): the
+    ones Oyez lists, then any others on the Court's own list. `leave_out` holds the docket
+    slugs of cases that are already decided or listed for a later term. A case the Court's
+    docket shows as over is left out too, and noted in `closed` if it was dismissed. When
+    the Court's site doesn't answer, `closed` and `known` (docket slug -> the record from
+    last time) say how things stood. Returns the slugs written."""
     tdir = DATA / "docket" / str(term)
     shutil.rmtree(tdir, ignore_errors=True)
-    written, argued, over = set(), 0, 0
+    written, seen, argued, over = set(), set(), 0, 0
+
+    def settled(docket, events, name):
+        """Whether the case is over, or was joined to another whose docket stands for both."""
+        nonlocal over
+        if events.get("lead", docket) != docket:
+            print(f"  left out {docket}: consolidated with {events['lead']}")
+            return True
+        if "dismissed" not in events and "ruled" not in events:
+            return False
+        over += 1
+        if "ruled" not in events:
+            closed[docket_slug(docket)] = {"id": case_id(term, docket), "name": (name or "").strip(),
+                                           "ended": events["dismissed"], "how": events["how"]}
+        print(f"  left out {docket}: {events['how'][:70]}")
+        return True
+
+    def write(case):
+        nonlocal argued
+        tdir.mkdir(parents=True, exist_ok=True)
+        dump_yaml(case, tdir / f"{case['id']}.yaml")
+        written.add(docket_slug(case["docket"]))
+        argued += bool((case.get("dates") or {}).get("argued"))
+
     for stub in oyez_term_stubs(term, refresh):
         docket = stub["docket_number"].strip()
         slug = docket_slug(docket)
         # Oyez keeps some decided cases open indefinitely: companions decided under
         # another docket, and summary reversals, which it also lists a second time
-        if _is_decided(stub) or slug in leave_out or slug in written:
+        if _is_decided(stub) or slug in leave_out or slug in seen:
             continue
+        seen.add(slug)
         court = scotus_docket(docket, refresh)
         events = docket_events(court)
         if court is None:
             if slug in closed:
                 continue
-            put(events, "argued", known.get(slug, {}).get("argued"))
-            put(events, "scheduled", known.get(slug, {}).get("scheduled_argument"))
+            dates = known.get(slug, {}).get("dates") or {}
+            for event, date in (("granted", "granted"), ("argued", "argued"), ("scheduled", "scheduled_argument")):
+                put(events, event, dates.get(date))
         detail = oyez_detail(term, stub, refresh)
-        if "dismissed" in events or "ruled" in events:
-            over += 1
-            if "ruled" not in events:
-                closed[slug] = {"id": case_id(term, docket), "name": (detail.get("name") or "").strip(),
-                                "ended": events["dismissed"], "how": events["how"]}
-            print(f"  left out {docket}: {events['how'][:70]}")
+        if not settled(docket, events, detail.get("name")):
+            write(build_pending(term, detail, events))
+
+    from_oyez = len(written)
+    listed = court_list(term, refresh)
+    if listed is None:
+        listed = [case["docket"] for case in known.values()
+                  if case["term"] == term and case["sources"] == ["supremecourt.gov"]]
+    for docket in listed:
+        slug = docket_slug(docket)
+        if slug in leave_out or slug in seen:
             continue
-        case = build_pending(term, detail, events)
-        tdir.mkdir(parents=True, exist_ok=True)
-        dump_yaml(case, tdir / f"{case['id']}.yaml")
-        written.add(slug)
-        argued += bool((case.get("dates") or {}).get("argued"))
+        court = scotus_docket(docket, refresh)
+        if court is None:
+            if slug in known and slug not in closed:
+                write(known[slug])
+            continue
+        events = docket_events(court)
+        case = build_from_court(term, docket, court, events)
+        if not settled(docket, events, case["name"]):
+            write(case)
     print(f"term {term}: {len(written)} pending docket cases ({argued} argued, awaiting "
-          f"decision; {over} over per supremecourt.gov) -> data/docket/{term}/")
+          f"decision; {over} over per supremecourt.gov; {len(written) - from_oyez} not on Oyez yet) "
+          f"-> data/docket/{term}/")
     return written
 
 
@@ -584,7 +721,7 @@ def main():
     known = {}
     for path in sorted((DATA / "docket").glob("[0-9]*/*.yaml")):
         case = yaml.safe_load(path.read_text(encoding="utf-8"))
-        known[docket_slug(case.get("docket"))] = case.get("dates") or {}
+        known[docket_slug(case.get("docket"))] = case
     terms = (current_ot + 1, current_ot, current_ot - 1)
     for term in terms:
         leave_out |= ingest_pending(term, refresh, leave_out, closed, known)

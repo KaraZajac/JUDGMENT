@@ -112,7 +112,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
     <>
       <h2>Awaiting decision</h2>
       <p class="lede" style="margin-bottom:10px">
-        The live docket from Oyez: {arguedPending.length} argued, {grantedPending.length} granted
+        The live docket, from Oyez and the Court: {arguedPending.length} argued, {grantedPending.length} granted
         and awaiting argument. Forecasts are calibrated reverse probabilities from the
         walk-forward-validated engine — <a href={url("/predict")}>full per-justice predictions →</a>
       </p>
@@ -127,8 +127,8 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
             return (
               <tr>
                 <td>
-                  {p.oyez_url
-                    ? <a href={p.oyez_url} target="_blank" rel="noopener">{caseTitle(p.name)}</a>
+                  {p.oyez_url ?? p.court_url
+                    ? <a href={p.oyez_url ?? p.court_url} target="_blank" rel="noopener">{caseTitle(p.name)}</a>
                     : caseTitle(p.name)}
                   <span class="stat-sub" style="margin-left:8px">{p.docket} · {p.term} term</span>
                   {p.question && <div class="stat-sub" style="max-width:66ch">{clip(p.question, 170)}</div>}

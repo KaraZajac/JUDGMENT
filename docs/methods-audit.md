@@ -128,6 +128,11 @@ what was done:
 - **Thirteen of the 50 pending cases weren't pending.** Eleven were already decided, one
   was listed twice, and *Genalo v. Black* had been dismissed in September. They are gone,
   and the validator now fails if a decided case is pending.
+- **New cases arrived late, and four were missing.** The pending list came only from Oyez,
+  which took a median of 10 days to list a newly granted case and 135 for *Jouppi v.
+  Alaska*, which appeared the day after its argument. Four cases granted on December 11
+  and 16 weren't there yet. The Court's own list of granted cases is now read as well: on
+  December 16 it had 41 arguments still undecided, and so do we.
 - **Pre-argument forecasts ignored OT2025.** The justices' voting histories were cut off
   at the oldest pending case's term, so from 2026-09-14 to 2026-12-21 the leftover OT2025
   cases hid that term's votes from every cert-stage forecast. Restoring the old cutoff

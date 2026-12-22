@@ -129,11 +129,14 @@ CourtListener until the next SCDB release. Provisional files live in the same
 
 ### Pending docket — `data/docket/<term>/<id>.yaml`
 
-Granted or argued cases awaiting decision (the forecasting targets), from Oyez,
-for the current term and the next. Same id scheme as provisional cases, marked
-`pending: true`, carrying name, docket, `dates.granted`/`dates.argued`, party
-names, lower court, the **question presented** (`question`, plain text), and an
-`oyez_url`. The directory is wiped and rewritten on every `pipeline.interim`
+Granted or argued cases awaiting decision (the forecasting targets), for the
+current term, the next and the last. They come from Oyez, and from the Court's own
+list and dockets when Oyez doesn't have a case yet; companion cases count once,
+under the docket the Court uses for both. Same id scheme as provisional cases,
+marked `pending: true`, carrying name, docket, `dates.granted`/`dates.argued`/
+`dates.scheduled_argument`, party names, lower court, the **question presented**
+(`question`, plain text), and an `oyez_url` (or a `court_url` until Oyez has a page).
+Cases that end without a ruling move to `data/docket/closed.yaml`. The directory is wiped and rewritten on every `pipeline.interim`
 run; a case that gets decided moves to `data/cases/` automatically (a decided
 record for the same docket always wins over a pending one).
 

@@ -1,0 +1,64 @@
+id: 2026-d26-304
+name: United States v. Devonte Devon Jackson
+term: 2026
+generated: '2026-12-22T05:27:48Z'
+stage: cert
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: "see models/output/report-reverse.md \xA7 deployment configuration"
+features:
+  issue_area: 13
+  issue_area_basis: Vacancies Reform Act - who may serve as acting U.S. attorney (NLRB v. SW General convention
+    130015)
+  lc_direction: null
+  lc_direction_basis: not coded (missing)
+  question_text: false
+  argued: null
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+prediction:
+  p_reverse: 0.66
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 5.77
+  reverse_vote_distribution:
+    9-0: 0.306
+    8-1: 0.119
+    7-2: 0.099
+    6-3: 0.08
+    5-4: 0.056
+    4-5: 0.059
+    3-6: 0.066
+    2-7: 0.059
+    1-8: 0.059
+    0-9: 0.097
+votes:
+- justice: JGRoberts
+  p_reverse: 0.676
+  p_liberal: 0.594
+- justice: CThomas
+  p_reverse: 0.562
+  p_liberal: 0.549
+- justice: SAAlito
+  p_reverse: 0.752
+  p_liberal: 0.356
+- justice: SSotomayor
+  p_reverse: 0.594
+  p_liberal: 0.423
+- justice: EKagan
+  p_reverse: 0.594
+  p_liberal: 0.503
+- justice: NMGorsuch
+  p_reverse: 0.655
+  p_liberal: 0.507
+- justice: BMKavanaugh
+  p_reverse: 0.598
+  p_liberal: 0.653
+- justice: ACBarrett
+  p_reverse: 0.737
+  p_liberal: 0.653
+- justice: KBJackson
+  p_reverse: 0.598
+  p_liberal: 0.443

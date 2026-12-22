@@ -12,7 +12,7 @@
 # coded 2026-07-06 from party structure in supremecourt.gov docket JSONs
 # (counsel of record + lower court) and CourtListener lower-court records —
 # cert petitioners lost below, so direction follows from who petitioned. Grants since
-# then coded 2026-12-21 from the petitions and the opinions below.
+# then coded 2026-12-21 and 22 from the petitions and the opinions below.
 
 2025-d24-38:
   lc_direction: liberal
@@ -250,6 +250,24 @@
   basis: Homeland Security petitioned — First Circuit (26-1212) upheld most of
     the relief for the class (pro-noncitizen below).
 
+2026-d26-142:
+  lc_direction: liberal
+  basis: United States petitioned — Second Circuit (24-644) reviewed and rejected the
+    Attorney General's Westfall Act certification, so the suit against President Trump
+    went on (pro-judicial review; Gutierrez de Martinez v. Lamagno convention).
+
+2026-d26-452:
+  lc_direction: conservative
+  basis: state officials petitioned — Third Circuit (24-2415) ruled for the gun owners
+    on New Jersey's magazine ban (pro-gun-rights below; Heller and Rahimi convention).
+
+2026-d26-96:
+  lc_direction: liberal
+  basis: federal agency petitioned — Ninth Circuit (23-35543) ruled for the tribes on
+    former reservation land (pro-tribe below; Arizona v. Navajo Nation convention).
+
 # Uncoded (genuinely ambiguous direction):
 #   2026-d24-1016 (RiseandShine v. PepsiCo — both-business trademark dispute)
 #   2026-d25-352 (Younge — pure civil-procedure question, direction ambiguous)
+#   2026-d26-304 (Jackson — acting U.S. attorneys. SCDB coded SW General and Noel Canning
+#     by who won, and Arthrex and Lucia as unspecifiable)

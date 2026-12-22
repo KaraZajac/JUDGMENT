@@ -131,17 +131,24 @@ class Registry(unittest.TestCase):
             entry("Oct 01 2026", "Motion to dismiss the writ of certiorari as improvidently granted DENIED."),
             entry("Oct 20 2026", "Case dismissed under Rule 46.2 only as to petitioner Cutberto Viramontes."),
             entry("Nov 30 2026", "Argued. For petitioners: Gregory J. Dubinsky, New York, N. Y.")]})
-        self.assertEqual(events, {"scheduled": "2026-11-30", "argued": "2026-11-30"})
+        self.assertEqual(events, {"granted": "2026-10-13", "scheduled": "2026-11-30", "argued": "2026-11-30"})
+        self.assertEqual(interim.docket_events({"ProceedingsandOrder": [
+            entry("Oct 19 2026", "Application (26A528) to file a consolidated brief in opposition in excess of word limits granted by Justice Sotomayor."),
+            entry("Dec 16 2026", "Petition GRANTED.  The petition for a writ of certiorari in No. 26-96 is GRANTED.  The cases are consolidated."),
+            entry("Dec 16 2026", "Because the Court has consolidated these cases, future filings and activity in the cases will now be reflected on the docket of No. 26-96.")]}),
+            {"granted": "2026-12-16", "lead": "26-96"})
         for text, kind in (("Case Dismissed - Rule 46.", "dismissed"), ("Judgment and Mandate Issued.", "ruled"),
                            ("Writ of certiorari dismissed as improvidently granted. Opinion per curiam.", "dismissed"),
                            ("Petition GRANTED. Judgment REVERSED and case REMANDED. Opinion per curiam.", "ruled"),
                            ("Adjudged to be AFFIRMED. Kagan, J., delivered the opinion of the Court.", "ruled")):
-            self.assertEqual(interim.docket_events({"ProceedingsandOrder": [entry("Sep 11 2026", text)]}), {kind: "2026-09-11", "how": text[:120]})
+            events = interim.docket_events({"ProceedingsandOrder": [entry("Sep 11 2026", text)]})
+            events.pop("granted", None)
+            self.assertEqual(events, {kind: "2026-09-11", "how": text[:120]})
         self.assertEqual(interim.docket_events(None), {})
 
-    def ingest(self, listings, court, today="2026-12-22"):
+    def ingest(self, listings, court, today="2026-12-22", granted=()):
         """Run the ingest against pretend Oyez listings {term: [docket or (docket, timeline)]} and Court dockets
-        (None: the Court's site is down)."""
+        (None: the Court's site is down). `granted` is the Court's own list for OT2026."""
         import datetime
         stubs = {t: [{"docket_number": d if isinstance(d, str) else d[0], "href": f"{t}/{d if isinstance(d, str) else d[0]}",
                       "timeline": [] if isinstance(d, str) else d[1]} for d in listing] for t, listing in listings.items()}
@@ -152,7 +159,9 @@ class Registry(unittest.TestCase):
                 return cls.fromisoformat(today + "T12:00:00").replace(tzinfo=tz)
         with mock.patch.object(interim, "oyez_term_stubs", lambda term, refresh: stubs.get(term, [])), \
                 mock.patch.object(interim, "oyez_detail", lambda term, stub, refresh: {"name": "A v. B", **stub}), \
-                mock.patch.object(interim, "scotus_docket", lambda d, refresh: None if court is None else {"ProceedingsandOrder": court.get(d, [])}), \
+                mock.patch.object(interim, "scotus_docket", lambda d, refresh: None if court is None else {
+                    "PetitionerTitle": "A, et al., Petitioners", "RespondentTitle": "B", "LowerCourt": "The Ninth Circuit", "ProceedingsandOrder": court.get(d, [])}), \
+                mock.patch.object(interim, "court_list", lambda term, refresh: None if court is None else list(granted) if term == 2026 else []), \
                 mock.patch.object(interim, "ingest_decided", lambda term, refresh: None), \
                 mock.patch.object(interim, "target_terms", lambda: [2026]), \
                 mock.patch.object(interim.datetime, "datetime", Now), mock.patch.object(interim.sys, "argv", ["interim"]):
@@ -174,6 +183,41 @@ class Registry(unittest.TestCase):
                                  "2026-d26-1": {"scheduled_argument": "2027-01-11"}, "2027-d26-900": {}})
         self.assertEqual(dockets.closed_cases(), {"25-886": {"id": "2026-d25-886", "name": "A v. B", "ended": "2026-09-11", "how": "Case Dismissed - Rule 46."}})
         self.assertEqual(self.quietly(validate.check_docket), [])
+
+    def test_a_case_oyez_has_not_listed_comes_from_the_court(self):
+        self.decided("2026-d25-459", "25-459", "2026-12-09")
+        court = {"26-96": [entry("Dec 16 2026", "Petition GRANTED."), entry("Dec 16 2026", "Future filings will now be reflected on the docket of No. 26-96.")],
+                 "26-109": [entry("Dec 16 2026", "Petition GRANTED."), entry("Dec 16 2026", "Future filings will now be reflected on the docket of No. 26-96.")],
+                 "25-886": [entry("Jun 15 2026", "Petition GRANTED."), entry("Sep 11 2026", "Case Dismissed - Rule 46.")],
+                 "26-12": [entry("Oct 19 2026", "Petition GRANTED."), entry("Dec 04 2026", "SET FOR ARGUMENT on Monday, January 11, 2027.")]}
+        granted = ["25-459", "25-886", "26-12", "26-96", "26-109"]
+        found = self.ingest({2026: ["26-12"]}, court, granted=granted)
+        self.assertEqual(found, {"2026-d26-12": {"granted": "2026-10-19", "scheduled_argument": "2027-01-11"}, "2026-d26-96": {"granted": "2026-12-16"}})
+        self.assertEqual(list(dockets.closed_cases()), ["25-886"])
+        record = yaml.safe_load((self.data / "docket/2026/2026-d26-96.yaml").read_text())
+        self.assertEqual({k: record.get(k) for k in ("name", "sources", "lower_court", "parties", "court_url")}, {
+            "name": "A v. B", "sources": ["supremecourt.gov"], "lower_court": {"name": "The Ninth Circuit"}, "parties": {"petitioner_name": "A", "respondent_name": "B"},
+            "court_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-96.html"})
+        self.assertEqual(self.ingest({2026: ["26-12"]}, None), found)  # the Court's site is down
+        self.ingest({2026: ["26-12", "26-96"]}, court, granted=granted)  # and once Oyez has it, Oyez's record takes over
+        self.assertEqual(yaml.safe_load((self.data / "docket/2026/2026-d26-96.yaml").read_text())["sources"], ["oyez"])
+
+    def test_docket_numbers_come_from_the_lists_links(self):
+        import zlib
+        page = zlib.compress(b"<</URI (https://www.supremecourt.gov/qp/26-00142qp.pdf)>> <</URI(https://www.supremecourt.gov/qp/25-07026qp.pdf)>>")
+        pdf = b"%PDF-1.7 /URI (https://www.supremecourt.gov/qp/26-00096qp.pdf)\nstream\r\n" + page + b"\nendstream\nstream\nnot compressed\nendstream"
+        with mock.patch.object(interim, "court_file", lambda url, name, refresh: pdf if url.endswith("/26grantednotedlist.pdf") else self.fail(url)):
+            self.assertEqual(interim.court_list(2026, True), ["25-7026", "26-96", "26-142"])
+        for error, expected in ((interim.HTTPError("", 404, "", None, None), []), (interim.HTTPError("", 503, "", None, None), None), (TimeoutError(), None)):
+            with mock.patch.object(interim, "court_file", side_effect=error):
+                self.assertEqual(self.quietly(interim.court_list, 2027, True), expected)
+
+    def test_party_names_lose_their_titles(self):
+        for title, name in (("Jennifer Davenport, Attorney General of New Jersey, et al., Petitioners", "Jennifer Davenport"), ("United States, Petitioner", "United States"),
+                            ("J.R. Simplot Company, LLC, Petitioner", "J.R. Simplot Company, LLC"), ("Eddie Grant, Jr., et al., Petitioners", "Eddie Grant, Jr."),
+                            ("Association of New Jersey Rifle and Pistol Clubs, Inc., et al.", "Association of New Jersey Rifle and Pistol Clubs, Inc."),
+                            ("Horseracing Integrity and Safety Authority, Incorporated, et al., Petitioners", "Horseracing Integrity and Safety Authority, Incorporated"), (None, "")):
+            self.assertEqual(interim.party(title), name)
 
     def test_nothing_changes_while_the_courts_site_is_down(self):
         listings = {2026: ["25-886", "25-183", "26-1", "26-2"]}

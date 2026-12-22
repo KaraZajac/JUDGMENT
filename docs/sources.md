@@ -57,6 +57,12 @@ section-order fallback for the pre-1970s metadata gap (flagged
 walk-forward gate result in docs/postargument-gate.md. supremecourt.gov
 argument-transcript PDFs (1968+) are the documented fallback source.
 
+**supremecourt.gov** backs it up, because Oyez can be late: `pipeline.interim` reads the
+Court's list of granted cases (`/orders/<yy>grantednotedlist.pdf`) and each case's docket
+(`/RSS/Cases/JSON/<docket>.json`). They supply argument dates and dismissals the same
+day, and whole pending records for cases Oyez doesn't list yet, with the question from
+`/qp/`. The site refuses scripts that don't send a browser's User-Agent.
+
 ## 4. CourtListener / Free Law Project — in use (interim ingest, lower-court opinions)
 
 Two uses, both through `pipeline/courtlistener.py` with the account token

@@ -1,0 +1,64 @@
+id: 2026-d26-452
+name: Jennifer Davenport v. Association of New Jersey Rifle and Pistol Clubs, Inc.
+term: 2026
+generated: '2026-12-22T05:27:48Z'
+stage: cert
+model:
+  engine: HistGradientBoosting, deployment-matched feature subset (pending_config_lc_issue3t, walk-forward
+    validated)
+  trained_through_term: 2025
+  calibration: isotonic over the configuration's own 1956-2024 out-of-sample predictions
+  validated_vote_accuracy: "see models/output/report-reverse.md \xA7 deployment configuration"
+features:
+  issue_area: 1
+  issue_area_basis: Second Amendment - ban on large-capacity magazines (Bruen convention 10600)
+  lc_direction: conservative
+  lc_direction_basis: "state officials petitioned \u2014 Third Circuit (24-2415) ruled for the gun owners\
+    \ on New Jersey's magazine ban (pro-gun-rights below; Heller and Rahimi convention)."
+  question_text: false
+  argued: null
+  note: lower-court direction, parties, and law type unknown pre-SCDB coding; model uses native missing-value
+    handling
+prediction:
+  p_reverse: 0.631
+  aggregation: two-factor coalition (valence 1.85, ideology 2.15)
+  expected_reverse_votes: 5.6
+  reverse_vote_distribution:
+    9-0: 0.264
+    8-1: 0.115
+    7-2: 0.095
+    6-3: 0.085
+    5-4: 0.072
+    4-5: 0.075
+    3-6: 0.092
+    2-7: 0.065
+    1-8: 0.057
+    0-9: 0.079
+votes:
+- justice: JGRoberts
+  p_reverse: 0.627
+  p_liberal: 0.58
+- justice: CThomas
+  p_reverse: 0.422
+  p_liberal: 0.185
+- justice: SAAlito
+  p_reverse: 0.488
+  p_liberal: 0.202
+- justice: SSotomayor
+  p_reverse: 0.786
+  p_liberal: 0.667
+- justice: EKagan
+  p_reverse: 0.815
+  p_liberal: 0.667
+- justice: NMGorsuch
+  p_reverse: 0.488
+  p_liberal: 0.503
+- justice: BMKavanaugh
+  p_reverse: 0.598
+  p_liberal: 0.549
+- justice: ACBarrett
+  p_reverse: 0.598
+  p_liberal: 0.507
+- justice: KBJackson
+  p_reverse: 0.772
+  p_liberal: 0.74
