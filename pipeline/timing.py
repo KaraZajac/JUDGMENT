@@ -11,11 +11,16 @@ Output: data/timing/<term>.yaml — {case_id: 'YYYY-MM-DD'} for cases whose
 own record lacks dates.granted (provisional records already carry it).
 
   python3 -m pipeline.timing            # all cached terms
+  python3 -m pipeline.timing 2025       # only these terms
+
+Naming the terms matters where the cache is partial, as on the weekly job's machine:
+a term is written from whatever is cached for it.
 """
 
 import datetime
 import gzip
 import json
+import sys
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -37,7 +42,7 @@ def granted_date(detail):
     return None
 
 
-def main():
+def main(terms=()):
     if not CACHE.exists():
         raise SystemExit("no sources/oral-args cache — run pipeline.oral_args first")
     out_root = DATA / "timing"
@@ -49,6 +54,8 @@ def main():
         term, dslug = stem.split("-", 1)
         by_term.setdefault(int(term), []).append((dslug, f))
     for term, files in sorted(by_term.items()):
+        if terms and term not in terms:
+            continue
         tdir = DATA / "cases" / str(term)
         if not tdir.exists():
             continue
@@ -77,4 +84,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main([int(t) for t in sys.argv[1:]])

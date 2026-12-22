@@ -13,8 +13,8 @@ This repository contains, as browsable YAML:
 
 | | |
 |---|---:|
-| Cases (1791 term – 2024 term) | **29,202** |
-| Individual justice votes | **255,832** |
+| Cases (1791 term – 2025 term) | **29,270** |
+| Individual justice votes | **256,444** |
 | Justices (40 with curated biographies) | **117** |
 | Natural courts | **108** |
 
@@ -29,6 +29,8 @@ data/
 ├── cases/<term>/<caseId>.yaml   # one file per case: outcome, issue, lower court,
 │                                #   parties, opinions, and all 9 justice votes
 ├── docket/<term>/<id>.yaml      # pending cases (granted/argued, awaiting decision)
+├── docket/closed.yaml           # granted cases that ended without a ruling
+├── forecasts/<term>/<id>.yaml   # the forecast registry, and scorecard.yaml
 ├── oral/<term>.yaml             # per-justice oral-argument questioning counts
 │                                #   (side-attributed turns/words; 1955–present)
 ├── timing/<term>.yaml           # cert-grant dates (Oyez-derived; dense 2004+)
@@ -42,6 +44,7 @@ pipeline/                        # download → build → validate (Python, stdl
 docs/                            # data model, source registry, paper, modeling roadmap
 models/                          # walk-forward vote prediction, ideal points, forecasts
 site/                            # Astro site: browse the data, live forecasts
+tests/                           # unit tests: python -m unittest discover -s tests -t .
 ```
 
 A case file looks like this (Dobbs, abridged):
@@ -90,7 +93,8 @@ Full schema reference: [docs/data-model.md](docs/data-model.md).
 
 ## Regenerating the dataset
 
-Requires Python ≥ 3.11 and PyYAML. From the repo root:
+Requires Python ≥ 3.11 and PyYAML (`requirements.txt` has the exact versions the
+scheduled jobs use, including the models' libraries). From the repo root:
 
 ```sh
 python3 -m pipeline.download   # fetch newest SCDB releases (~96 MB CSV into sources/)
@@ -106,8 +110,8 @@ python3 -m pipeline.validate   # structural + consistency checks
 
 A weekly GitHub Action (`.github/workflows/refresh.yml`) runs the whole chain —
 including new-SCDB-release pickup, forecasting, and forecast scoring — and commits
-only substantive changes; `.github/workflows/ci.yml` validates the corpus and
-builds every site page on each push. A daily one (`.github/workflows/lc-harvest.yml`)
+only substantive changes; `.github/workflows/ci.yml` runs the tests, validates the
+corpus and builds every site page on each push. A daily one (`.github/workflows/lc-harvest.yml`)
 runs the decision-day steps and collects lower-court opinions from CourtListener,
 inside the free tier's 125 requests a day ([docs/sources.md](docs/sources.md) §4).
 
@@ -122,7 +126,7 @@ Hand-maintained facts (appointments, confirmation votes, bios) live in
 
 ## Data sources
 
-- **Supreme Court Database (SCDB)** — modern (2025 Release 1) and legacy (Release 7),
+- **Supreme Court Database (SCDB)** — modern (2026 Release 1) and legacy (Release 7),
   Citation unit, case- and justice-centered. The backbone of everything here.
   *Required citation:* Harold J. Spaeth, Lee Epstein, Andrew D. Martin, Jeffrey A.
   Segal, Theodore J. Ruger & Sara C. Benesh, **The Supreme Court Database**
@@ -130,7 +134,8 @@ Hand-maintained facts (appointments, confirmation votes, bios) live in
 - **Curated justice background** — maintained in this repo for all 40 modern-era
   justices (see docs/sources.md for conventions).
 - **Oyez + CourtListener** — interim ingest of the current term (per-justice votes,
-  outcomes, dates) until SCDB's annual release catches up.
+  outcomes, dates) until SCDB's annual release catches up. The Court's own docket
+  pages supply argument dates and dismissals the same day.
 - **Oral-argument transcripts (Oyez)** — per-justice questioning features for 7,023
   argued cases (96% of 1955–2024), powering the post-argument forecast stage
   (gate result: [docs/postargument-gate.md](docs/postargument-gate.md)).
@@ -152,8 +157,8 @@ Phase by phase (full detail in [docs/modeling.md](docs/modeling.md)):
    questioning + the SG's amicus position adopted for the post-argument stage
 6. **Forecasts** — calibrated predictions for pending cases, published via the Astro
    site in `site/` and scored when decisions land; scoring is strictly ex-ante (a
-   forecast regenerated on or after decision day never enters the track record), and
-   consolidated decisions resolve to their lead docket via `data/consolidations.yaml`
+   forecast written on or after decision day never enters the track record), and every
+   case is followed by docket number, since case ids change from term to term
 
 ## Paper and citation
 

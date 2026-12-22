@@ -7,8 +7,8 @@ by Spaeth, Epstein, Martin, Segal, Ruger & Benesh. Two eras, four files ingested
 
 | file | unit | coverage |
 |---|---|---|
-| `SCDB_2025_01_caseCentered_Citation` | case | 1946 term – 2024 term |
-| `SCDB_2025_01_justiceCentered_Citation` | justice × case | 1946 – 2024 |
+| `SCDB_2026_01_caseCentered_Citation` | case | 1946 term – 2025 term |
+| `SCDB_2026_01_justiceCentered_Citation` | justice × case | 1946 – 2025 |
 | `SCDB_Legacy_07_caseCentered_Citation` | case | 1791 – 1945 |
 | `SCDB_Legacy_07_justiceCentered_Citation` | justice × case | 1791 – 1945 |
 
@@ -18,10 +18,11 @@ by Spaeth, Epstein, Martin, Segal, Ruger & Benesh. Two eras, four files ingested
   split votes collapsed). The finer-grained Docket/LegalProvision/Vote units exist
   upstream if we ever need them.
 - New releases land roughly annually (release `<year>_01`); the downloader probes for
-  the newest.
+  the newest, and keeps the one on file when the site is down. `models.yearly` redoes
+  what depends on a new term.
 - License/terms: free for research with attribution; see the SCDB site for terms.
 - **Required citation:** Harold J. Spaeth, Lee Epstein, Andrew D. Martin, Jeffrey A.
-  Segal, Theodore J. Ruger, and Sara C. Benesh. *Supreme Court Database*, Version 2025
+  Segal, Theodore J. Ruger, and Sara C. Benesh. *Supreme Court Database*, Version 2026
   Release 1 (modern) and Legacy Release 7. URL: http://scdb.wustl.edu
 
 ## 2. Curated justice background — in use

@@ -95,32 +95,25 @@ def fit(df, iters=20, verbose=True, prepared=None, y_override=None, theta_init=N
     beta = np.ones(n_cases)
     alpha = np.zeros(n_cases)
 
-    case_rows = [np.where(v_case == i)[0] for i in range(n_cases)]
-    jt_rows = [np.where(v_jt == k)[0] for k in range(len(jt_pairs))]
+    def per_case(x):
+        return np.bincount(v_case, weights=x, minlength=n_cases)
 
     for it in range(iters):
-        # ---- case step: 2-param Newton per case -----------------------------
+        # ---- case step: 2-param Newton, every case at once ------------------
         th = theta[v_jt]
-        for i in range(n_cases):
-            rows = case_rows[i]
-            t_i, y_i = th[rows], y[rows]
-            b, a = beta[i], alpha[i]
-            for _ in range(3):
-                p = sigmoid(b * t_i - a)
-                w = np.maximum(p * (1 - p), 1e-6)
-                g_b = np.sum((y_i - p) * t_i) - 2 * LAM_CASE * b
-                g_a = -np.sum(y_i - p) - 2 * LAM_CASE * a
-                h_bb = np.sum(w * t_i * t_i) + 2 * LAM_CASE
-                h_aa = np.sum(w) + 2 * LAM_CASE
-                h_ba = -np.sum(w * t_i)
-                det = h_bb * h_aa - h_ba * h_ba
-                if det < 1e-9:
-                    break
-                db = (g_b * h_aa - g_a * h_ba) / det
-                da = (h_bb * g_a - h_ba * g_b) / det
-                b += 0.8 * db
-                a += 0.8 * da
-            beta[i], alpha[i] = np.clip(b, -8, 8), np.clip(a, -8, 8)
+        b, a = beta, alpha
+        for _ in range(3):
+            p = sigmoid(b[v_case] * th - a[v_case])
+            w = np.maximum(p * (1 - p), 1e-6)
+            g_b = per_case((y - p) * th) - 2 * LAM_CASE * b
+            g_a = -per_case(y - p) - 2 * LAM_CASE * a
+            h_bb = per_case(w * th * th) + 2 * LAM_CASE
+            h_aa = per_case(w) + 2 * LAM_CASE
+            h_ba = -per_case(w * th)
+            det = h_bb * h_aa - h_ba * h_ba  # the ridge keeps this above 0
+            b, a = (b + 0.8 * (g_b * h_aa - g_a * h_ba) / det,
+                    a + 0.8 * (h_bb * g_a - h_ba * g_b) / det)
+        beta, alpha = np.clip(b, -8, 8), np.clip(a, -8, 8)
 
         # ---- justice step: banded Newton per trajectory ----------------------
         z = beta[v_case] * theta[v_jt] - alpha[v_case]

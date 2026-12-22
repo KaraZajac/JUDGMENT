@@ -16,7 +16,7 @@ layers below. The code is separately licensed under [MIT](LICENSE).
 
 **Required citation (SCDB):** Harold J. Spaeth, Lee Epstein, Andrew D. Martin,
 Jeffrey A. Segal, Theodore J. Ruger & Sara C. Benesh, *The Supreme Court
-Database*, Version 2025 Release 1 and Legacy Release 7, http://scdb.wustl.edu.
+Database*, Version 2026 Release 1 and Legacy Release 7, http://scdb.wustl.edu.
 
 **Citing this project:** see [CITATION.cff](CITATION.cff) (and the DOI once the
 archival release is minted).
