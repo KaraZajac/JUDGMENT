@@ -57,8 +57,8 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
     over 1956–2024, outperforming the full-SCDB research configuration (66.8%). Each
     freezes on argument day; a separately scored <b>post-argument</b> stage re-registers
     argued cases with per-justice questioning features from the transcripts and the side
-    the Solicitor General supports as amicus (walk-forward validated: <b>69.6%</b> per-vote, Brier 0.200 — rising to ~73% on SG-involved cases, whose supported side
-    historically reverses 75.8% vs 42.3%). Every feature faces the same gate: question
+    the Solicitor General supports as amicus (walk-forward validated: <b>69.6%</b> per-vote, Brier 0.200 — rising to ~73% on SG-involved cases, where justices
+    vote to reverse 75.8% of the time when the SG backs the petitioner and 42.3% when it backs the respondent). Every feature faces the same gate: question
     text was rejected twice; Segal–Cover scores, originating circuit, and
     dissent-below were tested and not adopted. Probabilities are isotonic-calibrated —
     details and limitations in <code>models/output/report-reverse.md</code>.
@@ -145,7 +145,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
         </div>
       ) : (
         <p class="lede">
-          {pa.awaiting_decision} argued case{pa.awaiting_decision === 1 ? "" : "s"} carry a
+          {pa.awaiting_decision} argued case{pa.awaiting_decision === 1 ? " carries" : "s carry"} a
           second, transcript-informed forecast — scored separately, so this track measures
           what argument information is worth.
         </p>

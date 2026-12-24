@@ -64,6 +64,8 @@ export function fmtDate(iso) {
 }
 
 export const num = (n) => (n == null ? "—" : n.toLocaleString("en-US"));
+/** A number with its word: "1 case", "2 cases". */
+export const count = (n, word) => `${num(n)} ${word}${n === 1 ? "" : "s"}`;
 
 /** Base-aware internal URL (GitHub Pages serves under /JUDGMENT/). */
 export const url = (p) =>

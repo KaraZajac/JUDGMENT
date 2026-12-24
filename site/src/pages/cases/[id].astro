@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { termList, caseIdsForTerm, caseById, byMnemonic, oralForTerm, grantDatesForTerm, questionFor } from "../../lib/data.js";
-import { caseTitle, fmtDate, label, num, url } from "../../lib/format.js";
+import { caseTitle, count, fmtDate, label, num, url } from "../../lib/format.js";
 
 export function getStaticPaths() {
   // ids only — the page body loads its own YAML so dev never parses the corpus
@@ -156,7 +156,7 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
         {tsteps.map((s, i) => (
           <>
             {i > 0 && s.gap != null && (
-              <span style="opacity:.55; font-size:12.5px">—&thinsp;{num(s.gap)} days&thinsp;→</span>
+              <span style="opacity:.55; font-size:12.5px">—&thinsp;{count(s.gap, "day")}&thinsp;→</span>
             )}
             <span><b>{s.name}</b> {fmtDate(s.date)}</span>
           </>

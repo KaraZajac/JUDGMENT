@@ -1,6 +1,7 @@
 ---
 // Part-to-whole strip with 2px surface gaps; legend (swatch + text tokens)
 // carries identity and counts, tooltips carry shares.
+import { count } from "../lib/format.js";
 const { segments = [], caption = "Composition" } = Astro.props;
 const total = segments.reduce((s, x) => s + x.value, 0) || 1;
 ---
@@ -13,7 +14,7 @@ const total = segments.reduce((s, x) => s + x.value, 0) || 1;
         style={`flex:${s.value} ${s.value} 0%`}
         tabindex="0"
         data-tip-value={`${Math.round((s.value / total) * 100)}% ${s.label}`}
-        data-tip-label={`${s.value.toLocaleString("en-US")} decisions`}
+        data-tip-label={count(s.value, "decision")}
       ></span>
     ))}
   </div>
