@@ -175,7 +175,7 @@ Questions and ideas are welcome in this project's thread in [The Abyss](https://
 
 ## Licensing
 
-Code and original documentation: [MIT](LICENSE). The generated dataset derives from
+Code and original documentation: [BSD-3-Clause](LICENSE). The generated dataset derives from
 the Supreme Court Database, which is free for research use with attribution and
 carries its own terms — cite SCDB (above) in any work built on `data/`. This project
 is unaffiliated with SCDB and with the Supreme Court of the United States.
