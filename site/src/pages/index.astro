@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import StatTile from "../components/StatTile.astro";
 import DivergingColumns from "../components/DivergingColumns.astro";
-import { meta, termsAgg, justiceIndex, termList, casesForTerm, pendingCases, byMnemonic, forecasts } from "../lib/data.js";
+import { justicePeople, meta, termsAgg, justiceIndex, termList, casesForTerm, pendingCases, byMnemonic, forecasts } from "../lib/data.js";
 import { num, caseTitle, url } from "../lib/format.js";
 
 const m = meta();
@@ -50,7 +50,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
   <div class="kpis">
     <StatTile label="Cases decided" value={num(m.counts.cases)} sub={`${num(m.counts.cases_modern)} modern · ${num(m.counts.cases_legacy)} legacy`} />
     <StatTile label="Individual justice votes" value={num(m.counts.vote_records)} />
-    <StatTile label="Justices" value={m.counts.justices} sub="40 with curated biographies" />
+    <StatTile label="Justices" value={justicePeople()} sub="40 with curated biographies" />
     <StatTile label="Natural courts" value={m.counts.natural_courts} sub={`${m.counts.first_term}–${m.counts.last_term}`} />
   </div>
 

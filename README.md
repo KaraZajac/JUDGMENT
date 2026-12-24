@@ -15,7 +15,7 @@ This repository contains, as browsable YAML:
 |---|---:|
 | Cases (1791 term – 2025 term) | **29,270** |
 | Individual justice votes | **256,444** |
-| Justices (40 with curated biographies) | **117** |
+| Justices (40 with curated biographies) | **116** |
 | Natural courts | **108** |
 
 plus the ETL pipeline that regenerates all of it from the authoritative sources, and

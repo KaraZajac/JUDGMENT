@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { justiceIndex, meta } from "../../lib/data.js";
+import { justiceIndex, justicePeople, meta } from "../../lib/data.js";
 import { pct, url } from "../../lib/format.js";
 
 const m = meta();
@@ -17,10 +17,10 @@ const chief = (j) => j.position === "chief" || justice(j.slug)?.service?.elevate
 const share = (slug) => justice(slug)?.ideology?.career_liberal_share ?? null;
 ---
 
-<Base title="Justices" description="All 117 justices with voting records and ideology.">
+<Base title="Justices" description={`All ${justicePeople()} justices with voting records and ideology.`}>
   <h1>Justices</h1>
   <p class="lede">
-    Everyone who has cast a recorded vote on the Court — {justices.length} justices across
+    Everyone who has cast a recorded vote on the Court — {justicePeople()} justices across
     terms {m.counts.first_term}–{lastTerm}. The share bar centers on 50%: blue toward
     liberal, red toward conservative (SCDB direction conventions).
   </p>

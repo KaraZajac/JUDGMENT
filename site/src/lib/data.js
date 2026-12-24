@@ -49,6 +49,8 @@ export function agreement() {
 }
 export const justiceIndex = () => loadCached("justices/index.yaml");
 export const justice = (slug) => loadCached(`justices/${slug}.yaml`);
+/** How many people that is: SCDB lists Charles Evans Hughes twice, as Associate Justice and as Chief Justice. */
+export const justicePeople = () => new Set(justiceIndex().map((j) => j.name)).size;
 export const courts = () => loadCached("courts/natural-courts.yaml");
 export const termsAgg = () => loadCached("aggregates/terms.yaml").terms;
 
