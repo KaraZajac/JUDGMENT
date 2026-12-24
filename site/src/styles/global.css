@@ -90,6 +90,7 @@ h2 { font-size: 18px; margin: 34px 0 10px; }
   text-transform: uppercase; letter-spacing: 0.08em;
   font-size: 11.5px; font-weight: 650; color: var(--muted); margin: 0 0 6px;
 }
+.capital { text-transform: capitalize; } /* issue areas, written small in the data */
 
 /* cards & KPI row */
 .card {

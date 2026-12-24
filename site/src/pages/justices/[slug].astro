@@ -68,8 +68,8 @@ const bioBits = [
 ---
 
 <Base title={j.name} description={`Voting record and ideology of ${j.name}.`}>
-  <p class="eyebrow">Justice · SCDB {j.scdb.name}</p>
-  <h1>{j.name} {isSitting && <span class="badge">Active</span>}</h1>
+  <div class="eyebrow"><span>Justice</span> · <span translate="no">SCDB {j.scdb.name}</span></div>
+  <h1><span translate="no">{j.name}</span> {isSitting && <span class="badge">Active</span>}</h1>
   {serviceBits.length > 0 && <p class="lede" style="margin-bottom:6px">{serviceBits.join(" · ")}</p>}
   {bioBits.length > 0 && <p class="lede" style="margin-bottom:6px">{bioBits.join(" · ")}</p>}
   {svc.elevated && (
@@ -86,7 +86,9 @@ const bioBits = [
 
   <div class="kpis">
     <StatTile label="Terms served" value={rec.terms ?? "—"} sub={`${rec.first_term ?? "?"}–${rec.last_term ?? "?"}`} />
-    <StatTile label="Cases voted" value={num(rec.cases)} sub={`${fmtDate(rec.first_decision)} → ${fmtDate(rec.last_decision)}`} />
+    <StatTile label="Cases voted" value={num(rec.cases)}>
+      <span slot="sub">{fmtDate(rec.first_decision)} <span class="arrow">→</span> {fmtDate(rec.last_decision)}</span>
+    </StatTile>
     <StatTile label="In the majority" value={rec.majority_share != null ? pct(rec.majority_share, 1) : "—"} sub={`${num(rec.dissents)} dissents`} />
     <StatTile label="Opinions written" value={num(rec.opinions_written)} />
     {svc.confirmation_vote && <StatTile label="Confirmation vote" value={svc.confirmation_vote} />}
@@ -152,10 +154,12 @@ const bioBits = [
       <div class="topic-grid">
         {topicSeries.map((t) => (
           <div>
-            <h4 style="margin: 0 0 4px; font-size: 13px; text-transform: capitalize">
-              {label(t.area)}
-              <span class="stat-sub" style="margin-left: 8px">
-                {pct(t.career)} liberal · {num(t.n)} votes
+            <h4 class="capital" style="margin: 0 0 4px; font-size: 13px">
+              <span>
+                <span>{label(t.area)}</span>
+                <span class="stat-sub" style="margin-inline-start: 8px">
+                  {pct(t.career)} liberal · {num(t.n)} votes
+                </span>
               </span>
             </h4>
             <DivergingColumns
@@ -184,7 +188,7 @@ const bioBits = [
         <tbody>
           {areas.map((a) => (
             <tr>
-              <td style="text-transform: capitalize">{label(a.area)}</td>
+              <td class="capital">{label(a.area)}</td>
               <td>
                 <span
                   class="dbar"

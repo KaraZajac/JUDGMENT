@@ -28,7 +28,7 @@ const share = (slug) => justice(slug)?.ideology?.career_liberal_share ?? null;
     {sitting.map((j) => (
       <a class="chip" href={url(`/justices/${j.slug}`)}>
         {j.party && <span class={`dot ${j.party === "Democratic" ? "lib" : "con"}`}></span>}
-        <b>{j.name}</b>
+        <b translate="no">{j.name}</b>
       </a>
     ))}
   </div>
@@ -50,11 +50,11 @@ const share = (slug) => justice(slug)?.ideology?.career_liberal_share ?? null;
         const s = share(j.slug);
         return (
           <tr>
-            <td><a href={url(`/justices/${j.slug}`)}>{j.name}</a>{j.position === "chief" && <span class="badge" style="margin-left:8px">Chief</span>}</td>
+            <td><a href={url(`/justices/${j.slug}`)} translate="no">{j.name}</a>{j.position === "chief" && <span class="badge" style="margin-inline-start:8px">Chief</span>}</td>
             <td class="n">{j.first_term}–{j.last_term === lastTerm && !justice(j.slug)?.service?.ended ? "present" : j.last_term}</td>
             <td>
-              {j.party && <span class={`dot ${j.party === "Democratic" ? "lib" : "con"}`} style="margin-right:6px"></span>}
-            {j.appointed_by ?? "—"}
+              {j.party && <span class={`dot ${j.party === "Democratic" ? "lib" : "con"}`} style="margin-inline-end:6px"></span>}
+              <span translate="no">{j.appointed_by ?? "—"}</span>
             </td>
             <td>
               {s != null && (

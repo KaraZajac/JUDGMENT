@@ -33,7 +33,7 @@ const terms = [...termsAgg()].sort((a, b) => b.term - a.term);
           <tr>
             <td>
               <a href={url(`/terms/${t.term}`)}>{t.term}</a>
-              {t.provisional && <span class="badge" style="margin-left:8px">provisional</span>}
+              {t.provisional && <span class="badge" style="margin-inline-start:8px">provisional</span>}
             </td>
             <td class="n">{num(t.cases)}</td>
             <td style="min-width: 140px">

@@ -5,5 +5,5 @@ const { label, value, sub } = Astro.props;
 <div class="card">
   <div class="stat-label">{label}</div>
   <div class="stat-value">{value}</div>
-  {sub && <div class="stat-sub">{sub}</div>}
+  {(sub || Astro.slots.has("sub")) && <div class="stat-sub">{sub}<slot name="sub" /></div>}
 </div>

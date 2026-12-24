@@ -30,16 +30,15 @@ const wash = (rate) => {
       <div style="display:flex; align-items:baseline; gap: 12px; flex-wrap: wrap">
         <h2 style="margin: 0">{c.chief} Court</h2>
         <span class="stat-sub">
-          SCDB {c.code} · {fmtDate(c.first_decision)} → {fmtDate(c.last_decision)} ·
-          {c.justices.length} justices
+          <span translate="no">SCDB {c.code}</span> · <span>{fmtDate(c.first_decision)} <span class="arrow">→</span> {fmtDate(c.last_decision)}</span> ·<span>{c.justices.length} justices</span>
         </span>
       </div>
       <div class="chips" style="margin-top: 10px">
         {c.justices.map((m) => {
           const j = justiceOf.get(m);
           return j
-            ? <a class="chip" href={url(`/justices/${j.slug}`)}>{j.name}</a>
-            : <span class="chip">{m}</span>;
+            ? <a class="chip" href={url(`/justices/${j.slug}`)} translate="no">{j.name}</a>
+            : <span class="chip" translate="no">{m}</span>;
         })}
       </div>
       {agr[c.code] && (
@@ -47,7 +46,7 @@ const wash = (rate) => {
           <summary>Agreement matrix (share of co-heard cases on the same side)</summary>
           <div class="viz-scroll">
             <table class="data agree">
-              <thead>
+              <thead translate="no">
                 <tr>
                   <th></th>
                   {agr[c.code].justices.map((m) => <th class="n">{m}</th>)}
@@ -56,7 +55,7 @@ const wash = (rate) => {
               <tbody>
                 {agr[c.code].justices.map((a) => (
                   <tr>
-                    <th>{a}</th>
+                    <th translate="no">{a}</th>
                     {agr[c.code].justices.map((b) => {
                       if (a === b) return <td class="n diag">—</td>;
                       const cell = rateOf(c.code, a, b);

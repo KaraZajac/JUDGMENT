@@ -87,15 +87,15 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
               <tr>
                 <td class="n">{c.dates.decided}</td>
                 <td>
-                  <a href={url(`/cases/${c.id}`)}>{caseTitle(c.name)}</a>
-                  {c.question && <div class="stat-sub" style="max-width:62ch">{clip(c.question, 150)}</div>}
+                  <a href={url(`/cases/${c.id}`)} translate="no">{caseTitle(c.name)}</a>
+                  {c.question && <div class="stat-sub question" style="max-width:62ch">{clip(c.question, 150)}</div>}
                 </td>
-                <td class="n">
+                <td class="n" dir="ltr">
                   {d.majority_votes != null && d.minority_votes != null
                     ? `${d.majority_votes}–${d.minority_votes}`
                     : "—"}
                 </td>
-                <td>{author ? <a href={author.href}>{author.name}</a> : "—"}</td>
+                <td translate="no">{author ? <a href={author.href}>{author.name}</a> : "—"}</td>
               </tr>
             );
           })}
@@ -128,10 +128,10 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
               <tr>
                 <td>
                   {p.oyez_url ?? p.court_url
-                    ? <a href={p.oyez_url ?? p.court_url} target="_blank" rel="noopener">{caseTitle(p.name)}</a>
-                    : caseTitle(p.name)}
-                  <span class="stat-sub" style="margin-left:8px">{p.docket} · {p.term} term</span>
-                  {p.question && <div class="stat-sub" style="max-width:66ch">{clip(p.question, 170)}</div>}
+                    ? <a href={p.oyez_url ?? p.court_url} target="_blank" rel="noopener" translate="no">{caseTitle(p.name)}</a>
+                    : <span translate="no">{caseTitle(p.name)}</span>}
+                  <span class="stat-sub" style="margin-inline-start:8px"><span translate="no">{p.docket}</span> · <span>{p.term} term</span></span>
+                  {p.question && <div class="stat-sub question" style="max-width:66ch">{clip(p.question, 170)}</div>}
                 </td>
                 <td class="n" style="white-space:nowrap">
                   {fc
@@ -160,7 +160,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
     {sitting.map((j) => (
       <a class="chip" href={url(`/justices/${j.slug}`)}>
         {j.party && <span class={`dot ${j.party === "Democratic" ? "lib" : "con"}`}></span>}
-        <b>{j.name}</b>
+        <b translate="no">{j.name}</b>
       </a>
     ))}
   </div>

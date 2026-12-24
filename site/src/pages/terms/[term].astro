@@ -40,9 +40,9 @@ const isProvisional = agg.provisional || cases.some((c) => c.provisional);
 
 <Base title={`${term} Term`} description={`Supreme Court decisions of the ${term} term.`}>
   <p class="eyebrow">
-    {prev != null && <a href={url(`/terms/${prev}`)}>← {prev}</a>}
+    {prev != null && <a href={url(`/terms/${prev}`)}><span class="arrow">←</span> {prev}</a>}
     <span style="margin: 0 8px">Term</span>
-    {next != null && <a href={url(`/terms/${next}`)}>{next} →</a>}
+    {next != null && <a href={url(`/terms/${next}`)}>{next} <span class="arrow">→</span></a>}
   </p>
   <h1>{term} Term</h1>
   <p class="lede">
@@ -123,8 +123,8 @@ const isProvisional = agg.provisional || cases.some((c) => c.provisional);
         return (
           <tr>
             <td class="n">{c.dates?.decided ?? "—"}</td>
-            <td><a href={url(`/cases/${c.id}`)}>{caseTitle(c.name)}</a></td>
-            <td class="n">
+            <td translate={c.name ? "no" : undefined}><a href={url(`/cases/${c.id}`)}>{caseTitle(c.name)}</a></td>
+            <td class="n" dir="ltr">
               {d.majority_votes != null && d.minority_votes != null
                 ? `${d.majority_votes}–${d.minority_votes}`
                 : "—"}
@@ -137,7 +137,7 @@ const isProvisional = agg.provisional || cases.some((c) => c.provisional);
                 "—"
               )}
             </td>
-            <td>{authorEntry ? <a href={url(`/justices/${authorEntry.slug}`)}>{authorEntry.name}</a> : author ?? "—"}</td>
+            <td translate="no">{authorEntry ? <a href={url(`/justices/${authorEntry.slug}`)}>{authorEntry.name}</a> : author ?? "—"}</td>
           </tr>
         );
       })}

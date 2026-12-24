@@ -38,3 +38,15 @@ Term aggregates come from `python3 -m pipeline.aggregates` (→ `data/aggregates
 re-run it after rebuilding the dataset. Provisional current-term cases (from
 `pipeline.interim`) render with a notice banner and honest "—" wherever SCDB coding
 doesn't exist yet.
+
+## Other languages
+
+The finished pages are also published in other languages, translated sentence by sentence
+from the built HTML. The templates help with that; keep these when changing a page:
+
+- `translate="no"` on names of cases, justices and courts, on citations and docket numbers
+- `class="question"` on the questions presented, which are a translation job of their own
+- a sentence stays whole in one element; a line of separate pieces is either joined with
+  " · " or has each piece in an element of its own (then its parent is a `div`, not a `p`)
+- `<span class="arrow">` around an arrow that is not part of a sentence, `dir="ltr"` on
+  vote splits, and `margin-inline-*` instead of left and right, for Arabic

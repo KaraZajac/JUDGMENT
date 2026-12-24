@@ -33,27 +33,28 @@ const jlink = (mnemonic) => {
 const wrote = (v) =>
   v.opinion === "wrote" ? "wrote an opinion" : v.opinion === "co-wrote" ? "co-wrote an opinion" : null;
 
+// [name, value, true where the value is a name or a citation, the same in every language]
 const facts = [
-  ["Citation", [c.citation?.us, c.citation?.sct].filter(Boolean).join(" · ") || null],
-  ["Docket", c.docket],
-  ["Sources", c.provisional ? (c.sources ?? []).join(", ") : null],
+  ["Citation", [c.citation?.us, c.citation?.sct].filter(Boolean).join(" · ") || null, true],
+  ["Docket", c.docket, true],
+  ["Sources", c.provisional ? (c.sources ?? []).join(", ") : null, true],
   ["Cert granted", fmtDate(c.dates?.granted)],
   ["Argued", fmtDate(c.dates?.argued)],
   ["Reargued", fmtDate(c.dates?.reargued)],
   ["Decided", fmtDate(c.dates?.decided)],
   ["Decision type", label(d.type)],
   ["Disposition", label(d.disposition)],
-  ["Winning party", label(d.winning_party) ?? d.winning_party_name],
+  ["Winning party", label(d.winning_party) ?? d.winning_party_name, !d.winning_party],
   ["Issue area", label(c.issue?.area)],
   ["Issue code", c.issue?.code],
-  ["Legal provision", [label(c.law?.type), c.law?.minor].filter(Boolean).join(" · ") || null],
+  ["Legal provision", c.law?.type || c.law?.minor ? { type: label(c.law.type), note: c.law.minor } : null],
   ["Jurisdiction", c.jurisdiction?.label ?? (c.jurisdiction ? `code ${c.jurisdiction.code}` : null)],
   ["Cert reason", label(c.cert_reason)],
-  ["Lower court", c.lower_court?.name],
+  ["Lower court", c.lower_court?.name, true],
   ["Lower court disposition", label(c.lower_court?.disposition)],
   ["Lower court direction", label(c.lower_court?.direction)],
-  ["Petitioner", c.parties?.petitioner_name],
-  ["Respondent", c.parties?.respondent_name],
+  ["Petitioner", c.parties?.petitioner_name, true],
+  ["Respondent", c.parties?.respondent_name, true],
   ["Unconstitutional", d.unconstitutional && d.unconstitutional !== "none" ? label(d.unconstitutional) : null],
 ].filter(([, v]) => v != null && v !== "");
 
@@ -110,28 +111,32 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
 ---
 
 <Base title={caseTitle(c.name)} description={`${caseTitle(c.name)}, ${c.term} term.`}>
-  <p class="eyebrow">
+  <div class="eyebrow">
     {prev && <a href={url(`/cases/${prev}`)}>← previous</a>}
-    <span style="margin: 0 8px"><a href={url(`/terms/${c.term}`)}>{c.term} Term</a>{c.chief && ` · ${c.chief} Court`} · {c.id}</span>
+    <span style="margin: 0 8px"><a href={url(`/terms/${c.term}`)}>{c.term} Term</a>{c.chief && <> · <span>{c.chief} Court</span></>} · <span translate="no">{c.id}</span></span>
     {next && <a href={url(`/cases/${next}`)}>next →</a>}
-  </p>
-  <h1>{caseTitle(c.name)}</h1>
-  <p class="lede" style="margin-bottom: 10px">
-    {[c.citation?.us, fmtDate(c.dates?.decided)].filter(Boolean).join(" · ")}
-  </p>
+  </div>
+  <h1 translate={c.name ? "no" : undefined}>{caseTitle(c.name)}</h1>
+  <div class="lede" style="margin-bottom: 10px">
+    {c.citation?.us && <span translate="no">{c.citation.us}</span>}
+    {c.citation?.us && c.dates?.decided && " · "}
+    {c.dates?.decided && <span>{fmtDate(c.dates.decided)}</span>}
+  </div>
 
   {c.provisional && (
-    <p class="notice">
-      Provisional record ({(c.sources ?? []).join(" + ")}) — vote typology is coarse and
-      SCDB coding (issue area, direction, disposition) arrives with the annual release.
-      {String(c.vote_source ?? "").includes("unsigned") && " This ruling is unsigned, so the vote counts only the disagreements it notes."}
-    </p>
+    <div class="notice">
+      <span>
+        Provisional record (<span translate="no">{(c.sources ?? []).join(" + ")}</span>) — vote typology is coarse and
+        SCDB coding (issue area, direction, disposition) arrives with the annual release.
+      </span>
+      {String(c.vote_source ?? "").includes("unsigned") && <> <span>This ruling is unsigned, so the vote counts only the disagreements it notes.</span></>}
+    </div>
   )}
 
   <div class="chips" style="margin-bottom: 16px">
     {c.provisional && <span class="chip"><b>provisional</b></span>}
     {d.majority_votes != null && d.minority_votes != null && (
-      <span class="chip"><b>{d.majority_votes}–{d.minority_votes}</b></span>
+      <span class="chip"><b dir="ltr">{d.majority_votes}–{d.minority_votes}</b></span>
     )}
     {d.direction && d.direction !== "unspecifiable" && (
       <span class="chip">
@@ -161,23 +166,31 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
   )}
 
   {question && (
-    <p class="lede" style="max-width:76ch; margin-bottom:14px">
-      <strong>Question presented:</strong> {question} <span class="stat-sub">(from <a href="https://www.oyez.org" target="_blank" rel="noopener">Oyez</a>)</span>
-    </p>
+    <div class="lede" style="max-width:76ch; margin-bottom:14px">
+      <strong>Question presented:</strong> <span class="question">{question}</span> <span class="stat-sub">(from <a href="https://www.oyez.org" target="_blank" rel="noopener">Oyez</a>)</span>
+    </div>
   )}
 
   <div class="card">
     <div class="facts">
-      {facts.map(([k, v]) => (
+      {facts.map(([k, v, fixed]) => (
         <div class="fact">
           <div class="k">{k}</div>
-          <div class="v">{v}</div>
+          <div class="v" translate={fixed ? "no" : undefined}>
+            {k !== "Legal provision" ? v : (
+              <>
+                {v.type && <span>{v.type}</span>}
+                {v.type && v.note && " · "}
+                {v.note && <bdi>{v.note}</bdi>}
+              </>
+            )}
+          </div>
         </div>
       ))}
     </div>
   </div>
 
-  <p style="font-size:13px; margin-top:10px">
+  <div style="font-size:13px; margin:10px 0 1em">
     {c.oyez_url && (
       <>
         <a href={c.oyez_url} target="_blank" rel="noopener">Case page & argument audio on Oyez ↗</a>
@@ -185,21 +198,23 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
       </>
     )}
     <a href={clSearch} target="_blank" rel="noopener">Opinion text on CourtListener ↗</a>
-  </p>
+  </div>
 
   {oaRows.length > 0 && (
     <>
       <h2>Oral argument</h2>
-      <p class="lede" style="margin-bottom:10px">
-        {oa.sessions > 1 ? `Argued over ${oa.sessions} sessions. ` : ""}
-        The bench directed <b>{num(oaTot.tp)}</b> questioning turns at the petitioner's
-        side and <b>{num(oaTot.tr)}</b> at the respondent's
-        {oa.side_basis === "section-order" ? " (sides inferred from argument order)" : ""}.
-      </p>
+      <div class="lede" style="margin-bottom:10px">
+        {oa.sessions > 1 && <><span>Argued over {oa.sessions} sessions.</span> </>}
+        <span>
+          The bench directed <b>{num(oaTot.tp)}</b> questioning turns at the petitioner's
+          side and <b>{num(oaTot.tr)}</b> at the respondent's
+          {oa.side_basis === "section-order" ? " (sides inferred from argument order)" : ""}.
+        </span>
+      </div>
       <div class="card">
         {oaRows.map((r) => (
           <div class="vote-row">
-            <span class="who">{r.j.href ? <a href={r.j.href}>{r.j.name}</a> : r.j.name}</span>
+            <span class="who" translate="no">{r.j.href ? <a href={r.j.href}>{r.j.name}</a> : r.j.name}</span>
             <span class="what">
               {num(r.tp)} turn{r.tp === 1 ? "" : "s"} to petitioner · {num(r.tr)} to respondent
               {r.wp + r.wr > 0 ? ` · ${num(r.wp + r.wr)} words` : ""}
@@ -213,16 +228,16 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
   <h2>The vote</h2>
   {c.opinions?.majority_author && (
     <p class="lede" style="margin-bottom: 12px">
-      Majority opinion by <a href={jlink(c.opinions.majority_author).href}>{jlink(c.opinions.majority_author).name}</a>
+      Majority opinion by <a href={jlink(c.opinions.majority_author).href} translate="no">{jlink(c.opinions.majority_author).name}</a>
       {c.opinions.majority_assigner &&
         c.opinions.majority_assigner !== c.opinions.majority_author && (
-          <> · assigned by {jlink(c.opinions.majority_assigner).name}</>
+          <> · assigned by <span translate="no">{jlink(c.opinions.majority_assigner).name}</span></>
         )}
       {concurrenceAuthors.length > 0 && (
-        <> · concurrence{concurrenceAuthors.length > 1 ? "s" : ""} by {concurrenceAuthors.join(", ")}</>
+        <> · concurrence{concurrenceAuthors.length > 1 ? "s" : ""} by <span translate="no">{concurrenceAuthors.join(", ")}</span></>
       )}
       {dissentAuthors.length > 0 && (
-        <> · dissent{dissentAuthors.length > 1 ? "s" : ""} by {dissentAuthors.join(", ")}</>
+        <> · dissent{dissentAuthors.length > 1 ? "s" : ""} by <span translate="no">{dissentAuthors.join(", ")}</span></>
       )}
     </p>
   )}
@@ -241,13 +256,13 @@ const clSearch = `https://www.courtlistener.com/?q=${encodeURIComponent('"' + ca
             const v = voteRow(raw);
             return (
               <div class="vote-row">
-                <span class="who">
+                <span class="who" translate="no">
                   {v.j.href ? <a href={v.j.href}>{v.j.name}</a> : v.j.name}
                 </span>
                 <span class="what">
                   {v.participated === false ? "did not participate" : label(v.vote)}
                   {v.wroteText ? ` · ${v.wroteText}` : ""}
-                  {v.joins ? ` · joined ${v.joins}` : ""}
+                  {v.joins && <> · joined <span translate="no">{v.joins}</span></>}
                 </span>
                 {v.direction && (
                   <span class="dirword">

@@ -99,11 +99,11 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
         <tbody>
           {scored.map((s) => (
             <tr>
-              <td><a href={url(`/cases/${s.decided_as ?? s.id}`)}>{caseTitle(s.name)}</a></td>
+              <td translate="no"><a href={url(`/cases/${s.decided_as ?? s.id}`)}>{caseTitle(s.name)}</a></td>
               <td class="n">{pct(s.p_reverse)} reverse</td>
               <td>{s.outcome}</td>
               <td>{s.hit ? "✓ hit" : "✗ miss"}</td>
-              <td class="stat-sub">{s.basis}</td>
+              <td class="stat-sub" translate="no">{s.basis}</td>
             </tr>
           ))}
         </tbody>
@@ -124,7 +124,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
         <tbody>
           {excluded.map((e) => (
             <tr>
-              <td>{e.decided_as ? <a href={url(`/cases/${e.decided_as}`)}>{caseTitle(e.name)}</a> : caseTitle(e.name)}</td>
+              <td translate="no">{e.decided_as ? <a href={url(`/cases/${e.decided_as}`)}>{caseTitle(e.name)}</a> : caseTitle(e.name)}</td>
               <td class="stat-sub">{e.reason}</td>
             </tr>
           ))}
@@ -162,13 +162,13 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
         <div class="fc-head">
           <div>
             {p.oyez_url ?? p.court_url
-              ? <a class="fc-title" href={p.oyez_url ?? p.court_url} target="_blank" rel="noopener">{caseTitle(p.name)}</a>
-              : <span class="fc-title">{caseTitle(p.name)}</span>}
-            <span class="stat-sub" style="margin-left:10px">{p.docket} · {p.term} term</span>
+              ? <a class="fc-title" href={p.oyez_url ?? p.court_url} target="_blank" rel="noopener" translate="no">{caseTitle(p.name)}</a>
+              : <span class="fc-title" translate="no">{caseTitle(p.name)}</span>}
+            <span class="stat-sub" style="margin-inline-start:10px"><span translate="no">{p.docket}</span> · <span>{p.term} term</span></span>
           </div>
           <span class="chip">{statusOf(p)}</span>
         </div>
-        {p.question && <p class="fc-question">{clip(p.question, 300)}</p>}
+        {p.question && <p class="fc-question question">{clip(p.question, 300)}</p>}
         {live ? (
           <>
             <div class="fc-forecast">
@@ -190,7 +190,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
                 <div>expected reverse votes: <b>{live.prediction.expected_reverse_votes}</b> of {live.votes.length}</div>
                 <div class="chips" style="margin-top:6px">
                   {topSplits(live).map(([split, prob]) => (
-                    <span class="chip">{split.replace("-", "–")} · {Math.round(prob * 100)}%</span>
+                    <span class="chip" dir="ltr">{split.replace("-", "–")} · {Math.round(prob * 100)}%</span>
                   ))}
                 </div>
               </div>
@@ -206,7 +206,7 @@ const clip = (s, n) => (s && s.length > n ? s.slice(0, n).trimEnd() + "…" : s)
                     const j = justiceOf.get(v.justice);
                     return (
                       <tr>
-                        <td>{j ? <a href={url(`/justices/${j.slug}`)}>{j.name}</a> : v.justice}</td>
+                        <td translate="no">{j ? <a href={url(`/justices/${j.slug}`)}>{j.name}</a> : v.justice}</td>
                         <td class="n">{pct(v.p_reverse)}</td>
                         <td>
                           <span class="dbar" role="img" aria-label={`${pct(v.p_liberal)} liberal`}>
